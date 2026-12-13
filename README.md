@@ -7,6 +7,7 @@ A personal, curated, harness-agnostic collection of high-lift [Agent Skills](htt
 - **Durable taste & local truth over decaying scaffolding.** Skills should encode judgment, architecture principles, interaction protocols, or private truth that *gains* leverage as models get stronger — not defensive checklists that turn net-negative on frontier reasoning models.
 - **Minimal surface area, crisp triggers.** A skill's `(name, description)` is a semantic trigger, not documentation. Keep skills short, non-overlapping, and low-entropy across the catalog.
 - **Harness-agnostic by default.** Plain `skills/<name>/SKILL.md` Markdown with zero lock-in to Claude-specific frontmatter, proprietary artifact APIs, or one agent CLI. Works across Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, and Antigravity.
+- **First-party only.** Every skill in `skills/` is original or materially authored here; third-party skills stay upstream via `npx skills add`.
 - **Empirically audited.** Every skill earns its tokens against the bare model and is checked for routing entropy and false-positive leakage against its siblings (see [`skill-design`](skills/skill-design/SKILL.md)).
 
 ## Install
@@ -30,12 +31,11 @@ npx skills add jeffmylife/jstack --skill bitter-lesson
 
 ## Proposed Additions (Local Review Queue)
 
-Candidates discovered on this machine for review before the first public push (not yet added to `skills/`):
+First-party candidates discovered on this machine for review before the first public push (not yet added to `skills/`):
 
 | Candidate | Source | Fit | Notes |
 | --- | --- | --- | --- |
 | `zoom-out` | `~/Projects/knowledge-base/.claude/skills/zoom-out` | **Strong yes** | 16 lines, harness-agnostic, high-lift 5-lens reframing + mandatory clean-slate take. Currently stranded inside `knowledge-base` despite being general-purpose engineering. Check trigger boundary vs. `bitter-lesson`. |
-| `grill-me` | `~/.claude/skills/grill-me` | **Yes (check attribution)** | 10 lines, harness-agnostic one-at-a-time decision-tree interrogation with recommended answers + codebase lookup. Check origin/attribution (Matt Pocock pattern) and boundary vs. `zoom-out`. |
 | `swipe-review` | `~/.claude/skills/swipe-review` | **Hold / generalize** | Great decision-deck + contradiction-reconciliation workflow, but currently tied to a personal `claude.ai/artifact/...` URL, Claude `ArtifactData`, and personal references. Worth generalizing to a local harness-agnostic reviewer later. |
 
 ## Catalog Hygiene
