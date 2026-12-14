@@ -1,54 +1,37 @@
 ---
 name: bitter-lesson
-description: "Architecture principles for AI-native customizable systems: judgement in the model, pure code verifiers, effect-bounded code behind one governed door, and decidable policy-as-data."
+description: "Evaluate agent harnesses, tool catalogs, workflows, and AI product or UX designs through the Bitter Lesson: avoid decaying scaffolding, prefer general primitives and graders, and ablate shims."
 ---
 
-# The bitter lesson, as an architecture
+# The Bitter Lesson (Harnesses, Product & UX)
 
-Three principles sit beneath every decision here:
+General methods that leverage model capability and compute consistently beat hand-crafted heuristics, rigid pipelines, and brittle workflows. Human-coded scaffolding helps today's weaker model, plateaus quickly, and becomes a ceiling on the next generation.
 
-1. **Judgement in the model.** Code moves data (**plumbing**) and keeps promises (**guarantees**). The model decides what matters, what to do, and when (**judgement**). Hand-written heuristics stay as smart as the day you wrote them; a capable model with context and tools improves every generation without a deploy.
-2. **Agent first.** If a person could get it by asking the agent, don't build it as a feature — build what the agent needs to do it well (the data, the access, the primitive).
-3. **Data is the code.** A small generic runtime executes versioned rows the model writes; every guarantee lives at the narrow door effects cross.
+## 1. Agent harnesses & tool design
 
-## Three capability tiers (why Rice's theorem splits the stack)
+- **Specify outcomes, not fixed procedures.** Avoid smuggling cognitive decisions into architecture as fixed routers, multi-step state machines, rigid role-agent graphs, or separate summarizers unless measured scores prove they beat a simpler loop.
+- **Prefer a few general primitives + readable data.** A small set of composable tools (shell, files, search, SQL/API over a well-documented schema) beats 20 fine-grained CRUD wrappers that constrain reasoning. Spend human effort making the underlying data, errors, and schemas legible.
+- **Let the model fetch context instead of pre-loading it.** Pre-stuffed prompts and brittle retrieval heuristics go stale fast; give the model clean discovery primitives and inspectable state.
+- **Build what makes more compute useful.** Graders, replayable logs, deterministic verifiers, and feedback loops compound with stronger models; prescriptive guard-rails decay.
 
-Rice's theorem: no tool can decide interesting properties of an arbitrary program. So give each problem the **least authority it needs**, in three tiers:
+## 2. Product & UX ("Agent-first")
 
-| Tier | What it is | Typical shape |
-| --- | --- | --- |
-| **1. Pure code (0 effects)** | Deterministic functions that read only their input and return a host-checked result. No ambient state, I/O, clock, or randomness. | **Verifiers & evaluators as code:** eval graders, validation checks, pricing or scoring hooks — run in a fast pure-mode sandbox with strict CPU and result-size caps. |
-| **2. Effect-bounded code subset** | A language models already write well, stripped of ambient authority, statically gated at save time, and metered at runtime through one door. | **Agent-authored programs & sandboxes:** constrained interpreter or isolated container (memory/CPU/time caps, shimmed & journaled clock/randomness, no ambient credentials, proxy-only egress). Closed generated type definitions + **conservatively closed save gate** (refuse anything it cannot statically resolve) + **one governed door** (proxy, policy engine, spend/rate limits, journal, approvals) + proof on real runs (dry-run, shadow, replay). |
-| **3. Decidable policy-as-data** | Deliberately non-Turing-complete so equivalence, non-widening, and caching are statically decidable. | **The door itself:** declarative policy engines (e.g., Cedar with symbolic verification and exact caching) and closed-vocabulary store/permission schemas where widening is computed, never merely described. |
+- **Don't build a menu for what an agent can compose.** Before building a drag-and-drop builder, step-type catalog, config-flag matrix, or hand-tuned rules UI, ask whether a user could get a better result by asking the agent — and build the underlying data, access, and primitives instead.
+- **Invest UI craft in legibility, trust, and recovery — not rigid forms.** Users still need clear previews, computed views of live state, diff/approval surfaces, undo, and visibility into what the agent did and why.
+- **Watch for hidden judgement in product code.** Hardcoded thresholds, keyword lists, regexes, ranking weights, or fixed schedules belong in the model with context (or versioned data), not frozen in application logic.
 
-## Rules
+## 3. The Sweet Lesson (where human craft still compounds)
 
-1. **Hard-code the envelope, not the path.** Code sets bounds (budget, pace, quiet hours, who may read or act); the model picks the path inside them.
-2. **A promise that needs the program's cooperation is not a promise.** If access, audit, spend, dedupe, rate limits, or undo only hold when generated code (or a prompt) behaves politely, move the promise to the door.
-3. **First-class runtime support must cross the door.** Make it a declared effect or primitive (e.g., a journaled `step()` or a typed store schema), never a convention. An annotation can name a box; it can never add one.
-4. **People never read code; compute the picture from it.** Render a graph, form, or table directly from the stored program with real runs overlaid so the view cannot disagree with the code. Edits go through the agent and owner approval.
-5. **The model writes permissions; only a person grants them.** Grants are fixed at creation, and automated or agent-proposed edits may only narrow them unless a human approves a widening.
-6. **One sandbox, one door, reused.** New agent-authored code reuses the same guest runtime, static save gate, and governed proxy — never a second interpreter, checker, or credential path.
-7. **Policy is data.** Who may do what, fail-closed defaults, data catalogs, and changing thresholds are versioned rows in your policy/data store — never constants or env-var flags in a deploy. A thousand tenants = a thousand rows.
-8. **Fixed code is a cache, not a commitment.** When cost or latency forces frozen behavior, have the model write it, store it as a versioned row, and log the deletion condition so a better model can rewrite or delete it without a deploy.
+Compute does not substitute for everything. Spend durable engineering effort on:
+- **Guarantees & boundaries:** permissions, legality, isolation, audit, and reliability (pair with `narrow-waist` when designing governed runtimes).
+- **Interfaces & taste:** fast feedback loops, legibility, low-friction human-in-the-loop review, and clear mental models.
+- **Total cost & latency economics:** when cost or latency forces a fast heuristic or frozen cache, keep it thin, observable, and easy to replace.
+- **Evals & graders:** defining *what good looks like* is the durable asset as models improve.
 
-## Before you build a menu, step type, tool, or flag
+## 4. The Deletion & Ablation Test
 
-- **Count the tail:** which real requests fall outside this menu on real data? If you can't count, say so.
-- **Check the door first:** can the model write this against existing declared effects (or in pure mode)? If an effect is missing, add the effect, not the feature.
-- **Audit every promise:** enforced at the door, or relies on the program/prompt behaving? Every "relies" is a design bug.
-- **Check for hidden judgement:** thresholds, keywords, regexes, or hardcoded schedules belong in the model with context — not in application code.
-- **Name the proof before building:** replay of real runs or a graded task with deterministic checks.
-
-## The deletion test
-
-Ask of any decision or scaffolding in code:
-
-- If the next model were ten times smarter and cheaper, would we delete this? If yes, it's scaffolding: keep it thin, log its decisions so the agent can inspect them, and record the deletion condition.
-- Could the agent change this behavior if the user asked it to? If not, and it isn't a guarantee, it's in the wrong place.
-- If it decides wrongly, can the agent see that it did, and why?
-
-## Check before claiming it's bounded
-
-- Guest CPU limits don't bound wall-clock time waiting on external calls. Bound loops and event-driven work via pace caps, daily/run limits, and spend budgets on every execution path.
-- Watch effect breadth: a single open-ended effect (like free-text SQL or arbitrary shell/HTTP) can have unbounded reach — pair it with a governed data catalog or scoped allowlist at the door so the boundary actually holds.
+Before keeping or adding any harness component, prompt rail, or product shim, ask:
+1. **Is this making a decision the model should make?**
+2. **What specific current model weakness does it cover, and what is its deletion condition?** (If it's a shim, keep it thin, isolated from framework abstractions, and log its decisions so the agent can inspect failures.)
+3. **Could the agent adapt this behavior if the user asked?** If not, and it isn't a hard guarantee, it is likely in the wrong layer.
+4. **The honest test:** remove the structure, re-run your graded tasks on the current frontier model, and decide from the scores — never from memories of what older models needed.
