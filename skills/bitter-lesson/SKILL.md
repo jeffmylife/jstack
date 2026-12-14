@@ -1,6 +1,6 @@
 ---
 name: bitter-lesson
-description: "Evaluate agent harnesses, tool catalogs, workflows, and AI product or UX designs through the Bitter Lesson: avoid decaying scaffolding, prefer general primitives and graders, and ablate shims."
+description: "Decide whether agent pipelines, multi-agent chains, CRUD tool catalogs, or fixed product menus are decaying scaffolding to remove or ablate as models improve (not runtime sandboxes or test loops)."
 ---
 
 # The Bitter Lesson (Harnesses, Product & UX)

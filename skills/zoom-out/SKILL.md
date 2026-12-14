@@ -1,6 +1,6 @@
 ---
 name: zoom-out
-description: "Step back from a bug, fix, or feature to inspect concrete sibling code paths, check for overfitting to one instance, surface missing abstractions, and pitch a clean-slate redesign."
+description: "Reframe a recurring bug or tactical code patch by inspecting sibling paths in an existing repo for overfitting and missing abstractions, plus a clean-slate rethink (not AI harnesses or PR reviews)."
 ---
 
 # Zoom Out

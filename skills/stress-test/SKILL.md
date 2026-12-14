@@ -1,6 +1,6 @@
 ---
 name: stress-test
-description: "Challenge an idea, proposal, or bet before committing: extract the underlying shape, rank weakest assumptions against evidence, propose independent framings, and design the cheapest falsifier."
+description: "Vet early product, business, or strategy bets before building: rank weakest assumptions against evidence, propose alternative wedges, and design a cheap falsifier (not code, PRs, or specs)."
 ---
 
 # Stress Test
