@@ -1,6 +1,6 @@
 ---
 name: bitter-lesson
-description: How to encode behavior as data in AI-native systems — pure code verifiers, effect-bounded code behind one governed door, and decidable policy-as-data. Use before designing anything people or an agent customise (builders, step types, rules engines, tools, schedules, config flags, pages, or stores), or when asked whether a design is "bitter lesson pilled".
+description: "Architecture principles for AI-native customizable systems: judgement in the model, pure code verifiers, effect-bounded code behind one governed door, and decidable policy-as-data."
 ---
 
 # The bitter lesson, as an architecture

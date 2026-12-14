@@ -1,14 +1,15 @@
 # JStack
 
-A personal, curated, harness-agnostic collection of high-lift [Agent Skills](https://agentskills.io) — inspired by `pstack`.
+A curated, first-party, harness-agnostic collection of high-lift [Agent Skills](https://agentskills.io) — inspired by `pstack`.
 
 ## Philosophy
 
-- **Durable taste & local truth over decaying scaffolding.** Skills should encode judgment, architecture principles, interaction protocols, or private truth that *gains* leverage as models get stronger — not defensive checklists that turn net-negative on frontier reasoning models.
-- **Minimal surface area, crisp triggers.** A skill's `(name, description)` is a semantic trigger, not documentation. Keep skills short, non-overlapping, and low-entropy across the catalog.
-- **Harness-agnostic by default.** Plain `skills/<name>/SKILL.md` Markdown with zero lock-in to Claude-specific frontmatter, proprietary artifact APIs, or one agent CLI. Works across Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, and Antigravity.
+- **Durable taste & architectural tradeoffs over decaying scaffolding.** Skills encode judgment, architecture laws, empirical rigor, or explicit tradeoff rules that *gain* leverage on frontier models — not generic checklists absorbed into the next model generation.
+- **Generic by design (anti-overfitting).** Every skill is stripped of personal, org, and repo lock-in and written to transfer across unfamiliar domains, stacks, and personas.
+- **Short, declarative triggers (`<= 200` chars).** A skill's `(name, description)` is a semantic trigger, not documentation. No imperative wording (`MUST`/`ALWAYS`), no keyword stuffing, and crisp boundaries across siblings.
+- **Harness-agnostic.** Plain `skills/<name>/SKILL.md` Markdown (plus zero-dependency scripts where tooling helps) with zero lock-in to one agent CLI. Works across Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, and Antigravity.
 - **First-party only.** Every skill in `skills/` is original or materially authored here; third-party skills stay upstream via `npx skills add`.
-- **Empirically audited.** Every skill earns its tokens against the bare model and is checked for routing entropy and false-positive leakage against its siblings (see [`skill-design`](skills/skill-design/SKILL.md)).
+- **Empirically auditable.** Every skill earns its tokens over the bare model and is designed for trigger-entropy and held-out behavioral-lift evaluation (see [`skill-design`](skills/skill-design/SKILL.md) and [`experiments`](skills/experiments/SKILL.md)).
 
 ## Install
 
@@ -19,32 +20,30 @@ Once published to `github.com/jeffmylife/jstack`:
 npx skills add jeffmylife/jstack
 
 # Install a single skill
-npx skills add jeffmylife/jstack --skill bitter-lesson
+npx skills add jeffmylife/jstack --skill waist-audit
 ```
 
 ## Skills
 
-| Skill | Lines | When to use |
-| --- | ---: | --- |
-| [`skill-design`](skills/skill-design/SKILL.md) | 42 | Author, audit, and empirically benchmark `SKILL.md` triggers, catalog routing entropy, collisions, and behavioral lift. |
-| [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | 54 | Design AI-native systems with judgment in the model, pure verifiers, effect-bounded code behind one governed door, and decidable policy-as-data. |
-
-## Proposed Additions (Local Review Queue)
-
-First-party candidates discovered on this machine for review before the first public push (not yet added to `skills/`):
-
-| Candidate | Source | Fit | Notes |
-| --- | --- | --- | --- |
-| `zoom-out` | `~/Projects/knowledge-base/.claude/skills/zoom-out` | **Strong yes** | 16 lines, harness-agnostic, high-lift 5-lens reframing + mandatory clean-slate take. Currently stranded inside `knowledge-base` despite being general-purpose engineering. Check trigger boundary vs. `bitter-lesson`. |
-| `swipe-review` | `~/.claude/skills/swipe-review` | **Hold / generalize** | Great decision-deck + contradiction-reconciliation workflow, but currently tied to a personal `claude.ai/artifact/...` URL, Claude `ArtifactData`, and personal references. Worth generalizing to a local harness-agnostic reviewer later. |
+| Skill | Lines | Bundled Tools | What it owns |
+| --- | ---: | --- | --- |
+| [`skill-design`](skills/skill-design/SKILL.md) | 45 | — | Author, audit, and benchmark `SKILL.md` triggers, routing entropy, imperative traps, and behavioral lift. |
+| [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | 54 | — | Design-time AI-native architecture: judgement in the model, pure verifiers, effect-bounded code behind one door, decidable policy-as-data. |
+| [`waist-audit`](skills/waist-audit/SKILL.md) | 65 | `waist_audit.py`, `rules.yaml` | Audit & refactor existing agent repos/SDKs for boundary leaks, ambient secrets, fail-open gates, and frozen tools (`WAIST-01..08`, `EHS/PESR/WDTS/RIC`). |
+| [`zoom-out`](skills/zoom-out/SKILL.md) | 19 | — | Mid-build codebase reframing: inspect sibling paths, check for overfitting to one instance, surface missing abstractions, pitch a clean-slate redesign. |
+| [`stress-test`](skills/stress-test/SKILL.md) | 32 | — | Pre-commitment idea & bet vetting: extract the underlying shape, rank weakest assumptions against evidence, propose independent framings, design the cheapest falsifier. |
+| [`cold-jury`](skills/cold-jury/SKILL.md) | 35 | — | Context-isolated, multi-model adversarial review of a draft artifact (PR, spec, paper, proof) reconciled on falsifiable objections. |
+| [`experiments`](skills/experiments/SKILL.md) | 32 | — | Empirical eval & benchmark rigor: pre-registration, matched controls, held-out out-of-domain splits, paired statistics, output integrity auditing. |
+| [`verifier-loop`](skills/verifier-loop/SKILL.md) | 27 | — | Autonomous agent build loops with anti-reward-hacking verifiers: immutable oracles, differential/property tests, mutation gates, fresh-context passes. |
+| [`llm-wiki`](skills/llm-wiki/SKILL.md) | 31 | — | Structured LLM-owned repository wiki separating immutable `raw/` sources from wikilinked `wiki/` synthesis, `index.md`, `log.md`, and ingest/lint/cite loops. |
 
 ## Catalog Hygiene
 
 Before adding or editing a skill:
 
-1. Verify it passes the **lift test** (durable taste/protocol vs. model-specific scaffolding).
-2. Check for **structural collisions** with sibling skills before wordsmithing.
-3. Run [`skill-design`](skills/skill-design/SKILL.md)'s fast decision-model check (`choice` routing entropy $H(S \mid x)$ + independent `boolean` leakage) across the full roster.
+1. Verify it passes the **durable lift test** (unindexed truth or explicit tradeoff rule, not decaying generic scaffolding).
+2. Keep descriptions **declarative** and **`<= 200` characters**; fix structural sibling collisions before wordsmithing.
+3. Evaluate across **out-of-domain held-out use cases** — not just your own recent prompts — using [`skill-design`](skills/skill-design/SKILL.md)'s fast decision-model check (`choice` entropy $H(S \mid x)$ + independent `boolean` leakage) and real-harness behavioral-lift spot-checks.
 
 ## License
 

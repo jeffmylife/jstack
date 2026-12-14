@@ -1,0 +1,411 @@
+# Semgrep ruleset for "Free Above, Sufficient Below" (WAIST-01 through WAIST-08)
+# Compatible with Semgrep CLI: `semgrep --config scripts/waist-audit/rules.yaml <target>`
+# Also auto-invoked by `waist_audit.py --semgrep`.
+
+rules:
+  # -------------------------------------------------------------------------
+  # WAIST-01: Unmediated Q3 Escape Hatch (Theorem 5 — Complete Mediation)
+  # -------------------------------------------------------------------------
+  - id: waist-01-python-unmediated-process-exec
+    languages: [python]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-01
+      theorem: Theorem 5 (Complete Mediation)
+    message: >-
+      WAIST-01: Unmediated process/code execution outside the designated EffectBroker.
+      Route process execution through a sealed sandbox or typed EffectBroker.
+    pattern-either:
+      - pattern: subprocess.run(...)
+      - pattern: subprocess.Popen(...)
+      - pattern: subprocess.call(...)
+      - pattern: subprocess.check_call(...)
+      - pattern: subprocess.check_output(...)
+      - pattern: asyncio.create_subprocess_exec(...)
+      - pattern: asyncio.create_subprocess_shell(...)
+      - pattern: os.system(...)
+      - pattern: os.popen(...)
+      - pattern: pty.spawn(...)
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: __import__(...)
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+    paths:
+      exclude:
+        - "**/effect_broker/**"
+        - "**/egress_proxy/**"
+        - "**/waist_gate/**"
+        - "**/waist/broker/**"
+        - "**/tests/**"
+        - "**/test_*.py"
+
+  - id: waist-01-python-indirect-import-or-getattr-bypass
+    languages: [python]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-01
+      theorem: Theorem 5 (Complete Mediation — Anti-Bypass)
+    message: >-
+      WAIST-01: Dynamic importlib.import_module, sys.modules, or getattr escape targeting
+      a privileged module/attribute can bypass static import boundaries.
+    pattern-either:
+      - pattern: importlib.import_module($MOD, ...)
+      - pattern: sys.modules[$MOD]
+      - pattern: getattr(os, "system", ...)
+      - pattern: getattr(os, "popen", ...)
+      - pattern: getattr(subprocess, "Popen", ...)
+      - pattern: getattr(subprocess, "run", ...)
+      - pattern: getattr(builtins, "__import__", ...)
+      - pattern: getattr($OBJ, "__subclasses__", ...)
+    paths:
+      exclude:
+        - "**/effect_broker/**"
+        - "**/egress_proxy/**"
+        - "**/waist_gate/**"
+        - "**/tests/**"
+
+  - id: waist-01-python-unmediated-network-or-db
+    languages: [python]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-01
+      theorem: Theorem 5 (Complete Mediation)
+    message: >-
+      WAIST-01: Direct network egress or database connection outside EffectBroker.
+      Seal all outbound channels through one narrow typed egress broker.
+    pattern-either:
+      - pattern: requests.get(...)
+      - pattern: requests.post(...)
+      - pattern: requests.put(...)
+      - pattern: requests.delete(...)
+      - pattern: requests.patch(...)
+      - pattern: requests.request(...)
+      - pattern: httpx.get(...)
+      - pattern: httpx.post(...)
+      - pattern: httpx.put(...)
+      - pattern: httpx.delete(...)
+      - pattern: httpx.patch(...)
+      - pattern: httpx.request(...)
+      - pattern: httpx.Client(...)
+      - pattern: httpx.AsyncClient(...)
+      - pattern: urllib.request.urlopen(...)
+      - pattern: aiohttp.ClientSession(...)
+      - pattern: websocket.create_connection(...)
+      - pattern: websockets.connect(...)
+      - pattern: socket.create_connection(...)
+      - pattern: smtplib.SMTP(...)
+      - pattern: smtplib.SMTP_SSL(...)
+      - pattern: sqlite3.connect(...)
+      - pattern: psycopg2.connect(...)
+      - pattern: psycopg.connect(...)
+      - pattern: pymongo.MongoClient(...)
+      - pattern: sqlalchemy.create_engine(...)
+    paths:
+      exclude:
+        - "**/effect_broker/**"
+        - "**/egress_proxy/**"
+        - "**/waist_gate/**"
+        - "**/waist/broker/**"
+        - "**/tests/**"
+        - "**/test_*.py"
+
+  - id: waist-01-ts-unmediated-escape
+    languages: [typescript, javascript]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-01
+      theorem: Theorem 5 (Complete Mediation)
+    message: >-
+      WAIST-01: Unmediated child_process, dynamic code execution, or direct fetch
+      outside the EffectBroker boundary.
+    pattern-either:
+      - pattern: child_process.exec(...)
+      - pattern: child_process.execSync(...)
+      - pattern: child_process.spawn(...)
+      - pattern: child_process.spawnSync(...)
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: fetch(...)
+      - pattern: axios.get(...)
+      - pattern: axios.post(...)
+      - pattern: axios.put(...)
+      - pattern: axios.delete(...)
+      - pattern: axios.patch(...)
+    paths:
+      exclude:
+        - "**/effect_broker/**"
+        - "**/egress_proxy/**"
+        - "**/waist_gate/**"
+        - "**/tests/**"
+        - "**/*.test.ts"
+        - "**/*.spec.ts"
+
+  # -------------------------------------------------------------------------
+  # WAIST-02: Ambient Credentials Above the Waist (Theorem 5 — Isolation)
+  # -------------------------------------------------------------------------
+  - id: waist-02-python-ambient-secret-env
+    languages: [python]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-02
+      theorem: Theorem 5 (Credential Isolation)
+    message: >-
+      WAIST-02: Reading secret credential from ambient environment above the waist.
+      Strip secrets from the agent execution environment and inject them only
+      inside EffectBroker after policy authorization succeeds.
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: os.environ[$KEY]
+              - pattern: os.environ.get($KEY, ...)
+              - pattern: os.getenv($KEY, ...)
+          - metavariable-regex:
+              metavariable: $KEY
+              regex: "(?i).*(API_?KEY|SECRET|TOKEN|PASS|CRED|AUTH|PRIVATE_?KEY|ENCRYPT|DATABASE_?URL|DB_?URL|DSN|STRIPE|SERP|BRAVE|EXA|OPENAI|ANTHROPIC|HF_TOKEN).*"
+      - pattern: load_dotenv(...)
+      - pattern: dotenv.load_dotenv(...)
+      - pattern: os.environ.copy()
+      - pattern: dict(os.environ)
+    paths:
+      exclude:
+        - "**/effect_broker/**"
+        - "**/egress_proxy/**"
+        - "**/waist_gate/**"
+        - "**/credential_vault/**"
+        - "**/tests/**"
+
+  - id: waist-02-ts-ambient-secret-env
+    languages: [typescript, javascript]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-02
+      theorem: Theorem 5 (Credential Isolation)
+    message: >-
+      WAIST-02: Reading secret credential or spreading process.env above the waist.
+    pattern-either:
+      - patterns:
+          - pattern: process.env.$KEY
+          - metavariable-regex:
+              metavariable: $KEY
+              regex: "(?i).*(API_?KEY|SECRET|TOKEN|PASS|CRED|AUTH|PRIVATE_?KEY|DATABASE_?URL|DSN|STRIPE|OPENAI|ANTHROPIC).*"
+      - pattern: "{ ...process.env }"
+    paths:
+      exclude:
+        - "**/effect_broker/**"
+        - "**/egress_proxy/**"
+        - "**/waist_gate/**"
+        - "**/tests/**"
+
+  # -------------------------------------------------------------------------
+  # WAIST-03: Non-Total / Fail-Open Policy Extractors (Theorem 4.2)
+  # -------------------------------------------------------------------------
+  - id: waist-03-python-fail-open-policy
+    languages: [python]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-03
+      theorem: Theorem 4.2 (Total Bounded Extractors)
+    message: >-
+      WAIST-03: Fail-open exception handler inside policy/guardrail/extractor.
+      Extractors and policy gates must fail closed (Deny or Ask) on error.
+    pattern-either:
+      - pattern: |
+          try:
+            ...
+          except ...:
+            return True
+      - pattern: |
+          try:
+            ...
+          except ...:
+            return Verdict.PERMIT
+    paths:
+      include:
+        - "**/*policy*.py"
+        - "**/*authz*.py"
+        - "**/*guardrail*.py"
+        - "**/*approv*.py"
+        - "**/waist/**"
+        - "**/effect_broker/**"
+
+  - id: waist-03-ts-fail-open-policy
+    languages: [typescript, javascript]
+    severity: ERROR
+    metadata:
+      rule_id: WAIST-03
+      theorem: Theorem 4.2 (Total Bounded Extractors)
+    message: >-
+      WAIST-03: Fail-open catch block returns true in policy/authz module.
+    pattern: |
+      try {
+        ...
+      } catch ($E) {
+        return true;
+      }
+    paths:
+      include:
+        - "**/*policy*"
+        - "**/*authz*"
+        - "**/*guardrail*"
+        - "**/*approv*"
+        - "**/waist/**"
+
+  # -------------------------------------------------------------------------
+  # WAIST-04: Frozen Opaque Tool Mixing Logic & Authority (Theorem 2)
+  # -------------------------------------------------------------------------
+  - id: waist-04-python-tool-broad-error-swallow
+    languages: [python]
+    severity: WARNING
+    metadata:
+      rule_id: WAIST-04
+      theorem: Theorem 2 (Bitter-Lesson Split)
+    message: >-
+      WAIST-04: Frozen tool body performs direct external I/O and swallows broad
+      exceptions. Split multi-step business logic into an editable skill script
+      above the waist and expose thin typed effect primitives at the broker.
+    patterns:
+      - pattern-inside: |
+          @$DEC
+          def $TOOL(...):
+            ...
+      - metavariable-regex:
+          metavariable: $DEC
+          regex: "^(tool|function_tool|mcp_tool)$"
+      - pattern-either:
+          - pattern: |
+              try:
+                ...
+                urllib.request.urlopen(...)
+                ...
+              except Exception as $E:
+                return ...
+          - pattern: |
+              try:
+                ...
+                requests.$M(...)
+                ...
+              except Exception as $E:
+                return ...
+
+  # -------------------------------------------------------------------------
+  # WAIST-05: Unbounded Raw Payload Returned Into LLM Context (Theorem 2)
+  # -------------------------------------------------------------------------
+  - id: waist-05-python-unbounded-tool-return
+    languages: [python]
+    severity: WARNING
+    metadata:
+      rule_id: WAIST-05
+      theorem: Theorem 2 (Context & Data-Plane Explosion)
+    message: >-
+      WAIST-05: Tool returns unbounded raw HTTP/DB payload directly into LLM
+      context instead of writing to a workspace artifact or returning a bounded summary.
+    patterns:
+      - pattern-inside: |
+          def $FUNC(...):
+            ...
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: "^(forward|_run|run|call_tool|search_.*)$"
+      - pattern-either:
+          - pattern: return $RESP.text
+          - pattern: return $RESP.json()
+          - pattern: return $RESP.read().decode(...)
+          - pattern: return $CUR.fetchall()
+
+  # -------------------------------------------------------------------------
+  # WAIST-06: Coarse Tool-Name-Only Authorization (Theorem 3 — Blind Gate)
+  # Split cleanly into Python and TS/JS rules so Semgrep parses both cleanly!
+  # -------------------------------------------------------------------------
+  - id: waist-06-python-coarse-tool-name-allowlist
+    languages: [python]
+    severity: WARNING
+    metadata:
+      rule_id: WAIST-06
+      theorem: Theorem 3 (Reachable-Ambiguity Migration Law)
+    message: >-
+      WAIST-06: Coarse tool-name-only authorization (allowed/blocked tool names)
+      creates mixed cells whenever a tool spans safe and unsafe targets.
+      Bind policy checks to parsed semantic target/resource fields.
+    pattern-either:
+      - pattern: create_static_tool_filter(...)
+      - pattern: |
+          {"allowed_tool_names": ...}
+      - pattern: |
+          {"blocked_tool_names": ...}
+      - pattern: |
+          class $CLS(...):
+            allowed_tool_names: ...
+
+  - id: waist-06-ts-coarse-tool-name-allowlist
+    languages: [typescript, javascript]
+    severity: WARNING
+    metadata:
+      rule_id: WAIST-06
+      theorem: Theorem 3 (Reachable-Ambiguity Migration Law)
+    message: >-
+      WAIST-06: Coarse tool-name-only allowlist/blocklist without semantic
+      argument binding creates mixed cells (Theorem 3).
+    pattern-either:
+      - pattern: |
+          { allowedToolNames: ... }
+      - pattern: |
+          { blockedToolNames: ... }
+      - pattern: |
+          { allowed_tool_names: ... }
+      - pattern: |
+          { blocked_tool_names: ... }
+
+  # -------------------------------------------------------------------------
+  # WAIST-07: Missing Provenance / Taint Propagation on Egress Sinks
+  # -------------------------------------------------------------------------
+  - id: waist-07-python-mutating-egress-without-provenance
+    languages: [python]
+    severity: WARNING
+    metadata:
+      rule_id: WAIST-07
+      theorem: Theorems 3 & 6 (Provenance Isolation)
+    message: >-
+      WAIST-07: Mutating HTTP egress call invoked directly without session
+      provenance/taint mediation through an EffectBroker.
+    pattern-either:
+      - pattern: requests.post(...)
+      - pattern: requests.put(...)
+      - pattern: requests.delete(...)
+      - pattern: requests.patch(...)
+      - pattern: httpx.post(...)
+      - pattern: httpx.put(...)
+      - pattern: httpx.delete(...)
+      - pattern: httpx.patch(...)
+      - pattern: urllib.request.Request(..., method="POST", ...)
+      - pattern: urllib.request.Request(..., method="PATCH", ...)
+      - pattern: urllib.request.Request(..., method="DELETE", ...)
+    paths:
+      exclude:
+        - "**/effect_broker/**"
+        - "**/egress_proxy/**"
+        - "**/waist_gate/**"
+        - "**/tests/**"
+
+  # -------------------------------------------------------------------------
+  # WAIST-08: Undifferentiated Irreversibility & Untrusted Ask Cards
+  # -------------------------------------------------------------------------
+  - id: waist-08-python-untrusted-freeform-ask
+    languages: [python]
+    severity: WARNING
+    metadata:
+      rule_id: WAIST-08
+      theorem: Theorem 6 (Quasi-Option Value & Reversibility)
+    message: >-
+      WAIST-08: Interactive approval/user prompt accepts arbitrary agent-authored
+      free-form text instead of rendering a trusted canonical parameter diff.
+    pattern-either:
+      - pattern: input(f"{$QUESTION}...")
+      - pattern: input($QUESTION)
+    paths:
+      include:
+        - "**/*tool*"
+        - "**/*approv*"
+        - "**/*agent*"
+      exclude:
+        - "**/tests/**"
