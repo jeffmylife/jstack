@@ -63,3 +63,9 @@ Suppress audited, intentional exceptions inline with `# waist-audit: ignore[WAIS
 3. **Seal the waist first (separate address space):** Introduce one narrow broker holding the credential vault and mediating effects over size-bounded serialized IPC frames. **Never run untrusted/editable skills in-process with a closure over the broker** (e.g., Python `fn.__closure__` leaks vault/provenance state) — run them in a separate OS process, container, microVM, or V8 isolate with an empty env.
 4. **Upgrade extractors, policy, and skills:** Enforce pre-parse byte-frame bounds + strict JSON validation (`WAIST-03`), semantic target + ledger checks (`WAIST-06`), broker-owned provenance (`WAIST-07`), editable pure skills above the waist (`WAIST-04/05`), and versioned undo / canonical `AskCard` diffs (`WAIST-08`).
 5. **Re-score and test runtime invariants:** Re-run `waist_audit.py --fail-on critical --strict` and write runtime tests proving: (a) empty worker env & host-bound vault injection, (b) complete mediation even under buggy skills, (c) fail-closed malformed-frame handling, and (d) prompt-injection, TOCTOU/nonce-replay, and optimistic-undo conflict safety. **Self-hosting rule:** treat any agent edit to the broker, extractor, policy engine, or vault itself as an irreversible governance change requiring explicit human diff review.
+
+## 5. What does NOT work (rejected shortcuts)
+
+- Running editable Python skills in-process with a closure over the broker (`fn.__closure__` leaks `_vault` and `_provenance`).
+- Substring exclusions in `--broker-paths` (use exact path segments/globs only) or hiding secrets via `load_dotenv()` inside tool modules.
+- Fail-open `except Exception: return True` policy fallbacks, tool-name-only allowlists (`if tool_name in ALLOWED`), or free-form `input(...)` approval prompts.

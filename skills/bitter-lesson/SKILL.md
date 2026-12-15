@@ -34,4 +34,4 @@ Before keeping or adding any harness component, prompt rail, or product shim, as
 1. **Is this making a decision the model should make?**
 2. **What specific current model weakness does it cover, and what is its deletion condition?** (If it's a shim, keep it thin, isolated from framework abstractions, and log its decisions so the agent can inspect failures.)
 3. **Could the agent adapt this behavior if the user asked?** If not, and it isn't a hard guarantee, it is likely in the wrong layer.
-4. **The honest test:** remove the structure, re-run your graded tasks on the current frontier model, and decide from the scores — never from memories of what older models needed.
+4. **The honest test:** remove the structure, re-run your graded tasks on the current frontier model (and fast tier), and decide from the scores — never from memories of what older models needed. Empirically, generic checklists and scaffolding regularly turn **net-negative** once bare competence passes ~80%.

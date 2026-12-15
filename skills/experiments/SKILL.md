@@ -18,12 +18,12 @@ Write a short pre-registration *before* running paid evals or inspecting test ou
 ## 2. Protect measurement integrity
 
 - **Pin everything:** Exact model IDs, reasoning/thinking settings, temperatures, corpus commit SHAs, and prompt versions.
-- **Audit raw outputs before aggregating:** Inspect parse errors, empty responses, thinking-token truncations (`maxOutputTokens`), timeouts, and silent fallbacks. Never silently drop failures or treat `N/A` / missing denominators as `0%` or `100%`.
-- **Prevent leakage:** Keep ground-truth labels, rubrics, and test fixtures isolated from the system under test; check for training-corpus absorption using a synthetic or unindexed control alongside public benchmarks.
+- **Audit raw outputs before aggregating:** Inspect parse errors, empty responses, `finish_reason == "length"` thinking-token truncations (where reasoning tokens consume `max_tokens`), timeouts, and silent fallbacks. Never silently drop failures or treat `N/A` / missing denominators as `0%` or `100%`.
+- **Prevent leakage:** Keep ground-truth labels, rubrics, architectural hints, and test fixtures out of the user prompt and system under test; check for training-corpus absorption using a synthetic or unindexed control alongside public benchmarks.
 
 ## 3. Analyze with paired statistics
 
-- Report **paired differences** on identical items with bootstrap or exact 95% confidence intervals (and effect sizes, not just p-values or single point accuracies).
+- Report **paired differences** on identical items with bootstrap or exact 95% confidence intervals — plus **bare baseline** and **headroom capture** $\Delta / (1 - \text{bare})$ stratified across **both fast and flagship tiers** (not single pooled averages).
 - Check sensitivity to order/permutation drift, latency, and dollar cost — track the **cost–quality Pareto frontier**, not accuracy alone.
 - Keep an append-only ledger of every run (parameters, cost, error counts, raw artifacts) so nothing is selectively discarded.
 
