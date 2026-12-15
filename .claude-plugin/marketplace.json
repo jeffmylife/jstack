@@ -1,0 +1,27 @@
+{
+  "name": "jeffmylife",
+  "owner": {
+    "name": "Jeffrey Lemoine",
+    "url": "https://github.com/jeffmylife"
+  },
+  "description": "JStack — first-party, harness-agnostic, empirically audited agent skills.",
+  "plugins": [
+    {
+      "name": "jstack",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Curated, first-party agent skills for AI-native architecture, boundary audits, decision-model workflows, empirical evals, adversarial review, and skill design.",
+      "category": "engineering",
+      "keywords": [
+        "agent-skills",
+        "architecture",
+        "bitter-lesson",
+        "narrow-waist",
+        "security",
+        "evals",
+        "decision-models",
+        "code-review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "jstack",
+  "displayName": "JStack",
+  "version": "1.0.0",
+  "description": "First-party, harness-agnostic, empirically audited agent skills for AI-native architecture, boundary audits, decision-model workflows, evals, and adversarial review.",
+  "author": {
+    "name": "Jeffrey Lemoine"
+  },
+  "homepage": "https://github.com/jeffmylife/jstack",
+  "repository": "https://github.com/jeffmylife/jstack",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "bitter-lesson",
+    "narrow-waist",
+    "waist-audit",
+    "decision-models",
+    "evals",
+    "cold-jury"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "architecture",
+    "security",
+    "evals",
+    "review",
+    "workflow"
+  ],
+  "skills": "./skills/"
+}

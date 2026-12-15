@@ -1,0 +1,41 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Architecture & Agent Runtimes",
+      "description": "Design scaling-friendly harnesses, narrow-waist agent runtimes, sub-second decision-model workflows, and audit existing agent repos for boundary leaks.",
+      "skills": [
+        "bitter-lesson",
+        "narrow-waist",
+        "waist-audit",
+        "decision-models"
+      ]
+    },
+    {
+      "title": "Reasoning & Adversarial Review",
+      "description": "Challenge ideas before building, step back from tactical fixes to spot overfitting, and run context-isolated multi-model reviews.",
+      "skills": [
+        "zoom-out",
+        "stress-test",
+        "cold-jury"
+      ]
+    },
+    {
+      "title": "Evals, Loops & Skill Design",
+      "description": "Pre-register rigorous benchmarks, build anti-reward-hacking autonomous loops, and benchmark agent skill triggers.",
+      "skills": [
+        "skill-design",
+        "experiments",
+        "verifier-loop"
+      ]
+    },
+    {
+      "title": "Knowledge",
+      "description": "Maintain compounding, source-cited LLM-owned repository wikis.",
+      "skills": [
+        "llm-wiki"
+      ]
+    }
+  ]
+}

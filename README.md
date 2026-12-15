@@ -1,19 +1,10 @@
 # JStack
 
-A curated, first-party, harness-agnostic collection of high-lift [Agent Skills](https://agentskills.io) — inspired by `pstack`.
-
-## Philosophy
-
-- **Durable taste & architectural tradeoffs over decaying scaffolding.** Skills encode judgment, architecture laws, empirical rigor, or explicit tradeoff rules that *gain* leverage on frontier models — not generic checklists absorbed into the next model generation.
-- **Generic by design (anti-overfitting).** Every skill is stripped of personal, org, and repo lock-in and written to transfer across unfamiliar domains, stacks, and personas.
-- **Short, declarative triggers (`<= 200` chars).** A skill's `(name, description)` is a semantic trigger, not documentation. No imperative wording (`MUST`/`ALWAYS`), no keyword stuffing, and crisp boundaries across siblings.
-- **Harness-agnostic.** Plain `skills/<name>/SKILL.md` Markdown (plus zero-dependency scripts where tooling helps) with zero lock-in to one agent CLI. Works across Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, and Antigravity.
-- **First-party only.** Every skill in `skills/` is original or materially authored here; third-party skills stay upstream via `npx skills add`.
-- **Empirically auditable.** Every skill earns its tokens over the bare model and is designed for trigger-entropy and held-out behavioral-lift evaluation (see [`skill-design`](skills/skill-design/SKILL.md) and [`experiments`](skills/experiments/SKILL.md)).
+A curated, first-party, harness-agnostic collection of empirically audited [Agent Skills](https://agentskills.io) — inspired by `pstack`.
 
 ## Install
 
-Once published to `github.com/jeffmylife/jstack`:
+### Universal CLI (Claude Code, Codex, T3 Code, Cursor, Gemini CLI, OpenCode, Antigravity)
 
 ```bash
 # Install the full collection
@@ -22,6 +13,22 @@ npx skills add jeffmylife/jstack
 # Install a single skill
 npx skills add jeffmylife/jstack --skill waist-audit
 ```
+
+### Claude Code Plugin Marketplace
+
+```text
+/plugin marketplace add jeffmylife/jstack
+/plugin install jstack@jeffmylife
+```
+
+## Philosophy
+
+- **Durable taste & architectural tradeoffs over decaying scaffolding.** Skills encode judgment, architecture laws, empirical rigor, or explicit tradeoff rules that *gain* leverage on frontier models — not generic checklists absorbed into the next model generation.
+- **Generic by design (anti-overfitting).** Every skill is stripped of personal, org, and repo lock-in and written to transfer across unfamiliar domains, stacks, and personas.
+- **Short, declarative triggers (`<= 200` chars).** A skill's `(name, description)` is a semantic trigger, not documentation. Zero imperative directives (`MUST`/`ALWAYS`), zero keyword stuffing, and crisp boundaries across siblings.
+- **Harness-agnostic.** Plain `skills/<name>/SKILL.md` Markdown (plus zero-dependency stdlib scripts where tooling helps) with zero lock-in to one agent CLI.
+- **First-party only.** Every skill in `skills/` is original or materially authored here; third-party skills stay upstream via `npx skills add`.
+- **Empirically audited.** Every skill earns its tokens over the bare model and length-matched controls, verified with deterministic graders in [`evals/`](evals/README.md).
 
 ## Skills
 
@@ -47,13 +54,22 @@ JStack ships a reproducible, zero-dependency evaluation suite in [`evals/`](eval
 - **Stage 2 (`waist-audit` lift, 3 model families, zero-leakage prompt):** paired **+0.350** `[+0.193, +0.472]` vs. bare and **+0.405** `[+0.236, +0.530]` vs. length-matched control; `EHS == 0` jumped from **0%** (bare & control) to **58%** (skill).
 - **Stage 2 (`skill-design` lift, 4 models, hidden held-out prompts):** paired **+0.039** `[+0.017, +0.060]` vs. bare and **+0.044** `[+0.027, +0.062]` vs. length-matched control; `<=200c` non-imperative hygiene rose from **39% → 100%**.
 
+## Pairs Well With
+
+Rather than vendoring third-party skills, install complementary upstream packs directly:
+
+```bash
+# Interactive decision-tree grilling before locking a plan
+npx skills add mattpocock/skills --skill grill-me
+```
+
 ## Catalog Hygiene
 
 Before adding or editing a skill:
 
 1. Verify it passes the **durable lift test** (unindexed truth or explicit tradeoff rule, not decaying generic scaffolding).
 2. Keep descriptions **declarative** and **`<= 200` characters**; fix structural sibling collisions before wordsmithing.
-3. Evaluate across **out-of-domain held-out use cases** — not just your own recent prompts — using [`skill-design`](skills/skill-design/SKILL.md)'s fast decision-model check (`choice` entropy $H(S \mid x)$ + independent `boolean` leakage) and real-harness behavioral-lift spot-checks.
+3. Run `python3 scripts/validate.py` and re-check trigger entropy via `python3 evals/trigger_eval.py`.
 
 ## License
 
