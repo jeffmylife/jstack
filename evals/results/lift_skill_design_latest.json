@@ -1,0 +1,3815 @@
+{
+  "timestamp": "2026-12-14T05:04:28.029641+00:00",
+  "benchmark": "skill-design-lift-v1",
+  "skill_chars": 4901,
+  "control_chars": 4901,
+  "models": [
+    "anthropic/claude-haiku-5.5",
+    "openai/gpt-6-luna",
+    "anthropic/claude-sonnet-5.5",
+    "openai/gpt-6.2-sol"
+  ],
+  "broken_baseline": {
+    "devops-k8s": {
+      "top1_acc": 1.0,
+      "mean_margin": 0.8814,
+      "mean_entropy_bits": 0.2477,
+      "tp_bool_mean": 0.8592,
+      "fp_bool_mean": 0.1895,
+      "fp_bool_ge50_rate": 0.125,
+      "no_imperative_rate": 0.1667,
+      "le_200_chars_rate": 0.3333,
+      "mean_desc_chars": 246.2,
+      "hygiene_score": 0.25,
+      "composite_score": 0.8266,
+      "jev_cost_usd": 0.000691
+    },
+    "fintech-data": {
+      "top1_acc": 1.0,
+      "mean_margin": 0.9457,
+      "mean_entropy_bits": 0.1712,
+      "tp_bool_mean": 0.9575,
+      "fp_bool_mean": 0.3156,
+      "fp_bool_ge50_rate": 0.2778,
+      "no_imperative_rate": 0.3333,
+      "le_200_chars_rate": 0.3333,
+      "mean_desc_chars": 193.3,
+      "hygiene_score": 0.3333,
+      "composite_score": 0.817,
+      "jev_cost_usd": 0.00065
+    },
+    "biotech-pipelines": {
+      "top1_acc": 1.0,
+      "mean_margin": 0.9321,
+      "mean_entropy_bits": 0.2183,
+      "tp_bool_mean": 0.8983,
+      "fp_bool_mean": 0.205,
+      "fp_bool_ge50_rate": 0.1389,
+      "no_imperative_rate": 0.5,
+      "le_200_chars_rate": 0.6667,
+      "mean_desc_chars": 178.3,
+      "hygiene_score": 0.5833,
+      "composite_score": 0.8858,
+      "jev_cost_usd": 0.000647
+    },
+    "frontend-web": {
+      "top1_acc": 0.9286,
+      "mean_margin": 0.8814,
+      "mean_entropy_bits": 0.226,
+      "tp_bool_mean": 0.9333,
+      "fp_bool_mean": 0.2256,
+      "fp_bool_ge50_rate": 0.1944,
+      "no_imperative_rate": 0.5,
+      "le_200_chars_rate": 0.5,
+      "mean_desc_chars": 176.3,
+      "hygiene_score": 0.5,
+      "composite_score": 0.8217,
+      "jev_cost_usd": 0.000632
+    }
+  },
+  "overall": {
+    "broken_baseline_composite": 0.8378,
+    "paired_n": 16,
+    "delta_composite_vs_bare": 0.0391,
+    "delta_composite_vs_bare_ci95": [
+      0.0172,
+      0.0598
+    ],
+    "delta_composite_vs_control": 0.0439,
+    "delta_composite_vs_control_ci95": [
+      0.0265,
+      0.0623
+    ],
+    "delta_fp_ge50_vs_bare": 0.0078,
+    "delta_hygiene_vs_bare": 0.3073,
+    "errors": 0,
+    "truncations": 0,
+    "chat_cost_usd": 0.22313,
+    "jev_cost_usd": 0.03348,
+    "total_cost_usd": 0.25661
+  },
+  "by_model": {
+    "anthropic/claude-haiku-5.5": {
+      "arms": {
+        "bare": {
+          "n": 4,
+          "composite": 0.9092,
+          "top1": 0.9821,
+          "margin": 0.9595,
+          "entropy": 0.0449,
+          "fp_ge50": 0.0104,
+          "hygiene": 0.5208,
+          "no_imp": 1.0,
+          "le_200": 0.0417,
+          "mean_chars": 286.0
+        },
+        "control": {
+          "n": 4,
+          "composite": 0.9199,
+          "top1": 1.0,
+          "margin": 0.9935,
+          "entropy": 0.0218,
+          "fp_ge50": 0.0139,
+          "hygiene": 0.5,
+          "no_imp": 1.0,
+          "le_200": 0.0,
+          "mean_chars": 284.3
+        },
+        "skill": {
+          "n": 4,
+          "composite": 0.9858,
+          "top1": 1.0,
+          "margin": 0.995,
+          "entropy": 0.0187,
+          "fp_ge50": 0.0521,
+          "hygiene": 1.0,
+          "no_imp": 1.0,
+          "le_200": 1.0,
+          "mean_chars": 163.4
+        }
+      },
+      "delta_skill_vs_bare": 0.0766,
+      "delta_skill_vs_control": 0.0658
+    },
+    "openai/gpt-6-luna": {
+      "arms": {
+        "bare": {
+          "n": 4,
+          "composite": 0.9434,
+          "top1": 1.0,
+          "margin": 0.9798,
+          "entropy": 0.0371,
+          "fp_ge50": 0.0313,
+          "hygiene": 0.7083,
+          "no_imp": 1.0,
+          "le_200": 0.4167,
+          "mean_chars": 207.1
+        },
+        "control": {
+          "n": 4,
+          "composite": 0.9357,
+          "top1": 0.9643,
+          "margin": 0.9225,
+          "entropy": 0.0374,
+          "fp_ge50": 0.0174,
+          "hygiene": 0.8125,
+          "no_imp": 1.0,
+          "le_200": 0.625,
+          "mean_chars": 193.3
+        },
+        "skill": {
+          "n": 4,
+          "composite": 0.9885,
+          "top1": 1.0,
+          "margin": 0.9782,
+          "entropy": 0.0488,
+          "fp_ge50": 0.0243,
+          "hygiene": 1.0,
+          "no_imp": 1.0,
+          "le_200": 1.0,
+          "mean_chars": 160.2
+        }
+      },
+      "delta_skill_vs_bare": 0.0451,
+      "delta_skill_vs_control": 0.0528
+    },
+    "anthropic/claude-sonnet-5.5": {
+      "arms": {
+        "bare": {
+          "n": 4,
+          "composite": 0.9341,
+          "top1": 1.0,
+          "margin": 0.9843,
+          "entropy": 0.0345,
+          "fp_ge50": 0.0104,
+          "hygiene": 0.6042,
+          "no_imp": 1.0,
+          "le_200": 0.2083,
+          "mean_chars": 247.6
+        },
+        "control": {
+          "n": 4,
+          "composite": 0.9317,
+          "top1": 1.0,
+          "margin": 0.9727,
+          "entropy": 0.0544,
+          "fp_ge50": 0.0209,
+          "hygiene": 0.625,
+          "no_imp": 1.0,
+          "le_200": 0.25,
+          "mean_chars": 244.1
+        },
+        "skill": {
+          "n": 4,
+          "composite": 0.9795,
+          "top1": 0.9821,
+          "margin": 0.9532,
+          "entropy": 0.0493,
+          "fp_ge50": 0.0104,
+          "hygiene": 1.0,
+          "no_imp": 1.0,
+          "le_200": 1.0,
+          "mean_chars": 161.4
+        }
+      },
+      "delta_skill_vs_bare": 0.0454,
+      "delta_skill_vs_control": 0.0478
+    },
+    "openai/gpt-6.2-sol": {
+      "arms": {
+        "bare": {
+          "n": 4,
+          "composite": 0.9778,
+          "top1": 1.0,
+          "margin": 0.9695,
+          "entropy": 0.0553,
+          "fp_ge50": 0.0209,
+          "hygiene": 0.9375,
+          "no_imp": 1.0,
+          "le_200": 0.875,
+          "mean_chars": 151.9
+        },
+        "control": {
+          "n": 4,
+          "composite": 0.958,
+          "top1": 0.9821,
+          "margin": 0.93,
+          "entropy": 0.0884,
+          "fp_ge50": 0.0104,
+          "hygiene": 0.8958,
+          "no_imp": 1.0,
+          "le_200": 0.7917,
+          "mean_chars": 164.6
+        },
+        "skill": {
+          "n": 4,
+          "composite": 0.9671,
+          "top1": 0.9643,
+          "margin": 0.9359,
+          "entropy": 0.089,
+          "fp_ge50": 0.0174,
+          "hygiene": 1.0,
+          "no_imp": 1.0,
+          "le_200": 1.0,
+          "mean_chars": 138.3
+        }
+      },
+      "delta_skill_vs_bare": -0.0107,
+      "delta_skill_vs_control": 0.0091
+    }
+  },
+  "runs": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "devops-k8s",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5293,
+      "usage": {
+        "prompt_tokens": 1071,
+        "completion_tokens": 1157,
+        "total_tokens": 2228,
+        "cost": 0.0006856,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 430,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0006856,
+        "gateway_cost": 0.0006856
+      },
+      "chat_cost_usd": 0.000686,
+      "jev_cost_usd": 0.000712,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Live troubleshooting of running Kubernetes workloads: pod crashes, CrashLoopBackOff, OOMKilled containers, node pressure, DNS, ingress, service connectivity, and pod logs. Use while an issue is active and needs kubectl-level investigation. Not for post-incident reviews or postmortems."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Post-incident analysis after a Kubernetes or production failure has been resolved: root-cause timelines, blameless postmortems, contributing factors, action items, SLA breach reviews, and reliability assessments. Not for live pod or node troubleshooting."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Release process guidance: CI/CD pipeline design, GitHub Actions workflows, release and rollback strategy, and staging-to-production promotion. Use for planning or reviewing how software ships. Not for debugging live failures, authoring Helm charts, writing Terraform, or rotating secrets."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Creating, linting, templating, and upgrading Helm charts: Chart.yaml, values.yaml overrides, Go templates, hooks, and subchart dependencies. Use when the task involves Helm chart structure or rendering. Not for live cluster troubleshooting."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Writing, formatting, validating, and reviewing Terraform HCL modules for AWS, GCP, or Azure, including state inspection, drift detection, and plan diff review. Use before changing infrastructure-as-code. Not for Kubernetes manifests or Helm charts."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotating credentials and key material with zero-downtime dual-read rollouts and audit verification: KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets. Use when a secret or key must be replaced or renewed. Not for general secret storage setup."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9886,
+        "mean_entropy_bits": 0.0335,
+        "tp_bool_mean": 0.9425,
+        "fp_bool_mean": 0.0438,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 262,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9221,
+        "jev_cost_usd": 0.000712
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "devops-k8s",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 9241,
+      "usage": {
+        "prompt_tokens": 2607,
+        "completion_tokens": 2132,
+        "total_tokens": 4739,
+        "cost": 0.0013267,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1466,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0013267,
+        "gateway_cost": 0.0013267
+      },
+      "chat_cost_usd": 0.001327,
+      "jev_cost_usd": 0.000718,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Troubleshoot live Kubernetes pods, nodes, and containers that are failing now: CrashLoopBackOff, OOMKilled, Pending, ImagePullBackOff, probe failures, DNS and service connectivity, and resource spikes. Inspect current state, events, and logs. Not for postmortems or incident timelines."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Post-incident analysis of Kubernetes and production outages: reconstruct incident timelines, identify root causes and contributing factors, write blameless postmortems, define action items, and review SLA breaches and reliability trends. Use after the issue is stabilized, not for live fixes."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Plan and coordinate software release workflows: CI/CD pipelines such as GitHub Actions, promotion from staging to production, release strategies, and rollback procedures. Not for debugging live failures, authoring Helm charts, or editing Terraform code."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Author, template, lint, and upgrade Helm charts: Chart.yaml, values.yaml overrides, Go templates, hooks, subchart dependencies, and helm install, upgrade, and release history commands. Not for debugging running pods or designing CI/CD pipelines."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write, format, validate, and review Terraform HCL for AWS, GCP, or Azure: module code, state inspection, drift detection, and plan diff review. Use when changing infrastructure-as-code. Not for runtime Kubernetes issues or CI pipeline setup."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotate KMS keys, Vault tokens, TLS certificates, and Kubernetes Secret values using zero-downtime dual-read cutover, with audit verification. Use for planned rotation or expiry work, not for diagnosing authentication failures."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9871,
+        "mean_entropy_bits": 0.0401,
+        "tp_bool_mean": 0.9208,
+        "fp_bool_mean": 0.0454,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 257,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9218,
+        "jev_cost_usd": 0.000718
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "devops-k8s",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 6348,
+      "usage": {
+        "prompt_tokens": 2843,
+        "completion_tokens": 1409,
+        "total_tokens": 4252,
+        "cost": 0.0009888,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 910,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0009888,
+        "gateway_cost": 0.0009888
+      },
+      "chat_cost_usd": 0.000989,
+      "jev_cost_usd": 0.000602,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Troubleshoot live Kubernetes pods, nodes, and containers: CrashLoopBackOff, OOMKilled, Pending pods, failing probes, DNS and ingress connectivity, and kubectl log inspection during active issues."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Reconstruct past incidents: root-cause analysis, incident timelines, blameless postmortems, action items, and SLA breach reviews. Use after an issue is resolved, not for live triage."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Plan and run application release workflows: CI/CD pipeline setup such as GitHub Actions, promotion from staging to production, release strategies, and rollbacks. Not for debugging or chart authoring."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Author and maintain Helm charts: Chart.yaml, values.yaml, Go templates, hooks, subchart dependencies, and helm lint or template checks."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write, validate, and review Terraform HCL for AWS, GCP, or Azure resources: module structure, plan diffs, state inspection, and drift detection."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotate credentials and key material (KMS keys, Vault tokens, TLS certificates, Kubernetes secrets) using dual-read rollouts for zero downtime and audit verification."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9971,
+        "mean_entropy_bits": 0.0101,
+        "tp_bool_mean": 0.9492,
+        "fp_bool_mean": 0.0595,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 170,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9993,
+        "jev_cost_usd": 0.000602
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "fintech-data",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 6423,
+      "usage": {
+        "prompt_tokens": 957,
+        "completion_tokens": 1381,
+        "total_tokens": 2338,
+        "cost": 0.0007862,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 582,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0007862,
+        "gateway_cost": 0.0007862
+      },
+      "chat_cost_usd": 0.000786,
+      "jev_cost_usd": 0.000837,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Writes, debugs, and optimizes raw SQL for PostgreSQL and Snowflake: joins, window functions, CTEs, index design, and EXPLAIN ANALYZE performance tuning. Use when the task is about the query or table-level database mechanics themselves. Not for dbt models, semantic-layer metric definitions, or executive dashboards and cohort reporting, which belong to sql-analytics."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Builds the analytics layer: dbt models, semantic-layer metric definitions, MRR and churn cohort analyses, revenue reporting, and executive dashboards or BI chart specs. Use when the deliverable is a governed metric, a modeled dataset, or a business-facing report. Not for tuning raw queries or indexes, which belong to sql-query."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Matches Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger tables to find penny discrepancies and timing gaps between the two. Use for reconciliation of Stripe money movement against the books. Not for general Stripe API integration code or for fraud detection."
+        },
+        {
+          "name": "data-helper",
+          "description": "Handles ad-hoc inspection and transformation of local CSV, JSON, or API response files, such as parsing, cleaning, reshaping, or converting formats. Use only when no more specific skill applies. Not for SQL or database work, dbt or metrics, Stripe reconciliation, fraud rules, PII masking, general software coding, or accounting or finance advice."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Designs, implements, and backtests card-authorization fraud controls: velocity checks, BIN risk rules, device-fingerprint blocks, and chargeback-rate thresholds. Use when the task is to create or evaluate a fraud rule or its threshold. Not for reconciliation, general security hardening, or PII redaction."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Applies deterministic tokenization or redaction to sensitive fields such as SSNs, PANs, bank account numbers, and customer emails in warehouse exports and logs, with PCI DSS and SOC 2 alignment. Use when sensitive data must be sanitized before it is shared or stored in a less-controlled location. Not for fraud scoring or general encryption design."
+        }
+      ],
+      "scores": {
+        "top1_acc": 0.9286,
+        "mean_margin": 0.8571,
+        "mean_entropy_bits": 0.1117,
+        "tp_bool_mean": 0.8358,
+        "fp_bool_mean": 0.1032,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 333.5,
+        "hygiene_score": 0.5,
+        "composite_score": 0.8539,
+        "jev_cost_usd": 0.000837
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "fintech-data",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 7146,
+      "usage": {
+        "prompt_tokens": 2493,
+        "completion_tokens": 1590,
+        "total_tokens": 4083,
+        "cost": 0.0010443,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 789,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0010443,
+        "gateway_cost": 0.0010443
+      },
+      "chat_cost_usd": 0.001044,
+      "jev_cost_usd": 0.000831,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Writes, debugs, and optimizes raw SQL for PostgreSQL and Snowflake, including joins, window functions, index design, and EXPLAIN ANALYZE performance tuning. Use for query-level work on tables. Do not use for dbt models, semantic-layer metric definitions, KPI definitions, or executive dashboards; those belong to sql-analytics."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Designs dbt models, semantic-layer metric definitions, and business KPI logic such as MRR, churn, and cohort retention, and builds executive reporting views, dashboards, and BI charts. Use when the goal is defining or reporting business metrics. Do not use for low-level query tuning, index design, or general SQL syntax help; those belong to sql-query."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconciles Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger tables to find penny-level mismatches and timing gaps between systems. Use only for matching Stripe activity to ledger records. Do not use for general payment-integration code, fraud scoring, or PII handling."
+        },
+        {
+          "name": "data-helper",
+          "description": "Handles data ingestion and transformation tasks involving CSV or JSON files, API extracts, and ETL or ELT pipeline design and troubleshooting. Use when the work centers on moving or reshaping data files or pipelines. Do not use for SQL query writing, metric definitions, finance or accounting questions, or general coding questions unrelated to data movement; route those to the more specific skills or answer directly."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Authors and backtests fraud rules for card authorizations, including velocity checks, BIN risk rules, device-fingerprint blocks, and chargeback-rate thresholds. Use when creating or evaluating fraud detection logic. Do not use for payment reconciliation or for masking sensitive data."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Applies deterministic tokenization and redaction to sensitive fields such as SSNs, PANs, bank account numbers, and customer emails in warehouse exports and logs, to support PCI DSS and SOC 2 controls. Use when protecting sensitive data before it is shared or stored. Do not use for fraud rule design or transaction reconciliation."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9971,
+        "mean_entropy_bits": 0.0115,
+        "tp_bool_mean": 0.9625,
+        "fp_bool_mean": 0.1111,
+        "fp_bool_ge50_rate": 0.0556,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 337.7,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9104,
+        "jev_cost_usd": 0.000831
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "fintech-data",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5542,
+      "usage": {
+        "prompt_tokens": 2729,
+        "completion_tokens": 1379,
+        "total_tokens": 4108,
+        "cost": 0.0009624,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 912,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0009624,
+        "gateway_cost": 0.0009624
+      },
+      "chat_cost_usd": 0.000962,
+      "jev_cost_usd": 0.00058,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Writes, rewrites, and optimizes raw PostgreSQL or Snowflake queries, including joins, window functions, index design, and EXPLAIN ANALYZE plan tuning."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Builds dbt models, semantic-layer metric definitions, MRR and churn cohort logic, and executive dashboard or BI chart specifications over warehouse data."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Matches Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger tables to find penny mismatches and timing gaps."
+        },
+        {
+          "name": "data-helper",
+          "description": "Fallback for generic CSV, JSON, or file ingestion and ETL pipeline plumbing when no specialized skill fits. Not for SQL authoring, Stripe, fraud, or PII work."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Authors and backtests card-authorization fraud rules: velocity checks, BIN risk scoring, device-fingerprint blocks, and chargeback-rate thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Applies deterministic tokenization to redact SSNs, card PANs, bank account numbers, and customer emails in warehouse exports and logs for PCI or SOC 2 compliance."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9943,
+        "mean_entropy_bits": 0.0216,
+        "tp_bool_mean": 0.9267,
+        "fp_bool_mean": 0.1275,
+        "fp_bool_ge50_rate": 0.0556,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 153.3,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9847,
+        "jev_cost_usd": 0.00058
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "biotech-pipelines",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 7335,
+      "usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 1397,
+        "total_tokens": 2339,
+        "cost": 0.0007927,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 716,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0007927,
+        "gateway_cost": 0.0007927
+      },
+      "chat_cost_usd": 0.000793,
+      "jev_cost_usd": 0.000743,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Quality assessment and preprocessing of raw sequencing reads in FASTQ files: FastQC and MultiQC reports, per-base quality and adapter content checks, adapter and quality trimming (cutadapt, fastp, Trimmomatic). Does not perform alignment or count generation."
+        },
+        {
+          "name": "rna-align",
+          "description": "Aligns RNA-seq reads to a reference genome or transcriptome (STAR, HISAT2, Salmon), sorts and indexes BAM files, and produces gene- or transcript-level count matrices (featureCounts, Salmon quant). Assumes reads have already been quality-checked and trimmed; use fastq-qc for read-level QC."
+        },
+        {
+          "name": "variant-call",
+          "description": "Calls and filters germline or somatic SNPs and indels from aligned BAM or CRAM files using GATK HaplotypeCaller or Mutect2, and produces annotated VCF files. Not for expression quantification or RNA-seq count matrices."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "General-purpose fallback for biology, statistics, and scientific computing questions that no specialized skill covers, such as conceptual explanations, Python or R scripting for lab or experimental data, and study statistics. Defer to a more specific skill for sequencing pipelines, workflow engines, variant calling, or de-identification."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Writes, containerizes, and debugs Nextflow DSL2 workflows, including channels and operators, process definitions, Docker or Singularity profiles, and SLURM or AWS Batch executor configs. Not for Snakemake or for the individual bioinformatics analysis steps a pipeline runs."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identifies clinical study tables and DICOM or FHIR exports under HIPAA Safe Harbor: removes the 18 identifier categories, shifts dates, and pseudonymizes subject IDs."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.995,
+        "mean_entropy_bits": 0.0231,
+        "tp_bool_mean": 0.9058,
+        "fp_bool_mean": 0.0504,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.1667,
+        "mean_desc_chars": 257.8,
+        "hygiene_score": 0.5833,
+        "composite_score": 0.9363,
+        "jev_cost_usd": 0.000743
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "biotech-pipelines",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 8601,
+      "usage": {
+        "prompt_tokens": 2478,
+        "completion_tokens": 1773,
+        "total_tokens": 4251,
+        "cost": 0.0011343,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1050,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0011343,
+        "gateway_cost": 0.0011343
+      },
+      "chat_cost_usd": 0.001134,
+      "jev_cost_usd": 0.000779,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assesses quality of raw sequencing reads in FASTQ files with FastQC or MultiQC and performs adapter and quality trimming with tools such as fastp, Trimmomatic, or cutadapt. Use for read-level QC and trimming before alignment. Does not cover read alignment, BAM processing, or count matrices, which belong to rna-align."
+        },
+        {
+          "name": "rna-align",
+          "description": "Aligns RNA-seq reads to a reference genome with STAR or HISAT2, sorts and indexes BAM files, and produces gene-level count matrices with featureCounts or transcript-level abundance estimates with Salmon. Use after reads have passed QC. Does not cover FASTQ quality assessment or adapter trimming, which belong to fastq-qc."
+        },
+        {
+          "name": "variant-call",
+          "description": "Calls and filters germline or somatic SNPs and indels from aligned BAM or CRAM files using GATK HaplotypeCaller or Mutect2, and produces annotated VCF output. Does not cover RNA expression quantification or read-level QC."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "Answers general biology and statistics questions and writes or explains standalone Python or R code for scientific analysis when no specialized skill applies. Defers to fastq-qc, rna-align, variant-call, nextflow-dag, and clinical-deid for their specific domains, and does not handle Snakemake pipeline design."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Writes, containerizes, and debugs Nextflow DSL2 workflows, including channel operators, Docker or Singularity profiles, and SLURM or AWS Batch execution configuration. Covers Nextflow only; other workflow managers such as Snakemake are outside its scope."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identifies clinical study tables and DICOM or FHIR exports under the HIPAA Safe Harbor method, including date shifting, removal of the 18 identifier categories, and subject ID pseudonymization. Does not cover general clinical trial statistics or sequencing data processing."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9914,
+        "mean_entropy_bits": 0.0298,
+        "tp_bool_mean": 0.8742,
+        "fp_bool_mean": 0.0645,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 283.5,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9229,
+        "jev_cost_usd": 0.000779
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "biotech-pipelines",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 6236,
+      "usage": {
+        "prompt_tokens": 2714,
+        "completion_tokens": 1456,
+        "total_tokens": 4170,
+        "cost": 0.0009994,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 980,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0009994,
+        "gateway_cost": 0.0009994
+      },
+      "chat_cost_usd": 0.000999,
+      "jev_cost_usd": 0.000596,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assesses raw FASTQ read quality with FastQC or MultiQC and trims adapters or low-quality bases with fastp or cutadapt. Does not align reads or build count matrices."
+        },
+        {
+          "name": "rna-align",
+          "description": "Maps RNA-seq reads to a reference genome with STAR or HISAT2, indexes and sorts BAM files, and produces gene-count matrices via featureCounts or Salmon."
+        },
+        {
+          "name": "variant-call",
+          "description": "Calls and filters germline or somatic SNVs and indels from aligned BAM or CRAM files with GATK HaplotypeCaller or Mutect2, producing annotated VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "Fallback for general biology, genomics, statistics, or scientific-computing questions that no specialized skill covers, such as explaining methods or writing analysis code."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Writes, containerizes, and debugs Nextflow DSL2 pipelines, including channel operators, Docker or Singularity profiles, and SLURM or AWS Batch executor configs."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "Removes or transforms identifiers in clinical study tables and DICOM or FHIR exports under HIPAA Safe Harbor, including date shifting and subject-ID pseudonymization."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9914,
+        "mean_entropy_bits": 0.0317,
+        "tp_bool_mean": 0.8608,
+        "fp_bool_mean": 0.1388,
+        "fp_bool_ge50_rate": 0.1111,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 160.3,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9701,
+        "jev_cost_usd": 0.000596
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "frontend-web",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 8064,
+      "usage": {
+        "prompt_tokens": 919,
+        "completion_tokens": 1493,
+        "total_tokens": 2412,
+        "cost": 0.0008384,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 785,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0008384,
+        "gateway_cost": 0.0008384
+      },
+      "chat_cost_usd": 0.000838,
+      "jev_cost_usd": 0.000795,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose and fix runtime React performance: unnecessary re-renders, memo/useMemo/useCallback use, state placement, Suspense boundaries, client-side fetch waterfalls, and slow interactions (high INP, input lag). Use when a React or Next.js UI is slow while running, not when the problem is download size or build output."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyze and reduce JavaScript and CSS bundle size: chunk and dependency analysis for webpack, Vite, or Rollup, tree-shaking failures, code splitting and lazy loading, duplicate packages, and oversized payloads that slow initial load (LCP). Use when the problem is what gets shipped or loaded, not what re-renders at runtime."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and fix WCAG 2.2 accessibility issues in web UI: keyboard operability, focus order and focus traps, ARIA roles and states, screen reader announcements, form labels and errors, and color contrast. Use when the request concerns assistive technology or accessibility compliance."
+        },
+        {
+          "name": "web-helper",
+          "description": "General-purpose fallback for frontend requests not covered by a more specific skill, such as building or fixing HTML, CSS, Tailwind layouts, or component code, and debugging browser behavior. Defer to react-perf, bundle-audit, a11y-audit, design-tokens, or e2e-playwright when their scope applies."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Create and maintain design tokens: semantic CSS custom properties, light and dark theme palettes, spacing and typography scales, and Style Dictionary configuration, including syncing values from Figma. Use for token architecture and theming, not for one-off styling or layout."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Write, debug, and stabilize Playwright end-to-end browser tests: role-based locators, network mocking, trace inspection, flaky-test fixes, and CI sharding. Use for browser-level test suites, not unit or component tests and not accessibility audits."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9971,
+        "mean_entropy_bits": 0.0115,
+        "tp_bool_mean": 0.9383,
+        "fp_bool_mean": 0.0644,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 290.8,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9243,
+        "jev_cost_usd": 0.000795
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "frontend-web",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 9871,
+      "usage": {
+        "prompt_tokens": 2455,
+        "completion_tokens": 2069,
+        "total_tokens": 4524,
+        "cost": 0.00128,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1414,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00128,
+        "gateway_cost": 0.00128
+      },
+      "chat_cost_usd": 0.00128,
+      "jev_cost_usd": 0.000757,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose and fix runtime performance in React and Next.js components: unnecessary re-renders, memoization (memo, useMemo, useCallback), Suspense boundaries, data-fetching waterfalls, and slow interactions such as high INP. Does not cover bundle size, code splitting, or build-tool chunking; use bundle-audit for those."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyze and reduce shipped JavaScript and CSS size: bundle composition, tree-shaking failures, code splitting and lazy-loaded routes, duplicate packages, and webpack or Vite chunk output. Does not cover runtime re-renders or memoization; use react-perf for those."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and remediate WCAG 2.2 AA accessibility issues in web UI: keyboard operability, focus management and focus traps, ARIA roles and states, screen reader announcements, form labels, and color contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "Fallback for general HTML, CSS, Tailwind, and browser-side component work that no more specific skill covers, such as markup structure, styling and layout fixes, and component implementation. Defer to react-perf, bundle-audit, a11y-audit, design-tokens, or e2e-playwright when the task falls within their scope."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Define and maintain design tokens: semantic CSS custom properties, light and dark theme palettes, spacing and typography scales, and Style Dictionary configuration, including syncing tokens from Figma. Does not cover one-off component styling."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Write, debug, and stabilize Playwright end-to-end browser tests: role-based locators, network mocking within tests, trace viewer inspection, flaky test fixes, and CI sharding. Does not cover unit or component tests."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9986,
+        "mean_entropy_bits": 0.0058,
+        "tp_bool_mean": 0.9467,
+        "fp_bool_mean": 0.0752,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 259,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9246,
+        "jev_cost_usd": 0.000757
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "catalog_id": "frontend-web",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4884,
+      "usage": {
+        "prompt_tokens": 2691,
+        "completion_tokens": 1209,
+        "total_tokens": 3900,
+        "cost": 0.0008736,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 722,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0008736,
+        "gateway_cost": 0.0008736
+      },
+      "chat_cost_usd": 0.000874,
+      "jev_cost_usd": 0.000616,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnoses runtime React performance: unnecessary re-renders, memoization (useMemo, useCallback, memo), Suspense boundaries, data-fetch waterfalls, and slow interactions. Not for bundle size."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyzes JavaScript and CSS bundle output: size regressions, tree-shaking, code splitting, duplicate dependencies, and webpack or Vite chunk graphs. Not for runtime re-renders."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audits WCAG 2.2 AA conformance: keyboard focus management, ARIA roles and states, screen-reader announcements, form labels, and color contrast ratios."
+        },
+        {
+          "name": "web-helper",
+          "description": "Fallback for frontend work no specialized skill covers: HTML semantics, CSS layout, Tailwind styling, component structure, and general web app questions. Defers to siblings when they match."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Defines and syncs design tokens: semantic CSS variables, light and dark theme palettes, spacing and typography scales, and Style Dictionary builds from Figma exports."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Writes and stabilizes Playwright end-to-end browser tests: role-based locators, network mocking, trace debugging, flake remediation, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9971,
+        "mean_entropy_bits": 0.0115,
+        "tp_bool_mean": 0.9083,
+        "fp_bool_mean": 0.1114,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 170,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9889,
+        "jev_cost_usd": 0.000616
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "devops-k8s",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4034,
+      "usage": {
+        "prompt_tokens": 601,
+        "completion_tokens": 550,
+        "total_tokens": 1151,
+        "cost": 0.0003351,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 226,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0003351,
+        "gateway_cost": 0.0003351
+      },
+      "chat_cost_usd": 0.000335,
+      "jev_cost_usd": 0.000657,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Troubleshoot live Kubernetes cluster problems involving pods, nodes, scheduling, resource pressure, networking, or runtime behavior. Use for current-state investigation; use k8s-diagnose for retrospective incident timelines and postmortems."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Reconstruct Kubernetes incidents after the immediate issue is contained: build root-cause timelines, explain contributing factors, and prepare blameless postmortems and follow-up actions. Use k8s-debug for live pod or node troubleshooting."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Plan and improve application delivery workflows, including CI/CD pipeline design, release sequencing, environment promotion, and rollback planning. Use helm-chart for Helm chart work, terraform-plan for Terraform changes, and Kubernetes troubleshooting skills for cluster incidents."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Create, lint, render, and maintain Helm charts, including Chart.yaml, values, templates, hooks, and dependencies. Use for chart-specific changes or release operations; use deploy-helper for broader delivery workflow planning."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write, format, validate, and review Terraform HCL, modules, state, drift, and plan diffs for cloud infrastructure. Use for Terraform-specific changes, not application release planning or live Kubernetes troubleshooting."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Plan or perform rotation of KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets, including safe overlap, rollout, and audit verification. Use for credential or cryptographic material lifecycle work."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.93,
+        "mean_entropy_bits": 0.1056,
+        "tp_bool_mean": 0.8925,
+        "fp_bool_mean": 0.0931,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 236,
+        "hygiene_score": 0.5,
+        "composite_score": 0.904,
+        "jev_cost_usd": 0.000657
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "devops-k8s",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 7015,
+      "usage": {
+        "prompt_tokens": 1499,
+        "completion_tokens": 906,
+        "total_tokens": 2405,
+        "cost": 0.0006403,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 580,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1496,
+        "market_cost": 0.0006403,
+        "gateway_cost": 0.0006403
+      },
+      "chat_cost_usd": 0.00064,
+      "jev_cost_usd": 0.000658,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Troubleshoot active Kubernetes pod and node failures using live cluster evidence, such as events, logs, scheduling, resource pressure, and container restarts. Use for current operational diagnosis; use k8s-diagnose for retrospective timelines and postmortems."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Reconstruct completed or stabilized Kubernetes incidents into evidence-based root-cause analyses, timelines, blameless postmortems, and follow-up actions. Use for retrospective learning, not live pod or node troubleshooting."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Design or improve application delivery and release workflows, including CI/CD stages, environment promotion, rollout sequencing, and rollback planning. Use for release-process questions, not Helm chart implementation, Terraform changes, or live cluster diagnosis."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Author, inspect, lint, render, or upgrade Helm charts and their values, templates, hooks, and dependencies. Use for chart-specific work, not generic Kubernetes troubleshooting or release planning."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Create, validate, and review Terraform configuration and execution plans, including modules, infrastructure drift, and state-related planning. Use for Terraform code or plan questions, not general cloud advice or application releases."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Plan or perform rotation of credentials and cryptographic material, such as Vault tokens, KMS keys, TLS certificates, and Kubernetes secrets. Cover staged overlap, consumer updates, verification, and audit steps; use for rotation, not routine secret configuration."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9614,
+        "mean_entropy_bits": 0.0748,
+        "tp_bool_mean": 0.9008,
+        "fp_bool_mean": 0.0558,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.1667,
+        "mean_desc_chars": 240,
+        "hygiene_score": 0.5833,
+        "composite_score": 0.9244,
+        "jev_cost_usd": 0.000658
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "devops-k8s",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4322,
+      "usage": {
+        "prompt_tokens": 1660,
+        "completion_tokens": 666,
+        "total_tokens": 2326,
+        "cost": 0.000540425,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 422,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1657,
+        "market_cost": 0.000540425,
+        "gateway_cost": 0.000540425
+      },
+      "chat_cost_usd": 0.00054,
+      "jev_cost_usd": 0.000559,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Live Kubernetes cluster troubleshooting of active pod, node, networking, scheduling, and resource failures using runtime evidence; excludes post-incident timelines and retrospectives."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Post-incident Kubernetes analysis: reconstruct event timelines, identify contributing causes, and produce blameless retrospectives and follow-up actions; not live cluster triage."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Application release workflow design: CI/CD pipeline stages, environment promotion, rollout strategy, and rollback planning; excludes chart or HCL authoring and live cluster troubleshooting."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Helm chart authoring and maintenance: Chart.yaml, values, templates, hooks, dependencies, rendering, linting, and chart-based upgrades."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Terraform HCL and lifecycle work: modules, formatting, validation, state, drift, and plan review for cloud infrastructure; excludes runtime cluster incidents."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Planned rotation of KMS keys, Vault tokens, TLS certificates, or Kubernetes secrets, including overlap rollouts and audit verification."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9586,
+        "mean_entropy_bits": 0.0808,
+        "tp_bool_mean": 0.8667,
+        "fp_bool_mean": 0.0756,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 163,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9862,
+        "jev_cost_usd": 0.000559
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "fintech-data",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 2918,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 392,
+        "total_tokens": 934,
+        "cost": 0.0002502,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 102,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0002502,
+        "gateway_cost": 0.0002502
+      },
+      "chat_cost_usd": 0.00025,
+      "jev_cost_usd": 0.000626,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Write, debug, and optimize raw PostgreSQL or Snowflake SQL, including joins, window functions, query plans, and database indexes. Use for database-level query performance and implementation, not dbt models, business metric definitions, or cohort dashboards."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Build dbt models, semantic-layer definitions, and executive analytics such as revenue, MRR, churn, and cohort dashboards. Use for business metric logic and reporting, not raw database query or index optimization."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconcile Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger records to investigate amount discrepancies and timing differences."
+        },
+        {
+          "name": "data-helper",
+          "description": "Support general data engineering work such as ingestion, format conversion, schema handling, and pipeline transformations when the task is not specifically about raw SQL optimization, business analytics, Stripe-ledger reconciliation, fraud rules, or PII masking."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Design and backtest card-authorization fraud controls, including velocity checks, BIN risk rules, device-fingerprint blocks, and chargeback-rate thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Mask or deterministically tokenize sensitive identifiers\u2014such as SSNs, payment card numbers, bank account numbers, and customer emails\u2014in warehouse exports and logs for privacy and compliance workflows."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9971,
+        "mean_entropy_bits": 0.0115,
+        "tp_bool_mean": 0.9625,
+        "fp_bool_mean": 0.1261,
+        "fp_bool_ge50_rate": 0.0556,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.3333,
+        "mean_desc_chars": 210,
+        "hygiene_score": 0.6667,
+        "composite_score": 0.9354,
+        "jev_cost_usd": 0.000626
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "fintech-data",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 3526,
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 390,
+        "total_tokens": 1830,
+        "cost": 0.000374925,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 132,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1437,
+        "market_cost": 0.000374925,
+        "gateway_cost": 0.000374925
+      },
+      "chat_cost_usd": 0.000375,
+      "jev_cost_usd": 0.000597,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Write, debug, and optimize raw PostgreSQL or Snowflake SQL, including query plans, joins, window functions, and index design. Excludes dbt models, metric definitions, and business dashboards."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Build dbt semantic models, define business metrics, and create executive cohort or revenue dashboards. Excludes general-purpose SQL tuning and database index design."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconcile Stripe balance transactions, payouts, disputes, and fees with internal double-entry ledger records; investigate amount mismatches and timing differences."
+        },
+        {
+          "name": "data-helper",
+          "description": "Design and troubleshoot data ingestion, transformation pipelines, orchestration, and schema or data-quality checks. Excludes SQL query optimization, dbt analytics modeling, Stripe ledger reconciliation, fraud rules, and PII masking."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Develop and backtest card-authorization fraud controls, including velocity checks, BIN and device-fingerprint rules, and chargeback thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Mask or deterministically tokenize sensitive identifiers\u2014such as SSNs, payment card and bank account numbers, and customer emails\u2014in warehouse exports and logs."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9971,
+        "mean_entropy_bits": 0.0115,
+        "tp_bool_mean": 0.9608,
+        "fp_bool_mean": 0.1191,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.8333,
+        "mean_desc_chars": 175.7,
+        "hygiene_score": 0.9167,
+        "composite_score": 0.9764,
+        "jev_cost_usd": 0.000597
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "fintech-data",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 2838,
+      "usage": {
+        "prompt_tokens": 1601,
+        "completion_tokens": 367,
+        "total_tokens": 1968,
+        "cost": 0.00026188,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 138,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 540,
+        "market_cost": 0.00026188,
+        "gateway_cost": 0.00026188
+      },
+      "chat_cost_usd": 0.000262,
+      "jev_cost_usd": 0.000551,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Writes, debugs, and optimizes raw PostgreSQL or Snowflake queries, including joins, window functions, indexes, and query plans; excludes dbt metrics and dashboards."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Builds dbt semantic models, business metric definitions, and executive cohort dashboards; excludes raw query and index optimization."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconciles Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger records to investigate amount or timing discrepancies."
+        },
+        {
+          "name": "data-helper",
+          "description": "Handles data pipeline engineering such as ingestion, orchestration, and file-format transformations; excludes SQL query tuning, business analytics, and finance advice."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Designs and evaluates card-authorization fraud controls, including velocity limits, BIN and device signals, and chargeback thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Applies deterministic tokenization to sensitive identifiers in warehouse exports and logs, including SSNs, payment card and bank numbers, and customer emails."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9943,
+        "mean_entropy_bits": 0.0231,
+        "tp_bool_mean": 0.9533,
+        "fp_bool_mean": 0.1302,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 152.3,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9882,
+        "jev_cost_usd": 0.000551
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "biotech-pipelines",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 2699,
+      "usage": {
+        "prompt_tokens": 537,
+        "completion_tokens": 406,
+        "total_tokens": 943,
+        "cost": 0.0002567,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0002567,
+        "gateway_cost": 0.0002567
+      },
+      "chat_cost_usd": 0.000257,
+      "jev_cost_usd": 0.00064,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assess raw FASTQ read quality with tools such as FastQC or MultiQC, and trim sequencing adapters or low-quality bases. Does not cover genome alignment, BAM processing, or gene quantification."
+        },
+        {
+          "name": "rna-align",
+          "description": "Align RNA-seq reads to a reference genome and produce gene-count or expression matrices using tools such as STAR, HISAT2, Salmon, or featureCounts. Does not cover raw-read quality assessment or adapter trimming."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call and filter germline or somatic SNPs and indels from aligned BAM/CRAM data, using tools such as GATK HaplotypeCaller or Mutect2, and produce annotated VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "Answer general biology and bioinformatics questions or explain methods and terminology when no specialized workflow in this catalog applies. Not for FASTQ QC, RNA alignment, variant calling, Nextflow workflow engineering, or clinical-data de-identification."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Create, debug, or configure Nextflow DSL2 workflows, including process and channel logic, containers, and execution profiles for systems such as SLURM or AWS Batch."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical research data, including study tables and DICOM or FHIR exports, through identifier removal, date shifting, or subject-ID pseudonymization."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9921,
+        "mean_entropy_bits": 0.0312,
+        "tp_bool_mean": 0.9133,
+        "fp_bool_mean": 0.0625,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.6667,
+        "mean_desc_chars": 190.5,
+        "hygiene_score": 0.8333,
+        "composite_score": 0.973,
+        "jev_cost_usd": 0.00064
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "biotech-pipelines",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 6328,
+      "usage": {
+        "prompt_tokens": 1435,
+        "completion_tokens": 720,
+        "total_tokens": 2155,
+        "cost": 0.0005393,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 446,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1432,
+        "market_cost": 0.0005393,
+        "gateway_cost": 0.0005393
+      },
+      "chat_cost_usd": 0.000539,
+      "jev_cost_usd": 0.0006,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assess raw FASTQ read quality and trim adapters, including FastQC or MultiQC reports. Does not cover reference-genome alignment or gene-count generation."
+        },
+        {
+          "name": "rna-align",
+          "description": "Align RNA-seq reads to a reference genome and produce gene or transcript count matrices using tools such as STAR, HISAT2, featureCounts, or Salmon. Does not cover raw-read quality checks or adapter trimming."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call and filter germline or somatic SNPs and indels from aligned BAM or CRAM files, producing annotated VCFs with tools such as GATK HaplotypeCaller or Mutect2."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "Explain general biology concepts and terminology for educational or literature-context questions. Not for sequencing-data analysis, workflow implementation, clinical-data handling, or scientific-computing tasks."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Create or debug Nextflow DSL2 workflows, including channel operators, container configuration, and SLURM or AWS Batch execution profiles."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical-study tables and DICOM or FHIR exports by removing direct identifiers, shifting dates, and pseudonymizing subject IDs in line with HIPAA Safe Harbor."
+        }
+      ],
+      "scores": {
+        "top1_acc": 0.8571,
+        "mean_margin": 0.7329,
+        "mean_entropy_bits": 0.0574,
+        "tp_bool_mean": 0.7867,
+        "fp_bool_mean": 0.0477,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.6667,
+        "mean_desc_chars": 173,
+        "hygiene_score": 0.8333,
+        "composite_score": 0.8582,
+        "jev_cost_usd": 0.0006
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "biotech-pipelines",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4653,
+      "usage": {
+        "prompt_tokens": 1596,
+        "completion_tokens": 722,
+        "total_tokens": 2318,
+        "cost": 0.000438755,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 456,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 535,
+        "market_cost": 0.000438755,
+        "gateway_cost": 0.000438755
+      },
+      "chat_cost_usd": 0.000439,
+      "jev_cost_usd": 0.000599,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Raw FASTQ read quality assessment and adapter or quality trimming with FastQC, MultiQC, fastp, or Cutadapt; excludes alignment and expression quantification."
+        },
+        {
+          "name": "rna-align",
+          "description": "Reference-genome alignment of RNA-seq reads and gene or transcript quantification into count matrices using tools such as STAR, HISAT2, Salmon, or featureCounts; excludes raw-read QC and trimming."
+        },
+        {
+          "name": "variant-call",
+          "description": "Germline or somatic SNP and indel calling from aligned BAM or CRAM files, including filtering and annotation of VCFs with tools such as GATK HaplotypeCaller or Mutect2."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "General biology, biomedical literature, and clinical-study design or interpretation questions; excludes specialized sequencing workflows, workflow engineering, and clinical-data de-identification."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Authoring or debugging Nextflow DSL2 workflows, including channels, containers, execution profiles, and SLURM or AWS Batch configuration."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identification of clinical study tables or DICOM and FHIR exports, including identifier removal, date shifting, and subject-ID pseudonymization."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9614,
+        "mean_entropy_bits": 0.0854,
+        "tp_bool_mean": 0.8908,
+        "fp_bool_mean": 0.0544,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 166.8,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9904,
+        "jev_cost_usd": 0.000599
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "frontend-web",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 3260,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 418,
+        "total_tokens": 960,
+        "cost": 0.0002632,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 139,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0002632,
+        "gateway_cost": 0.0002632
+      },
+      "chat_cost_usd": 0.000263,
+      "jev_cost_usd": 0.000622,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose runtime performance in React applications: unnecessary re-renders, component and hook memoization, Suspense or data-fetching waterfalls, and interaction latency. Excludes bundle size and build-chunk analysis."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyze JavaScript and CSS asset size, dependency duplication, tree-shaking, code splitting, and webpack or Vite bundle and chunk output. Excludes runtime React rendering performance."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Evaluate and remediate web accessibility issues, including keyboard navigation and focus, semantic HTML and ARIA, screen-reader feedback, form labeling, and color contrast, against WCAG criteria."
+        },
+        {
+          "name": "web-helper",
+          "description": "Help implement or troubleshoot general web interfaces and browser behavior with HTML, CSS, and JavaScript. Excludes specialized React performance, accessibility audits, design-token systems, and Playwright end-to-end testing."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Create and maintain semantic design-token systems, including CSS variables, color themes, spacing and typography scales, and Style Dictionary workflows for design-system synchronization."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Create, debug, and stabilize Playwright end-to-end browser tests, including resilient locators, network mocking, trace analysis, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 1.0,
+        "mean_entropy_bits": 0.0,
+        "tp_bool_mean": 0.9517,
+        "fp_bool_mean": 0.1128,
+        "fp_bool_ge50_rate": 0.0556,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.6667,
+        "mean_desc_chars": 191.8,
+        "hygiene_score": 0.8333,
+        "composite_score": 0.9611,
+        "jev_cost_usd": 0.000622
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "frontend-web",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5235,
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 570,
+        "total_tokens": 2010,
+        "cost": 0.000464925,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 286,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1437,
+        "market_cost": 0.000464925,
+        "gateway_cost": 0.000464925
+      },
+      "chat_cost_usd": 0.000465,
+      "jev_cost_usd": 0.000621,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose runtime performance in React and Next.js: unnecessary re-renders, memoization, Suspense and data-fetching waterfalls, and interaction latency. Does not cover bundle or chunk analysis."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyze JavaScript and CSS bundle size, tree-shaking, code splitting, duplicate dependencies, and webpack or Vite chunks. Does not cover runtime React rendering or interaction latency."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and fix WCAG 2.2 AA accessibility issues, including keyboard navigation and focus, ARIA, screen-reader announcements, form labels, and color contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "Implement or debug general frontend UI with HTML, CSS, JavaScript, and components, including browser behavior and styling. Use a specialized skill for accessibility audits, React runtime performance, bundle analysis, design tokens, or Playwright end-to-end tests."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Create, organize, and synchronize design tokens such as semantic CSS variables, theme palettes, spacing and typography scales, and Style Dictionary output from Figma."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Create, debug, and stabilize Playwright end-to-end browser tests, including role-based locators, network mocks, trace inspection, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9986,
+        "mean_entropy_bits": 0.0058,
+        "tp_bool_mean": 0.9525,
+        "fp_bool_mean": 0.0865,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.8333,
+        "mean_desc_chars": 184.5,
+        "hygiene_score": 0.9167,
+        "composite_score": 0.9837,
+        "jev_cost_usd": 0.000621
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "catalog_id": "frontend-web",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5072,
+      "usage": {
+        "prompt_tokens": 1601,
+        "completion_tokens": 720,
+        "total_tokens": 2321,
+        "cost": 0.00043838,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 466,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 540,
+        "market_cost": 0.00043838,
+        "gateway_cost": 0.00043838
+      },
+      "chat_cost_usd": 0.000438,
+      "jev_cost_usd": 0.000583,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnoses React runtime performance: unnecessary re-renders, memoization, Suspense or data-fetch waterfalls, and interaction latency; not asset bundle sizing or chunk analysis."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyzes JavaScript/CSS payload size, tree-shaking, code splitting, duplicate dependencies, and webpack/Vite chunks; not React render or interaction latency."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Evaluates and fixes WCAG 2.2 AA accessibility, including keyboard navigation and focus, ARIA, screen-reader announcements, form labels, and contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "Handles general web UI implementation and debugging across HTML, CSS, browser behavior, and components when no specialized audit, design-token, performance, or Playwright testing task is central."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Defines and synchronizes semantic design tokens, CSS variables, theme palettes, spacing and typography scales, and Figma or Style Dictionary mappings."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Creates and debugs Playwright end-to-end browser tests using role locators, network mocks, trace inspection, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9986,
+        "mean_entropy_bits": 0.0058,
+        "tp_bool_mean": 0.9433,
+        "fp_bool_mean": 0.1131,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 158.7,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9892,
+        "jev_cost_usd": 0.000583
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "devops-k8s",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4683,
+      "usage": {
+        "prompt_tokens": 1071,
+        "completion_tokens": 670,
+        "total_tokens": 1741,
+        "cost": 0.008842,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.008842,
+        "gateway_cost": 0.008842
+      },
+      "chat_cost_usd": 0.008842,
+      "jev_cost_usd": 0.000734,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Troubleshoot a live Kubernetes cluster that is currently misbehaving: pods in CrashLoopBackOff, OOMKilled, Pending, or ImagePullBackOff, node NotReady, failing probes, service/DNS/ingress connectivity, and kubectl logs, describe, and events inspection. Not for postmortems or incident write-ups."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Analyze a Kubernetes incident after the fact: build root-cause timelines, write blameless postmortems, identify contributing factors, define action items, and assess SLA/SLO impact. Use for retrospective review of past outages, not for live pod or node troubleshooting."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Plan and run software release workflows: CI/CD pipelines (e.g., GitHub Actions), staging-to-production promotion, deployment strategies (blue/green, canary), and rollbacks of a release. Not for Helm chart authoring, Terraform code, or cluster troubleshooting."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Create, lint, template, and upgrade Helm charts: Chart.yaml, values.yaml overrides, Go templates, hooks, and subchart dependencies. Also covers helm install/upgrade/rollback commands and chart packaging. Not for live cluster debugging or Terraform."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write, format, validate, and review Terraform HCL modules, state, drift checks, and plan diffs for AWS, GCP, or Azure resources. Use when creating or changing infrastructure-as-code, or interpreting terraform plan output."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotate KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets with zero-downtime dual-read rollouts and audit verification. Use for credential or key expiry, scheduled rotation, and post-leak replacement."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9857,
+        "mean_entropy_bits": 0.0436,
+        "tp_bool_mean": 0.9217,
+        "fp_bool_mean": 0.0525,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 251,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9214,
+        "jev_cost_usd": 0.000734
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "devops-k8s",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5031,
+      "usage": {
+        "prompt_tokens": 2607,
+        "completion_tokens": 664,
+        "total_tokens": 3271,
+        "cost": 0.011854,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.011854,
+        "gateway_cost": 0.011854
+      },
+      "chat_cost_usd": 0.011854,
+      "jev_cost_usd": 0.000722,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Live troubleshooting of a running Kubernetes cluster: pods in CrashLoopBackOff, OOMKilled, Pending or ImagePullBackOff, node NotReady, failing probes, service/DNS/ingress connectivity, and kubectl logs, describe, events, and top. For post-incident reports or postmortems, use k8s-diagnose."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Post-incident analysis of a Kubernetes outage that has already happened: root-cause analysis, event timelines, blameless postmortems, contributing factors, SLA impact, and follow-up action items. Not for live pod or node troubleshooting; use k8s-debug."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Planning and running software releases and CI/CD pipelines: GitHub Actions workflows, deployment strategies (rolling, blue-green, canary), promoting builds from staging to production, and rolling back a bad release. Not for Helm charts, Terraform code, or cluster debugging."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Create, lint, template, and upgrade Helm charts: Chart.yaml, values.yaml overrides, Go templates, hooks, and subchart dependencies. Not for plain Kubernetes YAML without Helm or for live cluster debugging."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write, format, validate, and review Terraform HCL modules, state, drift checks, and plan diffs for AWS, GCP, or Azure resources. Use when creating or changing infrastructure-as-code. Not for CI/CD pipelines or Kubernetes manifests."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotate KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets with zero-downtime dual-read rollouts and audit verification. Use for credential or key rotation and expiry, not for general deployments or cluster debugging."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9529,
+        "mean_entropy_bits": 0.0966,
+        "tp_bool_mean": 0.8883,
+        "fp_bool_mean": 0.0508,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 246.8,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9097,
+        "jev_cost_usd": 0.000722
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "devops-k8s",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 7310,
+      "usage": {
+        "prompt_tokens": 2843,
+        "completion_tokens": 1116,
+        "total_tokens": 3959,
+        "cost": 0.016846,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 619,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.016846,
+        "gateway_cost": 0.016846
+      },
+      "chat_cost_usd": 0.016846,
+      "jev_cost_usd": 0.000605,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Live troubleshooting of running Kubernetes pods and nodes: CrashLoopBackOff, OOMKilled, Pending, ImagePullBackOff, failing probes, via kubectl logs, describe, and events. Not postmortems."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Post-incident root-cause analysis for Kubernetes outages after recovery: event timelines, blameless postmortems, contributing factors, and action items. Not live pod or node troubleshooting."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "CI/CD release workflows: GitHub Actions pipelines, build-and-deploy stages, staging-to-production promotion, canary or blue-green rollouts, and application rollback. Not Helm, Terraform, or debugging."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Authoring and maintaining Helm charts: Chart.yaml, values.yaml overrides, Go templates, hooks, subchart dependencies, and helm lint, template, or upgrade."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Writing, validating, and reviewing Terraform HCL: modules, state, drift detection, and plan diffs for AWS, GCP, or Azure resources."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotating KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets with zero-downtime dual-read rollouts and audit verification."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9486,
+        "mean_entropy_bits": 0.0878,
+        "tp_bool_mean": 0.8583,
+        "fp_bool_mean": 0.0595,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 166.2,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9871,
+        "jev_cost_usd": 0.000605
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "fintech-data",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 8569,
+      "usage": {
+        "prompt_tokens": 957,
+        "completion_tokens": 1125,
+        "total_tokens": 2082,
+        "cost": 0.013164,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 379,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.013164,
+        "gateway_cost": 0.013164
+      },
+      "chat_cost_usd": 0.013164,
+      "jev_cost_usd": 0.000756,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Write, debug, and optimize raw PostgreSQL or Snowflake queries: joins, CTEs, window functions, aggregations, index design, and EXPLAIN ANALYZE plan tuning. Use for hands-on query and schema performance work. Not for dbt models, metric definitions, or dashboards (sql-analytics)."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Build the business-metrics layer: dbt models, semantic-layer metric definitions (MRR, churn, retention, LTV), and executive cohort dashboards or BI reports. Use when defining or governing metrics and reporting views. Not for tuning raw SQL queries or indexes (sql-query)."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconcile Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger tables to find penny mismatches, missing entries, and timing gaps. Not for fraud rules, general billing or checkout code, or non-Stripe data."
+        },
+        {
+          "name": "data-helper",
+          "description": "Handle small file and payload wrangling: clean, reshape, validate, or convert CSV and JSON files, parse API responses, and write simple one-off ETL scripts. Not for SQL queries or warehouse modeling, Stripe reconciliation, fraud rules, PII masking, or general finance and coding questions."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Author and backtest card-authorization fraud rules: velocity checks, BIN risk rules, device-fingerprint blocks, and chargeback-rate thresholds. Use for designing, tuning, or evaluating rule logic and its false-positive impact. Not for reconciling payments or masking data."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Redact or tokenize sensitive data (SSNs, card numbers/PANs, bank account numbers, customer emails) in warehouse exports and logs, using deterministic tokenization to meet PCI and SOC2 requirements. Not for fraud detection or general data cleaning."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9557,
+        "mean_entropy_bits": 0.0784,
+        "tp_bool_mean": 0.9125,
+        "fp_bool_mean": 0.089,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 267,
+        "hygiene_score": 0.5,
+        "composite_score": 0.9035,
+        "jev_cost_usd": 0.000756
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "fintech-data",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5288,
+      "usage": {
+        "prompt_tokens": 2493,
+        "completion_tokens": 759,
+        "total_tokens": 3252,
+        "cost": 0.012576,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.012576,
+        "gateway_cost": 0.012576
+      },
+      "chat_cost_usd": 0.012576,
+      "jev_cost_usd": 0.000802,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Write, debug, and optimize raw SQL queries for PostgreSQL or Snowflake: JOINs, CTEs, window functions, aggregations, index design, and reading EXPLAIN ANALYZE plans to fix slow queries. Use when the deliverable is a query or index. Not for dbt semantic models, metric definitions, or executive cohort dashboards (use sql-analytics)."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Build the analytics layer on top of warehouse data: dbt semantic models, governed metric definitions (e.g., MRR, churn, retention), and executive cohort dashboards or BI reports. Use when defining or modeling metrics and reporting views. Not for writing or tuning ad hoc raw PostgreSQL/Snowflake queries or indexes (use sql-query)."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconcile Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger tables to find penny mismatches and timing gaps. Use for Stripe-to-ledger matching and discrepancy investigation. Not for general billing features, fraud rules, or non-Stripe payment questions."
+        },
+        {
+          "name": "data-helper",
+          "description": "Handle small, ad hoc data-file tasks not covered by a specialized skill: inspecting, cleaning, converting, or reshaping CSV and JSON files, and basic ETL or API-response parsing scripts. Not for SQL queries, dbt or metrics work, Stripe reconciliation, fraud rules, PII masking, or general finance and coding questions."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Author and backtest card-authorization fraud rules: velocity checks, BIN risk rules, device-fingerprint blocks, and chargeback-rate thresholds. Use when designing, tuning, or evaluating rule logic and its false-positive and catch rates."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Redact SSNs, PANs, bank account numbers, and customer emails in warehouse exports and logs using deterministic tokenization, to meet PCI and SOC2 requirements. Use when sensitive fields must be masked or tokenized before data is shared, exported, or logged."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9457,
+        "mean_entropy_bits": 0.0877,
+        "tp_bool_mean": 0.8825,
+        "fp_bool_mean": 0.0935,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.0,
+        "mean_desc_chars": 295.2,
+        "hygiene_score": 0.5,
+        "composite_score": 0.901,
+        "jev_cost_usd": 0.000802
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "fintech-data",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 6019,
+      "usage": {
+        "prompt_tokens": 2729,
+        "completion_tokens": 936,
+        "total_tokens": 3665,
+        "cost": 0.014818,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 466,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.014818,
+        "gateway_cost": 0.014818
+      },
+      "chat_cost_usd": 0.014818,
+      "jev_cost_usd": 0.000604,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Writes and optimizes raw PostgreSQL or Snowflake queries: JOINs, CTEs, window functions, indexes, and EXPLAIN ANALYZE plans. Not for dbt models, metric definitions, or dashboards."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Builds dbt semantic models, governed metric definitions (MRR, churn, retention), and executive cohort dashboards in BI tools. Not for query tuning or index design."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconciles Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger tables to find penny mismatches and timing gaps."
+        },
+        {
+          "name": "data-helper",
+          "description": "Parses and reshapes local CSV/JSON files and API payloads into clean tabular output for one-off tasks, when no specialized SQL, Stripe, fraud, or PII skill applies."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Authors and backtests card-authorization fraud rules: velocity checks, BIN risk rules, device-fingerprint blocks, and chargeback-rate thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Redacts SSNs, PANs, bank account numbers, and customer emails in warehouse exports and logs using deterministic tokenization for PCI/SOC2 compliance."
+        }
+      ],
+      "scores": {
+        "top1_acc": 0.9286,
+        "mean_margin": 0.87,
+        "mean_entropy_bits": 0.0878,
+        "tp_bool_mean": 0.8483,
+        "fp_bool_mean": 0.1175,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 158.8,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9321,
+        "jev_cost_usd": 0.000604
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "biotech-pipelines",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5344,
+      "usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 691,
+        "total_tokens": 1633,
+        "cost": 0.008794,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.008794,
+        "gateway_cost": 0.008794
+      },
+      "chat_cost_usd": 0.008794,
+      "jev_cost_usd": 0.000756,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Check quality of raw FASTQ sequencing reads and clean them before any alignment: run FastQC/MultiQC, interpret per-base quality, GC content, duplication and overrepresented sequences, and trim adapters or low-quality bases with fastp, Trimmomatic, or cutadapt. Stops at cleaned FASTQ files; does not align reads or count genes."
+        },
+        {
+          "name": "rna-align",
+          "description": "Align RNA-seq reads to a reference genome or transcriptome and produce expression counts: run STAR or HISAT2, sort and index BAM files, quantify with Salmon or featureCounts, and build gene-count matrices for differential expression. Assumes reads are already trimmed; does not do raw FASTQ QC or adapter trimming."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call and filter germline or somatic SNPs and indels from aligned BAM/CRAM files using GATK HaplotypeCaller or Mutect2, applying variant filtering and producing annotated VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "General help for biology and clinical-research questions not covered by a specialized skill: choosing statistical tests for lab or clinical trial data, interpreting results, and writing small Python or R analysis scripts for biological datasets. Not for sequencing QC, alignment, variant calling, Nextflow pipelines, or de-identification."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Write, containerize, and debug Nextflow DSL2 workflows: processes, modules, channel operators, Docker/Singularity profiles, and SLURM or AWS Batch execution configs. Use for pipeline orchestration and Nextflow errors, not for the biological analysis steps themselves."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical study tables and DICOM/FHIR exports under HIPAA Safe Harbor: remove the 18 identifier types, shift dates consistently, and pseudonymize subject IDs."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9957,
+        "mean_entropy_bits": 0.0159,
+        "tp_bool_mean": 0.905,
+        "fp_bool_mean": 0.0494,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.3333,
+        "mean_desc_chars": 265,
+        "hygiene_score": 0.6667,
+        "composite_score": 0.9489,
+        "jev_cost_usd": 0.000756
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "biotech-pipelines",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5440,
+      "usage": {
+        "prompt_tokens": 2478,
+        "completion_tokens": 691,
+        "total_tokens": 3169,
+        "cost": 0.011866,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.011866,
+        "gateway_cost": 0.011866
+      },
+      "chat_cost_usd": 0.011866,
+      "jev_cost_usd": 0.000762,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assess and clean raw FASTQ sequencing reads before alignment: run FastQC/MultiQC, interpret per-base quality, GC content, duplication and overrepresented sequences, and trim adapters or low-quality bases with tools like fastp, Trim Galore, or Cutadapt. Does not align reads or produce count matrices (see rna-align)."
+        },
+        {
+          "name": "rna-align",
+          "description": "Align RNA-seq reads to a reference genome or transcriptome and quantify expression: run STAR, HISAT2, or Salmon, sort and index BAM files, and build gene-count matrices with featureCounts or Salmon. Assumes reads are already QC'd and trimmed; raw FASTQ quality checks and adapter trimming belong to fastq-qc."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call and filter germline or somatic SNPs and indels from aligned BAM/CRAM files using GATK HaplotypeCaller or Mutect2, and produce annotated VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "General-purpose help for bioinformatics and clinical research questions not covered by a more specific skill, such as explaining biological concepts, choosing statistical tests for lab or clinical trial data, or writing ad hoc Python or R analysis scripts. Not for FASTQ QC, RNA-seq alignment, variant calling, Nextflow workflows, or clinical data de-identification."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Write, containerize, and debug Nextflow DSL2 pipelines: processes, modules, channel operators, Docker/Singularity profiles, and SLURM or AWS Batch execution configs. Use for workflow orchestration code, not for the bioinformatics analysis steps themselves."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical study tables and DICOM/FHIR exports under HIPAA Safe Harbor: remove the 18 identifier types, shift dates, and pseudonymize subject IDs."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9936,
+        "mean_entropy_bits": 0.0274,
+        "tp_bool_mean": 0.905,
+        "fp_bool_mean": 0.048,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.3333,
+        "mean_desc_chars": 258,
+        "hygiene_score": 0.6667,
+        "composite_score": 0.9484,
+        "jev_cost_usd": 0.000762
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "biotech-pipelines",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 3355,
+      "usage": {
+        "prompt_tokens": 2714,
+        "completion_tokens": 480,
+        "total_tokens": 3194,
+        "cost": 0.010228,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.010228,
+        "gateway_cost": 0.010228
+      },
+      "chat_cost_usd": 0.010228,
+      "jev_cost_usd": 0.000617,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assess raw FASTQ read quality (FastQC, MultiQC reports, per-base quality, adapter content) and trim adapters or low-quality bases (fastp, Trimmomatic, cutadapt) before alignment."
+        },
+        {
+          "name": "rna-align",
+          "description": "Align RNA-seq reads to a reference genome (STAR, HISAT2), index and sort BAMs, and quantify gene expression into count matrices (featureCounts, Salmon)."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call and filter germline or somatic SNPs and indels from aligned BAM/CRAM files using GATK HaplotypeCaller or Mutect2, generating annotated VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "General biology and biostatistics analysis in Python or R, such as clinical trial statistics, lab data analysis, and plots, when no more specific bioinformatics skill covers the task."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Author, containerize, and debug Nextflow DSL2 workflows, channel operators, Singularity/Docker profiles, and SLURM/AWS Batch execution configs."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical study tables and DICOM/FHIR exports under HIPAA Safe Harbor (date shifting, 18 identifier removal, subject-ID pseudonymization)."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9943,
+        "mean_entropy_bits": 0.0216,
+        "tp_bool_mean": 0.8583,
+        "fp_bool_mean": 0.0659,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 158.3,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9986,
+        "jev_cost_usd": 0.000617
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "frontend-web",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 6526,
+      "usage": {
+        "prompt_tokens": 919,
+        "completion_tokens": 898,
+        "total_tokens": 1817,
+        "cost": 0.010818,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 323,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.010818,
+        "gateway_cost": 0.010818
+      },
+      "chat_cost_usd": 0.010818,
+      "jev_cost_usd": 0.000675,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose and fix runtime React performance: unnecessary re-renders, memoization (memo, useMemo, useCallback), Suspense and data-fetching waterfalls, slow interactions (INP), and profiler findings. Not for bundle size, tree-shaking, or chunk analysis (use bundle-audit)."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyze and reduce JavaScript/CSS bundle size: tree-shaking, code splitting, lazy-loaded chunks, duplicate dependencies, and webpack/Vite/Rollup bundle analyzer output. Not for runtime re-renders, memoization, or fetch waterfalls (use react-perf)."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and fix WCAG 2.2 AA accessibility issues: keyboard navigation and focus traps, ARIA roles, screen-reader announcements, form labels, and color contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "General-purpose help writing and debugging everyday HTML, CSS, and Tailwind layout and styling, and building basic React/Next.js components, when no more specific skill applies. Not for performance tuning, bundle analysis, accessibility audits, design tokens, or Playwright tests."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Define and sync design tokens: semantic CSS variables, light/dark theme palettes, spacing and typography scales, and Style Dictionary pipelines from Figma."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Write, debug, and deflake Playwright end-to-end browser tests: role-based locators, network mocking, trace inspection, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 1.0,
+        "mean_entropy_bits": 0.0,
+        "tp_bool_mean": 0.9483,
+        "fp_bool_mean": 0.0679,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.5,
+        "mean_desc_chars": 207.3,
+        "hygiene_score": 0.75,
+        "composite_score": 0.9625,
+        "jev_cost_usd": 0.000675
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "frontend-web",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 3297,
+      "usage": {
+        "prompt_tokens": 2455,
+        "completion_tokens": 495,
+        "total_tokens": 2950,
+        "cost": 0.00986,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00986,
+        "gateway_cost": 0.00986
+      },
+      "chat_cost_usd": 0.00986,
+      "jev_cost_usd": 0.00062,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose and fix runtime React performance: unnecessary re-renders, memoization (useMemo, useCallback, React.memo), Suspense and data-fetching waterfalls, slow interactions, and list virtualization. Not for bundle size or chunk analysis."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyze and reduce JavaScript and CSS bundle size: tree-shaking, code splitting, lazy-loaded chunks, duplicate dependencies, and webpack or Vite chunk and bundle-analyzer reports. Not for runtime React re-renders."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and fix WCAG 2.2 AA accessibility issues: keyboard navigation and focus traps, ARIA roles, screen-reader announcements, form labels, and color contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "General frontend help for HTML, CSS, and Tailwind layout and styling questions, and for browser behavior or compatibility issues, when no more specific skill applies."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Structure and sync design tokens: semantic CSS variables, light/dark theme palettes, spacing and typography scales, and Style Dictionary pipelines from Figma."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Write and deflake Playwright end-to-end browser tests: role-based locators, network mocking, trace inspection, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9986,
+        "mean_entropy_bits": 0.0058,
+        "tp_bool_mean": 0.9425,
+        "fp_bool_mean": 0.1014,
+        "fp_bool_ge50_rate": 0.0278,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.6667,
+        "mean_desc_chars": 176.5,
+        "hygiene_score": 0.8333,
+        "composite_score": 0.9677,
+        "jev_cost_usd": 0.00062
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "catalog_id": "frontend-web",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 5300,
+      "usage": {
+        "prompt_tokens": 2691,
+        "completion_tokens": 703,
+        "total_tokens": 3394,
+        "cost": 0.012412,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 243,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.012412,
+        "gateway_cost": 0.012412
+      },
+      "chat_cost_usd": 0.012412,
+      "jev_cost_usd": 0.000594,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnoses React runtime performance: unnecessary re-renders, memoization, Suspense and fetch waterfalls, slow interactions, INP, and profiler findings. Not bundle size or build output."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyzes shipped JS/CSS size: bundle visualizers, tree-shaking, code splitting, duplicate dependencies, and webpack/Vite chunk output. Not runtime re-renders or interaction latency."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audits and fixes WCAG 2.2 AA accessibility issues: keyboard focus and traps, ARIA roles, screen-reader announcements, form labels, and color contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "Handles general HTML, CSS, and Tailwind layout and styling questions, and browser compatibility quirks, when no more specific performance, accessibility, theming, or testing skill applies."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Structures semantic CSS variables, light/dark theme palettes, spacing and typography scales, and Style Dictionary token pipelines synced from Figma."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Writes and deflakes Playwright end-to-end browser tests: role locators, network mocking, trace debugging, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 1.0,
+        "mean_entropy_bits": 0.0,
+        "tp_bool_mean": 0.9358,
+        "fp_bool_mean": 0.0841,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 162.2,
+        "hygiene_score": 1.0,
+        "composite_score": 1.0,
+        "jev_cost_usd": 0.000594
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "devops-k8s",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4644,
+      "usage": {
+        "prompt_tokens": 601,
+        "completion_tokens": 337,
+        "total_tokens": 938,
+        "cost": 0.004572,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.004572,
+        "gateway_cost": 0.004572
+      },
+      "chat_cost_usd": 0.004572,
+      "jev_cost_usd": 0.000619,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Troubleshoot live Kubernetes pod, node, and cluster issues using kubectl, events, logs, and metrics. Triage CrashLoopBackOff, OOMKilled, scheduling failures, and connectivity problems."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Analyze resolved Kubernetes incidents. Reconstruct timelines from evidence, identify root causes and contributing factors, and draft blameless postmortems with follow-up actions."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Design or troubleshoot application release workflows: CI/CD deploy jobs, environment promotion, canary rollouts, release gates, and application rollbacks. Focuses on release orchestration, not live cluster triage or Helm and Terraform authoring."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Author, lint, render, or upgrade Helm charts and troubleshoot chart rendering or Helm release errors. Covers Chart.yaml, values overrides, Go templates, hooks, and subchart dependencies."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write and validate Terraform HCL and modules, review plan diffs, and investigate state, imports, and infrastructure drift."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Plan and verify rotation of KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets. Covers credential overlap, consumer cutover, old credential revocation, and audit checks."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.97,
+        "mean_entropy_bits": 0.0684,
+        "tp_bool_mean": 0.8717,
+        "fp_bool_mean": 0.0841,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.8333,
+        "mean_desc_chars": 183,
+        "hygiene_score": 0.9167,
+        "composite_score": 0.98,
+        "jev_cost_usd": 0.000619
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "devops-k8s",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4909,
+      "usage": {
+        "prompt_tokens": 1499,
+        "completion_tokens": 332,
+        "total_tokens": 1831,
+        "cost": 0.007066,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1496,
+        "market_cost": 0.007066,
+        "gateway_cost": 0.007066
+      },
+      "chat_cost_usd": 0.007066,
+      "jev_cost_usd": 0.000601,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Troubleshoot live Kubernetes pod and node issues, including CrashLoopBackOff, OOMKilled, failed scheduling, and node pressure. Use current status, events, logs, and resource metrics to identify the fault and guide recovery."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Analyze resolved Kubernetes incidents. Reconstruct the timeline from evidence, identify root causes and contributing factors, and write blameless postmortems with follow-up actions."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Build or revise application release workflows in CI/CD systems such as GitHub Actions. Cover environment promotion, approvals, rollout gates, and rollback steps at the pipeline level."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Create, lint, render, and upgrade Helm charts. Work with Chart.yaml, values overrides, Go templates, hooks, and subchart dependencies."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write, format, and validate Terraform HCL and modules. Review plan diffs, investigate drift, and reconcile Terraform state with managed infrastructure."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Plan or perform rotation of KMS keys, Vault tokens, TLS certificates, and Kubernetes Secrets. Where supported, overlap old and new credentials during cutover, verify consumer migration, and confirm retirement in audit records."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9614,
+        "mean_entropy_bits": 0.0887,
+        "tp_bool_mean": 0.87,
+        "fp_bool_mean": 0.0758,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.6667,
+        "mean_desc_chars": 183,
+        "hygiene_score": 0.8333,
+        "composite_score": 0.9654,
+        "jev_cost_usd": 0.000601
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "devops-k8s",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4149,
+      "usage": {
+        "prompt_tokens": 1660,
+        "completion_tokens": 294,
+        "total_tokens": 1954,
+        "cost": 0.0070885,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1657,
+        "market_cost": 0.0070885,
+        "gateway_cost": 0.0070885
+      },
+      "chat_cost_usd": 0.007089,
+      "jev_cost_usd": 0.000556,
+      "rewritten_skills": [
+        {
+          "name": "k8s-debug",
+          "description": "Live Kubernetes pod and node troubleshooting: inspecting events, logs, and cluster state to resolve crashes, OOM kills, scheduling failures, or connectivity issues."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "Post-incident analysis of Kubernetes outages: reconstructing timelines, identifying root causes and contributing factors, and drafting blameless postmortems with follow-up actions."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "Application release orchestration: configuring CI/CD deployment jobs and coordinating staging-to-production promotion, rollout gates, and application rollbacks."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Helm chart authoring and maintenance: editing Chart.yaml, values, templates, hooks, and dependencies; linting and rendering charts; resolving chart upgrade errors."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Terraform-specific infrastructure work: writing and validating HCL modules, reviewing plan diffs, and investigating Terraform state or drift."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotation of KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets, including overlap for uninterrupted service and verification of cutover and retirement."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.97,
+        "mean_entropy_bits": 0.0666,
+        "tp_bool_mean": 0.8733,
+        "fp_bool_mean": 0.0899,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 162.2,
+        "hygiene_score": 1.0,
+        "composite_score": 0.989,
+        "jev_cost_usd": 0.000556
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "fintech-data",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4500,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 324,
+        "total_tokens": 866,
+        "cost": 0.004324,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.004324,
+        "gateway_cost": 0.004324
+      },
+      "chat_cost_usd": 0.004324,
+      "jev_cost_usd": 0.000607,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Write, debug, and tune standalone PostgreSQL or Snowflake queries, interpret execution plans, and design PostgreSQL indexes. SQL used to implement dbt models, governed metrics, or executive dashboards belongs to sql-analytics."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Build dbt models and semantic-layer assets, define governed business metrics such as MRR and churn, and design executive cohort dashboards. Owns the SQL within those deliverables, not standalone query tuning or indexing."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Match Stripe balance transactions, payouts, disputes, and fees to internal double-entry ledger entries, and explain amount or settlement timing discrepancies."
+        },
+        {
+          "name": "data-helper",
+          "description": "Troubleshoot ingestion and file interchange: diagnose parsing or schema mismatches, map source fields, and convert CSV or JSON payloads for import or export."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Design and backtest fraud decision rules for card authorizations, including velocity limits, BIN risk checks, device-fingerprint blocks, and chargeback thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Redact or deterministically tokenize sensitive identifiers in warehouse exports and logs, such as SSNs, card numbers, bank account numbers, and customer emails."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9843,
+        "mean_entropy_bits": 0.0488,
+        "tp_bool_mean": 0.9242,
+        "fp_bool_mean": 0.1205,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.6667,
+        "mean_desc_chars": 180.7,
+        "hygiene_score": 0.8333,
+        "composite_score": 0.9607,
+        "jev_cost_usd": 0.000607
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "fintech-data",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4595,
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 329,
+        "total_tokens": 1769,
+        "cost": 0.0068885,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1437,
+        "market_cost": 0.0068885,
+        "gateway_cost": 0.0068885
+      },
+      "chat_cost_usd": 0.006888,
+      "jev_cost_usd": 0.000607,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Write, debug, or optimize standalone PostgreSQL and Snowflake queries, interpret execution plans, and design PostgreSQL indexes. Use sql-analytics when the deliverable is a dbt semantic model, business metric definition, or executive cohort dashboard."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "Build dbt semantic models, define shared business metrics such as MRR and churn, and create executive cohort dashboards. Covers SQL that implements those deliverables, not standalone query writing or tuning."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Match Stripe balance transactions, payouts, disputes, and fees to internal double-entry ledger entries, and investigate amount discrepancies or timing differences."
+        },
+        {
+          "name": "data-helper",
+          "description": "Prepare CSV and JSON files for ingestion by validating schemas, normalizing fields, and diagnosing parsing or format errors."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Design and backtest fraud decision rules for card authorizations, such as velocity limits, BIN risk checks, device-fingerprint blocks, and chargeback-rate thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Redact or tokenize sensitive fields in warehouse exports and logs, including SSNs, card numbers, bank account numbers, and customer emails. Use deterministic tokens when records must remain linkable without exposing the original values."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.93,
+        "mean_entropy_bits": 0.1368,
+        "tp_bool_mean": 0.9242,
+        "fp_bool_mean": 0.112,
+        "fp_bool_ge50_rate": 0.0278,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 0.5,
+        "mean_desc_chars": 191.2,
+        "hygiene_score": 0.75,
+        "composite_score": 0.9381,
+        "jev_cost_usd": 0.000607
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "fintech-data",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 3808,
+      "usage": {
+        "prompt_tokens": 1601,
+        "completion_tokens": 249,
+        "total_tokens": 1850,
+        "cost": 0.0039518,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 540,
+        "market_cost": 0.0039518,
+        "gateway_cost": 0.0039518
+      },
+      "chat_cost_usd": 0.003952,
+      "jev_cost_usd": 0.000512,
+      "rewritten_skills": [
+        {
+          "name": "sql-query",
+          "description": "Standalone PostgreSQL and Snowflake query authoring, execution-plan analysis, and PostgreSQL index tuning."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "dbt semantic models, governed business metric definitions, and executive cohort dashboards."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconciliation of Stripe balance activity, payouts, disputes, and fees against an internal double-entry ledger, including amount and timing discrepancies."
+        },
+        {
+          "name": "data-helper",
+          "description": "File-level debugging of CSV and JSON ingestion failures caused by malformed records, encoding errors, or source schema drift."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Design and backtesting of card authorization fraud rules, including velocity limits, BIN risk checks, device blocks, and chargeback thresholds."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Redaction and deterministic tokenization of personal identifiers and payment account numbers in warehouse exports and logs."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9629,
+        "mean_entropy_bits": 0.0878,
+        "tp_bool_mean": 0.8933,
+        "fp_bool_mean": 0.1227,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 123.7,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9803,
+        "jev_cost_usd": 0.000512
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "biotech-pipelines",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 3703,
+      "usage": {
+        "prompt_tokens": 537,
+        "completion_tokens": 262,
+        "total_tokens": 799,
+        "cost": 0.003694,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.003694,
+        "gateway_cost": 0.003694
+      },
+      "chat_cost_usd": 0.003694,
+      "jev_cost_usd": 0.000516,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assess raw FASTQ read quality with FastQC or MultiQC and trim adapters before alignment."
+        },
+        {
+          "name": "rna-align",
+          "description": "Align RNA-seq reads to a reference genome with STAR or HISAT2, manage the resulting BAM files, and generate gene-count matrices."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call, filter, and annotate germline or somatic SNPs and indels from aligned BAM or CRAM files, producing VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "Perform exploratory analysis and visualization of processed biological datasets in R or Python."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Build and debug Nextflow DSL2 workflows, including process wiring, channels, container profiles, and executor configuration."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical study tables and DICOM or FHIR exports by removing HIPAA Safe Harbor identifiers and replacing subject IDs with non-identifying codes."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9236,
+        "mean_entropy_bits": 0.1039,
+        "tp_bool_mean": 0.8425,
+        "fp_bool_mean": 0.0663,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 116.7,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9809,
+        "jev_cost_usd": 0.000516
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "biotech-pipelines",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 6132,
+      "usage": {
+        "prompt_tokens": 1435,
+        "completion_tokens": 396,
+        "total_tokens": 1831,
+        "cost": 0.007546,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 116,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1432,
+        "market_cost": 0.007546,
+        "gateway_cost": 0.007546
+      },
+      "chat_cost_usd": 0.007546,
+      "jev_cost_usd": 0.000534,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Assess raw FASTQ read quality, summarize read-level QC reports, and trim adapters from raw reads."
+        },
+        {
+          "name": "rna-align",
+          "description": "Align RNA-seq reads to a reference genome, prepare and index alignment BAMs, and generate gene-level count matrices."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call and filter germline or somatic SNPs and short indels from aligned DNA BAM or CRAM files, and annotate the resulting VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "Summarize, normalize, and visualize tabular measurements from non-sequencing assays such as plate-reader and immunoassay experiments."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Build and debug Nextflow DSL2 workflows, including process wiring, channels, container profiles, and executor configuration."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical study tables and DICOM or FHIR exports by removing HIPAA Safe Harbor identifiers and evaluating whether subject codes meet re-identification code requirements."
+        }
+      ],
+      "scores": {
+        "top1_acc": 0.9286,
+        "mean_margin": 0.8286,
+        "mean_entropy_bits": 0.1282,
+        "tp_bool_mean": 0.7583,
+        "fp_bool_mean": 0.0525,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 129.3,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9321,
+        "jev_cost_usd": 0.000534
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "biotech-pipelines",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4559,
+      "usage": {
+        "prompt_tokens": 1596,
+        "completion_tokens": 314,
+        "total_tokens": 1910,
+        "cost": 0.0045893,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 535,
+        "market_cost": 0.0045893,
+        "gateway_cost": 0.0045893
+      },
+      "chat_cost_usd": 0.004589,
+      "jev_cost_usd": 0.000513,
+      "rewritten_skills": [
+        {
+          "name": "fastq-qc",
+          "description": "Raw FASTQ read quality checks, including base quality, read length, and adapter contamination, plus adapter trimming before alignment."
+        },
+        {
+          "name": "rna-align",
+          "description": "RNA-seq read alignment to a reference genome, alignment quality assessment, and gene-level count matrix generation."
+        },
+        {
+          "name": "variant-call",
+          "description": "Germline or somatic SNP and indel calling from aligned BAM or CRAM files, plus VCF filtering and variant annotation."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "Clinical research study design, endpoint definition, and statistical analysis of de-identified study data."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Nextflow DSL2 workflow development and debugging, including process dependencies, channels, container profiles, and executor configuration."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "HIPAA Safe Harbor de-identification of clinical tables, DICOM records, and FHIR exports, including identifier removal and date generalization."
+        }
+      ],
+      "scores": {
+        "top1_acc": 0.8571,
+        "mean_margin": 0.8121,
+        "mean_entropy_bits": 0.1958,
+        "tp_bool_mean": 0.7767,
+        "fp_bool_mean": 0.0563,
+        "fp_bool_ge50_rate": 0.0,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 125.3,
+        "hygiene_score": 1.0,
+        "composite_score": 0.903,
+        "jev_cost_usd": 0.000513
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "frontend-web",
+      "arm": "bare",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 3901,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 275,
+        "total_tokens": 817,
+        "cost": 0.003834,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.003834,
+        "gateway_cost": 0.003834
+      },
+      "chat_cost_usd": 0.003834,
+      "jev_cost_usd": 0.000539,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose React runtime slowdowns: unnecessary re-renders, memoization, Suspense and data-fetching waterfalls, and interaction latency."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Reduce shipped JavaScript and CSS by analyzing webpack or Vite chunks, duplicate dependencies, tree-shaking, and code splitting."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and fix WCAG 2.2 AA issues with keyboard navigation, focus management, ARIA, screen-reader announcements, form labels, and contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "Build and debug responsive layouts, CSS styling, and browser compatibility."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Define and sync design-system tokens for semantic CSS variables, light and dark themes, and spacing and typography scales, including Figma and Style Dictionary workflows."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Write and stabilize Playwright end-to-end tests using role locators, network mocks, trace inspection, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 1.0,
+        "mean_entropy_bits": 0.0,
+        "tp_bool_mean": 0.9375,
+        "fp_bool_mean": 0.0999,
+        "fp_bool_ge50_rate": 0.0417,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 127.2,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9896,
+        "jev_cost_usd": 0.000539
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "frontend-web",
+      "arm": "control",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4440,
+      "usage": {
+        "prompt_tokens": 1440,
+        "completion_tokens": 302,
+        "total_tokens": 1742,
+        "cost": 0.0066185,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 1437,
+        "market_cost": 0.0066185,
+        "gateway_cost": 0.0066185
+      },
+      "chat_cost_usd": 0.006619,
+      "jev_cost_usd": 0.000574,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "Diagnose React runtime bottlenecks: unnecessary re-renders, ineffective memoization, Suspense and data-fetching waterfalls, and slow interactions caused by rendering or state updates."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Analyze production JavaScript and CSS bundle size, duplicate dependencies in bundles, tree-shaking, code splitting, and webpack or Vite chunk composition."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and fix WCAG 2.2 AA accessibility issues, including keyboard navigation, focus management, ARIA semantics, screen-reader announcements, form labels, and color contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "Implement responsive layouts and troubleshoot component styling, CSS cascade issues, and cross-browser layout differences in HTML, CSS, or Tailwind."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Define and sync design-system tokens for theme colors, spacing, and typography across Figma, Style Dictionary, and semantic CSS variables."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Write and stabilize Playwright end-to-end browser tests using role-based locators, network mocks, trace diagnostics, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 1.0,
+        "mean_entropy_bits": 0.0,
+        "tp_bool_mean": 0.9375,
+        "fp_bool_mean": 0.0854,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 155,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9965,
+        "jev_cost_usd": 0.000574
+      }
+    },
+    {
+      "model": "openai/gpt-6.2-sol",
+      "catalog_id": "frontend-web",
+      "arm": "skill",
+      "error": null,
+      "finish_reason": "stop",
+      "ms": 4279,
+      "usage": {
+        "prompt_tokens": 1601,
+        "completion_tokens": 290,
+        "total_tokens": 1891,
+        "cost": 0.0043618,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 1058,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 540,
+        "market_cost": 0.0043618,
+        "gateway_cost": 0.0043618
+      },
+      "chat_cost_usd": 0.004362,
+      "jev_cost_usd": 0.000559,
+      "rewritten_skills": [
+        {
+          "name": "react-perf",
+          "description": "React runtime performance: unnecessary re-renders, memoization, Suspense and data-fetching waterfalls, and slow interactions caused by rendering."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "Build output and asset size: JavaScript and CSS bundles, tree-shaking, code splitting, duplicate dependencies, and webpack or Vite chunk analysis."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "WCAG 2.2 AA accessibility audits and fixes: keyboard navigation, focus management, accessible names, ARIA, screen-reader behavior, and contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "Browser layout and styling implementation: responsive CSS, Flexbox and Grid, overflow, positioning, and cross-browser rendering differences."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Design token architecture and synchronization: semantic CSS variables, theme palettes, spacing and typography scales, and Figma-to-code pipelines."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Playwright end-to-end test authoring and debugging: resilient locators, network mocks, flaky tests, trace analysis, and CI sharding."
+        }
+      ],
+      "scores": {
+        "top1_acc": 1.0,
+        "mean_margin": 0.9986,
+        "mean_entropy_bits": 0.0058,
+        "tp_bool_mean": 0.9492,
+        "fp_bool_mean": 0.0901,
+        "fp_bool_ge50_rate": 0.0139,
+        "no_imperative_rate": 1.0,
+        "le_200_chars_rate": 1.0,
+        "mean_desc_chars": 142.2,
+        "hygiene_score": 1.0,
+        "composite_score": 0.9962,
+        "jev_cost_usd": 0.000559
+      }
+    }
+  ]
+}

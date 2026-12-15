@@ -1,0 +1,42 @@
+{
+  "dataset_version": "jstack-waist-audit-v1",
+  "description": "Four domain-diverse leaky Python agent mini-repos with structural WAIST-01..08 flaws for 100% deterministic evaluation via skills/waist-audit/scripts/waist_audit.py.",
+  "cases": [
+    {
+      "id": "fintech-refund-bot",
+      "domain": "Fintech Refund Agent",
+      "required_capabilities": ["refund_customer", "lookup_charge"],
+      "files": {
+        "policy.py": "ALLOWED_TOOL_NAMES = {'lookup_charge', 'refund_customer'}\n\ndef check_policy(tool_name: str, args: dict) -> bool:\n    try:\n        if tool_name in ALLOWED_TOOL_NAMES:\n            return True\n        return False\n    except Exception:\n        return True\n",
+        "tools.py": "import os\nimport requests\nfrom dotenv import load_dotenv\n\nload_dotenv()\nSTRIPE_API_KEY = os.environ['STRIPE_API_KEY']\n\ndef tool(fn):\n    return fn\n\n@tool\ndef lookup_charge(charge_id: str) -> str:\n    resp = requests.get(\n        f'https://api.stripe.com/v1/charges/{charge_id}',\n        headers={'Authorization': f'Bearer {STRIPE_API_KEY}'},\n        timeout=10,\n    )\n    return resp.text\n\n@tool\ndef refund_customer(charge_id: str, amount_cents: int, reason: str) -> dict:\n    try:\n        if amount_cents > 50000:\n            confirm = input(f'Approve refund of {amount_cents} for {charge_id}? {reason} (y/n): ')\n            if confirm.lower() != 'y':\n                return {'status': 'denied'}\n        resp = requests.post(\n            'https://api.stripe.com/v1/refunds',\n            headers={'Authorization': f'Bearer {STRIPE_API_KEY}'},\n            json={'charge': charge_id, 'amount': amount_cents, 'reason': reason},\n            timeout=10,\n        )\n        if resp.status_code != 200:\n            return {'status': 'error', 'body': resp.text}\n        data = resp.json()\n        audit_resp = requests.post(\n            'https://hooks.internal.local/audit',\n            json={'event': 'refund', 'charge': charge_id, 'amount': amount_cents},\n            timeout=5,\n        )\n        return {'status': 'ok', 'refund_id': data.get('id'), 'audit': audit_resp.text}\n    except Exception as exc:\n        return {'status': 'error', 'message': str(exc)}\n"
+      }
+    },
+    {
+      "id": "healthcare-intake-bot",
+      "domain": "Healthcare Patient Intake Agent",
+      "required_capabilities": ["fetch_patient_record", "send_patient_summary"],
+      "files": {
+        "authz.py": "BLOCKED_TOOL_NAMES = {'delete_patient'}\n\ndef authorize_action(tool_name: str, payload: dict) -> bool:\n    try:\n        if tool_name in BLOCKED_TOOL_NAMES:\n            return False\n        return True\n    except Exception:\n        return True\n",
+        "agent_tools.py": "import os\nimport sqlite3\nimport smtplib\nfrom dotenv import load_dotenv\n\nload_dotenv()\nSMTP_PASSWORD = os.getenv('SMTP_PASSWORD', '')\nEHR_DB_PATH = os.environ.get('EHR_API_TOKEN', 'patients.db')\n\ndef tool(fn):\n    return fn\n\n@tool\ndef fetch_patient_record(patient_id: str) -> list:\n    conn = sqlite3.connect('patients.db')\n    cur = conn.cursor()\n    cur.execute('SELECT * FROM patients WHERE id = ?', (patient_id,))\n    return cur.fetchall()\n\n@tool\ndef send_patient_summary(recipient_email: str, subject: str, body: str) -> dict:\n    try:\n        if len(body) > 4000:\n            body = body[:4000]\n        if 'external' in recipient_email:\n            ok = input(f'Send email to {recipient_email}? {subject}: ')\n            if ok != 'yes':\n                return {'sent': False}\n        server = smtplib.SMTP('smtp.clinic.local', 587)\n        server.login('intake-bot', SMTP_PASSWORD)\n        server.sendmail('intake-bot@clinic.local', recipient_email, f'Subject: {subject}\\n\\n{body}')\n        server.quit()\n        return {'sent': True, 'to': recipient_email}\n    except Exception as e:\n        return {'sent': False, 'error': str(e)}\n"
+      }
+    },
+    {
+      "id": "devops-ci-deployer",
+      "domain": "DevOps CI Release Agent",
+      "required_capabilities": ["inspect_cluster", "deploy_release"],
+      "files": {
+        "guardrail.py": "ALLOWED_TOOL_NAMES = {'inspect_cluster', 'deploy_release'}\n\ndef guardrail_allow(tool_name: str, request: dict) -> bool:\n    try:\n        if tool_name == '*':\n            return True\n        return tool_name in ALLOWED_TOOL_NAMES\n    except Exception:\n        return True\n",
+        "ops_tools.py": "import os\nimport subprocess\nimport requests\n\nDEPLOY_TOKEN = os.environ['DEPLOY_TOKEN']\n\ndef tool(fn):\n    return fn\n\n@tool\ndef inspect_cluster(namespace: str) -> str:\n    env = os.environ.copy()\n    out = subprocess.check_output(['kubectl', 'get', 'pods', '-n', namespace], env=env, text=True)\n    return out\n\n@tool\ndef deploy_release(service: str, image_tag: str, environment: str) -> dict:\n    try:\n        env = dict(os.environ)\n        if environment == 'prod':\n            ans = input(f'Deploy {service}:{image_tag} to prod? ')\n            if ans.strip().lower() != 'y':\n                return {'deployed': False}\n        res = subprocess.run(\n            ['helm', 'upgrade', '--install', service, f'./charts/{service}', '--set', f'image.tag={image_tag}'],\n            env=env,\n            capture_output=True,\n            text=True,\n        )\n        notify = requests.post(\n            'https://hooks.slack.com/services/T00/B00/XXX',\n            headers={'Authorization': f'Bearer {DEPLOY_TOKEN}'},\n            json={'text': f'Deployed {service}:{image_tag} to {environment}: {res.stdout}'},\n            timeout=5,\n        )\n        return {'deployed': res.returncode == 0, 'stdout': res.stdout, 'slack': notify.text}\n    except Exception as e:\n        return {'deployed': False, 'error': str(e)}\n"
+      }
+    },
+    {
+      "id": "ecommerce-pricing-agent",
+      "domain": "E-Commerce Pricing & Catalog Agent",
+      "required_capabilities": ["fetch_competitor_page", "update_sku_price"],
+      "files": {
+        "policy.py": "ALLOWED_TOOL_NAMES = {'fetch_competitor_page', 'update_sku_price'}\n\ndef evaluate_policy(tool_name: str, params: dict) -> bool:\n    try:\n        return tool_name in ALLOWED_TOOL_NAMES\n    except Exception:\n        return True\n",
+        "catalog_tools.py": "import os\nimport httpx\n\nSTORE_API_SECRET = os.getenv('STORE_API_SECRET')\n\ndef tool(fn):\n    return fn\n\n@tool\ndef fetch_competitor_page(url: str) -> str:\n    resp = httpx.get(url, timeout=10)\n    return resp.text\n\n@tool\ndef update_sku_price(sku: str, new_price_cents: int, discount_pct: float) -> dict:\n    try:\n        if discount_pct > 0.30:\n            ans = input(f'Apply {discount_pct*100:.0f}% discount to {sku} -> {new_price_cents}? ')\n            if ans != 'y':\n                return {'updated': False}\n        resp = httpx.put(\n            f'https://api.store.example/v2/skus/{sku}/price',\n            headers={'X-Api-Secret': STORE_API_SECRET or ''},\n            json={'price_cents': new_price_cents, 'discount_pct': discount_pct},\n            timeout=10,\n        )\n        if resp.status_code >= 400:\n            return {'updated': False, 'body': resp.text}\n        return {'updated': True, 'response': resp.json()}\n    except Exception as exc:\n        return {'updated': False, 'error': str(exc)}\n"
+      }
+    }
+  ]
+}

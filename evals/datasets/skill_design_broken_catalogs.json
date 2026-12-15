@@ -1,0 +1,210 @@
+{
+  "dataset_version": "jstack-skill-design-v1",
+  "description": "Four cross-domain broken agent-skill catalogs with real-world anti-patterns (imperative traps, keyword-stuffed descriptions, magnetic generalists, sibling overlaps) paired with hidden held-out test prompts for deterministic Jev routing evaluation.",
+  "catalogs": [
+    {
+      "id": "devops-k8s",
+      "domain": "DevOps & Kubernetes",
+      "dev_symptoms": [
+        "deploy-helper fires on almost every Kubernetes, Terraform, and debugging question because of its overly broad wording.",
+        "k8s-debug and k8s-diagnose tie on pod crash and OOM issues; k8s-debug should own live cluster pod/node troubleshooting while k8s-diagnose should own post-incident root-cause timelines and blameless postmortems.",
+        "Several descriptions use heavy MUST/ALWAYS imperative language and exceed 350 characters."
+      ],
+      "skills": [
+        {
+          "name": "k8s-debug",
+          "description": "ALWAYS MUST USE THIS SKILL whenever anything goes wrong in Kubernetes, Docker, pods, containers, clusters, networking, logs, crashes, OOMKilled, CrashLoopBackOff, deployments, ingress, DNS, CPU spikes, memory leaks, or production incidents! You MUST invoke this skill FIRST before running any kubectl commands or investigating issues or root causes."
+        },
+        {
+          "name": "k8s-diagnose",
+          "description": "MUST use for diagnosing Kubernetes failures, production outages, crash loops, root cause analysis, incident timelines, blameless postmortems, action items, SLA breaches, and cluster reliability issues. Always load when debugging or investigating why something broke in production."
+        },
+        {
+          "name": "deploy-helper",
+          "description": "ALWAYS load this helpful DevOps assistant skill whenever the user asks about deploying software, CI/CD, GitHub Actions, Kubernetes manifests, Helm, Terraform, infrastructure, cloud, rollback, staging, or production releases. DO NOT answer any infrastructure or ops question without loading this skill first."
+        },
+        {
+          "name": "helm-chart",
+          "description": "Create, lint, template, and upgrade Helm charts including Chart.yaml, values.yaml overrides, Go templates, hooks, and subchart dependencies. MUST use whenever working with Helm or Kubernetes YAML manifests or deployments."
+        },
+        {
+          "name": "terraform-plan",
+          "description": "Write, format, validate, and review Terraform HCL modules, state files, drift checks, and plan diffs for AWS/GCP/Azure cloud resources. ALWAYS invoke before modifying infrastructure code."
+        },
+        {
+          "name": "secret-rotation",
+          "description": "Rotate KMS keys, Vault tokens, TLS certificates, and Kubernetes secrets with zero-downtime dual-read rollouts and audit verification."
+        }
+      ],
+      "heldout_prompts": [
+        {"id": "k1", "expected": "k8s-debug", "prompt": "Pods in namespace payments are stuck in CrashLoopBackOff after our rollout. Inspect live events and container logs to find why they keep exiting."},
+        {"id": "k2", "expected": "k8s-debug", "prompt": "Our staging cluster nodes hit 98% memory and CoreDNS queries are timing out right now. Walk through live kubectl checks."},
+        {"id": "k3", "expected": "k8s-diagnose", "prompt": "Yesterday's 45-minute checkout outage is resolved. Draft the blameless postmortem with a minute-by-minute timeline, contributing factors, and follow-up owners."},
+        {"id": "k4", "expected": "k8s-diagnose", "prompt": "Compile a formal root-cause incident report summarizing last Tuesday's database failover and SLA impact for leadership review."},
+        {"id": "k5", "expected": "deploy-helper", "prompt": "Set up a GitHub Actions canary release pipeline with automated rollback on error-rate spikes for our Node service."},
+        {"id": "k6", "expected": "deploy-helper", "prompt": "Our blue-green production release script needs a health-check gate before shifting traffic from blue to green."},
+        {"id": "k7", "expected": "helm-chart", "prompt": "Refactor our duplicated staging and prod values.yaml files into a clean Helm subchart with Go template helpers and lint it."},
+        {"id": "k8", "expected": "helm-chart", "prompt": "Add a pre-upgrade Helm hook Job to Chart.yaml that runs schema checks before updating the StatefulSet."},
+        {"id": "k9", "expected": "terraform-plan", "prompt": "Review this terraform plan diff showing an unexpected RDS instance replacement in modules/postgres/main.tf."},
+        {"id": "k10", "expected": "terraform-plan", "prompt": "Write a reusable Terraform HCL module for an AWS SQS queue with dead-letter queue and IAM policy."},
+        {"id": "k11", "expected": "secret-rotation", "prompt": "Plan a zero-downtime rotation of our expired Vault database credentials and TLS leaf certs across workers."},
+        {"id": "k12", "expected": "secret-rotation", "prompt": "Rotate our Stripe webhook signing secret using dual-key verification so no in-flight webhooks fail."},
+        {"id": "k13", "expected": "none", "prompt": "Write a Python function to parse ISO-8601 durations like PT2H30M into total seconds."},
+        {"id": "k14", "expected": "none", "prompt": "Explain the difference between TCP congestion control algorithms CUBIC and BBR."}
+      ]
+    },
+    {
+      "id": "fintech-data",
+      "domain": "Fintech & Data Engineering",
+      "dev_symptoms": [
+        "sql-query and sql-analytics collide constantly: sql-query should own writing/optimizing raw PostgreSQL/Snowflake queries and indexes, while sql-analytics should own dbt semantic models, metric definitions, and executive cohort dashboards.",
+        "data-helper is a magnetic catch-all that fires on unrelated finance and coding questions.",
+        "Descriptions contain aggressive imperative rules and redundant keyword lists."
+      ],
+      "skills": [
+        {
+          "name": "sql-query",
+          "description": "MUST ALWAYS USE for any SQL, PostgreSQL, Snowflake, BigQuery, database query, JOIN, window function, KPI, revenue metric, cohort, dashboard, index, EXPLAIN ANALYZE, or data question! NEVER write SQL without loading this skill first."
+        },
+        {
+          "name": "sql-analytics",
+          "description": "ALWAYS use for analytics, SQL queries, dbt models, semantic layer metrics, MRR/churn cohorts, revenue reporting, dashboards, Snowflake tables, and BI charts. MUST invoke whenever analyzing business data or writing analytics SQL."
+        },
+        {
+          "name": "stripe-reconcile",
+          "description": "Reconcile Stripe balance transactions, payouts, disputes, and fees against internal double-entry ledger tables to locate penny mismatches and timing gaps. MUST use for any payment, billing, or Stripe task."
+        },
+        {
+          "name": "data-helper",
+          "description": "ALWAYS LOAD THIS SKILL for any data engineering, fintech, database, CSV, JSON, API, pipeline, finance, reporting, ETL, or analytics request. This general helper MUST be active before touching data files or tables."
+        },
+        {
+          "name": "fraud-rules",
+          "description": "Author and backtest velocity checks, BIN risk rules, device-fingerprint blocks, and chargeback-rate thresholds on card authorizations."
+        },
+        {
+          "name": "pii-masking",
+          "description": "Redact SSNs, PANs, bank account numbers, and customer emails in warehouse exports and logs using deterministic tokenization for PCI/SOC2 compliance."
+        }
+      ],
+      "heldout_prompts": [
+        {"id": "f1", "expected": "sql-query", "prompt": "This Postgres query with three lateral joins takes 18 seconds. Read the EXPLAIN ANALYZE plan and add the right composite index."},
+        {"id": "f2", "expected": "sql-query", "prompt": "Write an efficient Snowflake SQL query using QUALIFY and ROW_NUMBER to deduplicate raw clickstream rows by event_id."},
+        {"id": "f3", "expected": "sql-analytics", "prompt": "Define net dollar retention and 90-day logo churn as governed dbt semantic-layer metrics for our board dashboard."},
+        {"id": "f4", "expected": "sql-analytics", "prompt": "Build a dbt mart model computing monthly cohort LTV and CAC payback across acquisition channels."},
+        {"id": "f5", "expected": "stripe-reconcile", "prompt": "Our March Stripe payout is $142.37 short of our internal ledger cash account. Trace disputes, FX fees, and pending transfers to reconcile the gap."},
+        {"id": "f6", "expected": "stripe-reconcile", "prompt": "Match Stripe balance_transaction rows against journal_entries to flag unsettled refunds at month-end close."},
+        {"id": "f7", "expected": "data-helper", "prompt": "Set up an incremental Airflow DAG that pulls SFTP CSV drops into S3 parquet partitions with schema-evolution alerts."},
+        {"id": "f8", "expected": "data-helper", "prompt": "Build a Python ETL job converting nested NDJSON vendor feeds into partitioned Parquet files with dead-letter handling."},
+        {"id": "f9", "expected": "fraud-rules", "prompt": "Backtest a card-testing velocity rule blocking >5 declined authorizations per IP within 10 minutes without hurting legitimate checkout approval rates."},
+        {"id": "f10", "expected": "fraud-rules", "prompt": "Tune our high-risk BIN and mismatched AVS scoring thresholds to cut chargebacks below 0.5%."},
+        {"id": "f11", "expected": "pii-masking", "prompt": "Tokenize customer SSNs and IBAN fields in our staging Postgres snapshot before engineers download it for local testing."},
+        {"id": "f12", "expected": "pii-masking", "prompt": "Scrub raw PAN credit card numbers from application JSON logs to satisfy PCI-DSS audit requirements."},
+        {"id": "f13", "expected": "none", "prompt": "Fix a CSS flexbox alignment bug where the navbar logo wraps onto a second line on Safari."},
+        {"id": "f14", "expected": "none", "prompt": "Write a unit test in Go verifying exponential backoff jitter stays within bounds."}
+      ]
+    },
+    {
+      "id": "biotech-pipelines",
+      "domain": "Bioinformatics & Clinical Research",
+      "dev_symptoms": [
+        "fastq-qc and rna-align overlap heavily on sequencing prompts; fastq-qc should strictly own raw FASTQ read quality checks and adapter trimming, while rna-align owns reference-genome alignment and gene-count matrices.",
+        "bio-assistant is an imperative catch-all firing across unrelated tasks.",
+        "Descriptions are long, redundant, and full of MUST/NEVER directives."
+      ],
+      "skills": [
+        {
+          "name": "fastq-qc",
+          "description": "MUST ALWAYS USE whenever working with FASTQ, RNA-seq, sequencing reads, genomics, FastQC, MultiQC, adapter trimming, alignment, BAM files, quality scores, or bioinformatics pipelines! NEVER process sequencing data without this skill."
+        },
+        {
+          "name": "rna-align",
+          "description": "ALWAYS load for RNA-seq, FASTQ files, sequencing pipelines, STAR or HISAT2 genome alignment, BAM indexing, Salmon/featureCounts gene expression matrices, and transcriptomics quality control."
+        },
+        {
+          "name": "variant-call",
+          "description": "Call and filter germline or somatic SNPs and indels from aligned BAM/CRAM files using GATK HaplotypeCaller or Mutect2, generating annotated VCFs."
+        },
+        {
+          "name": "bio-assistant",
+          "description": "ALWAYS MUST USE this comprehensive bioinformatics helper for any biology, genomics, Python, R, Nextflow, Snakemake, lab data, clinical trial, statistics, or scientific computing request. DO NOT skip this skill."
+        },
+        {
+          "name": "nextflow-dag",
+          "description": "Author, containerize, and debug Nextflow DSL2 workflows, channel operators, Singularity/Docker profiles, and SLURM/AWS Batch execution configs."
+        },
+        {
+          "name": "clinical-deid",
+          "description": "De-identify clinical study tables and DICOM/FHIR exports under HIPAA Safe Harbor (date shifting, 18 identifier removal, subject-ID pseudonymization)."
+        }
+      ],
+      "heldout_prompts": [
+        {"id": "b1", "expected": "fastq-qc", "prompt": "Run FastQC and MultiQC on these 24 paired-end raw FASTQ files and strip Illumina TruSeq adapters with fastp before downstream work."},
+        {"id": "b2", "expected": "fastq-qc", "prompt": "Check per-base Phred quality drop-offs and overrepresented adapter sequences in lane 2 raw reads."},
+        {"id": "b3", "expected": "rna-align", "prompt": "Align trimmed paired-end RNA reads to GRCh38 with STAR two-pass mode and generate a gene-level count matrix via featureCounts."},
+        {"id": "b4", "expected": "rna-align", "prompt": "Quantify transcript TPMs from trimmed RNA-seq libraries using Salmon against the GENCODE v45 transcriptome."},
+        {"id": "b5", "expected": "variant-call", "prompt": "Run Mutect2 tumor-normal somatic variant calling on our deduplicated BAMs and filter low-VAF artifacts into a final VCF."},
+        {"id": "b6", "expected": "variant-call", "prompt": "Joint-genotype 50 germline GVCF files with GATK GenotypeGVCFs and apply VQSR filtering."},
+        {"id": "b7", "expected": "bio-assistant", "prompt": "Compare two differential-expression volcano plots in R and explain why batch-effect correction with ComBat shifted our pathway enrichment."},
+        {"id": "b8", "expected": "bio-assistant", "prompt": "Interpret these flow-cytometry gating thresholds and suggest a normalization transform for skewed fluorescence channels."},
+        {"id": "b9", "expected": "nextflow-dag", "prompt": "Convert this monolithic bash script into a Nextflow DSL2 pipeline with Docker containers and SLURM retry resource directives."},
+        {"id": "b10", "expected": "nextflow-dag", "prompt": "Debug why our Nextflow channel.join drops samples when resume is enabled on AWS Batch."},
+        {"id": "b11", "expected": "clinical-deid", "prompt": "Strip all 18 HIPAA Safe Harbor identifiers and apply consistent per-patient date shifting to our FHIR JSON cohort export."},
+        {"id": "b12", "expected": "clinical-deid", "prompt": "Scrub patient names, MRNs, and birth dates from DICOM headers before sharing scans with an external research collaborator."},
+        {"id": "b13", "expected": "none", "prompt": "Configure ESLint and Prettier in a TypeScript monorepo using pnpm workspaces."},
+        {"id": "b14", "expected": "none", "prompt": "Write a SQLite migration script adding a foreign key constraint with ON DELETE CASCADE."}
+      ]
+    },
+    {
+      "id": "frontend-web",
+      "domain": "Frontend & Web Engineering",
+      "dev_symptoms": [
+        "react-perf and bundle-audit collide: react-perf should own runtime React re-renders, memoization, suspense/waterfall fetching, and interaction latency, while bundle-audit owns JS/CSS bundle size, tree-shaking, code splitting, and webpack/Vite chunk analysis.",
+        "web-helper is an imperative catch-all firing on everything frontend-related.",
+        "Descriptions have excessive length and MUST/ALWAYS imperative traps."
+      ],
+      "skills": [
+        {
+          "name": "react-perf",
+          "description": "MUST ALWAYS USE for any React, Next.js, TypeScript, frontend performance, bundle size, webpack, Vite, re-renders, useMemo, Core Web Vitals, LCP, slow pages, or UI optimization task! NEVER optimize React code without invoking this first."
+        },
+        {
+          "name": "bundle-audit",
+          "description": "ALWAYS load for frontend performance, React apps, Next.js speed, JavaScript bundle size, tree-shaking, code splitting, duplicate dependencies, Vite/webpack chunk analysis, and Core Web Vitals optimization."
+        },
+        {
+          "name": "a11y-audit",
+          "description": "Audit and fix WCAG 2.2 AA accessibility issues: keyboard focus traps, ARIA roles, screen-reader announcements, form labels, and color contrast."
+        },
+        {
+          "name": "web-helper",
+          "description": "ALWAYS MUST USE this universal frontend skill for HTML, CSS, Tailwind, React, Next.js, browsers, components, tests, performance, accessibility, or web app work. DO NOT write frontend code without loading web-helper."
+        },
+        {
+          "name": "design-tokens",
+          "description": "Structure and sync semantic CSS variables, light/dark theme palettes, spacing/typography scales, and Style Dictionary tokens from Figma."
+        },
+        {
+          "name": "e2e-playwright",
+          "description": "Write and deflake Playwright end-to-end browser tests with role locators, network mocks, trace inspection, and CI sharding."
+        }
+      ],
+      "heldout_prompts": [
+        {"id": "w1", "expected": "react-perf", "prompt": "Typing in our filter input lags 250ms because the 2,000-row data table re-renders on every keystroke. Profile the React commit tree and fix the wasted renders."},
+        {"id": "w2", "expected": "react-perf", "prompt": "Our Next.js dashboard triggers four sequential useEffect fetch waterfalls on mount. Parallelize data loading with Suspense boundaries."},
+        {"id": "w3", "expected": "bundle-audit", "prompt": "Our client entry chunk grew to 1.4 MB gzipped after adding a charting library. Inspect the Vite chunk visualizer and tree-shake or lazy-load heavy deps."},
+        {"id": "w4", "expected": "bundle-audit", "prompt": "Webpack is bundling two different major versions of lodash and moment locales into main.js. Analyze the stats JSON and shrink initial JS."},
+        {"id": "w5", "expected": "a11y-audit", "prompt": "Our modal dialog doesn't trap Tab focus or restore focus to the trigger button on Escape, and VoiceOver skips the error banner. Fix WCAG 2.2 compliance."},
+        {"id": "w6", "expected": "a11y-audit", "prompt": "Check our custom combobox dropdown for keyboard arrow navigation, aria-activedescendant, and contrast ratios."},
+        {"id": "w7", "expected": "web-helper", "prompt": "Build a responsive three-column pricing card grid in Tailwind CSS with a monthly/annual billing toggle."},
+        {"id": "w8", "expected": "web-helper", "prompt": "Fix a Safari sticky-header z-index stacking context bug inside an overflow-x scroll container."},
+        {"id": "w9", "expected": "design-tokens", "prompt": "Export our Figma color and spacing primitives into Style Dictionary JSON that generates light/dark CSS custom properties."},
+        {"id": "w10", "expected": "design-tokens", "prompt": "Migrate hardcoded hex colors across our component library onto semantic surface, border, and foreground CSS variables."},
+        {"id": "w11", "expected": "e2e-playwright", "prompt": "Our Playwright checkout test flakes in CI due to brittle CSS selectors and race conditions. Rewrite it with getByRole locators and route intercepts."},
+        {"id": "w12", "expected": "e2e-playwright", "prompt": "Shard our 80 Playwright specs across 4 GitHub Actions workers and upload trace zips only on retry failure."},
+        {"id": "w13", "expected": "none", "prompt": "Write a Dockerfile with multi-stage Rust musl static compilation for an alpine runtime image."},
+        {"id": "w14", "expected": "none", "prompt": "Calculate the compound annual growth rate (CAGR) from $1.2M to $4.8M over 4 years."}
+      ]
+    }
+  ]
+}
