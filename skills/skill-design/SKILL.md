@@ -9,38 +9,39 @@ A skill has two coupled halves: a **body** that must earn real behavioral lift $
 
 ## 1. Decide if the skill earns its tokens: behavioral lift $\Delta(s, M, r)$
 
-Lift depends on **(model $M$, reasoning effort $r$)**:
-- **Unindexed private / local truth** (internal tools, org boundaries, schemas, personal taste) — durable across generations; often gains lift on stronger models.
-- **Explicit architectural tradeoff rules** (authorizing non-default optimizations, strict invariants, or verification standards cautious models won't assume) — stays high-lift on frontier reasoning models.
-- **Public generic capability scaffolding** (defensive checklists, public framework recipes) — decays via training-corpus absorption within one release cycle and often turns **net-negative** on frontier models.
-
-Delete scaffolding the base model has outgrown rather than tuning its trigger.
+Lift depends on **(model $M$, reasoning effort $r$)** — always measure across **both flagship and fast tiers**:
+- **Unindexed local truth** (exact internal tokens, schemas, APIs, repo conventions, personal taste) — zero decay across model generations; often gains lift on stronger models.
+- **Explicit permission to break conservative defaults** (authorizing non-default optimizations, strict invariants, or tradeoff assumptions cautious reasoning models otherwise refuse) — creates *emergent* lift on frontier models.
+- **Public generic capability scaffolding** (defensive checklists, public framework recipes) — absorbed into next-gen weights within one cycle; when bare pass rate is already `>80%`, generic checklists frequently turn **net-negative** (degrading fast and flagship tiers alike).
 
 ## 2. Design the skill body (behavioral diff, not a textbook)
 
-- **Write the diff over the bare model:** Assume a capable base model already knows the basics. Every paragraph should change a concrete decision, encode local truth, or prevent a specific failure mode. Cut anything the bare model already does unprompted.
-- **Encode invariants and rejected shortcuts, not rigid scripts:** Prescriptive 15-step recipes rot fast and break on edge cases. State what must hold, explicit failure modes/shortcuts to avoid, and honest scope limits (what the skill does *not* prove or cover).
-- **Use progressive disclosure and executable tools:** Keep `SKILL.md` short (~25–75 lines) so it doesn't crowd context. Put heavy reference material in `references/` (loaded on demand) and move checkable rules into zero-dependency scripts in `scripts/` so the agent verifies deterministically instead of guessing in prose.
-- **Keep portable skills generic:** Separate universal principles from repo-local conventions; strip personal paths, org jargon, and single-stack assumptions unless the skill is explicitly repo-scoped.
-- **Measure and ablate the body:** Evaluate **paired `(bare vs. length-matched neutral control vs. skill)`** on unseen/out-of-domain tasks using deterministic graders (or planted-defect blind binary checklists) stratified by `(model, effort)`. Subtract sections to verify every part earns its keep; when a cheap grader yields rich failure traces, evolve the body reflectively across a domain-stratified Pareto frontier (e.g., GEPA) gated by locked OOD tasks and a length penalty.
+- **Write only the diff over the bare model:** Assume a capable model knows the basics. Cut anything the bare model already does unprompted, and avoid pinning fast-moving model or CLI version names that rot.
+- **Lead with a Signal → Action table:** Open with a compact routing/disambiguation table mapping user intents or edge signals to exact commands, branches, or sibling skills instead of narrative preamble.
+- **Read machine-generated contracts from disk; never hand-copy volatile specs:** Keep schemas, `.d.ts` interfaces, tokens, and starter templates codegen-synced in `references/` and instruct the agent to read them before writing — hand-copied enums and flags drift silently.
+- **Prefer high-signal primitives over prose walls:** Combine exact mapping tables, **one realistic end-to-end worked example**, concrete **Bad vs. Good** code snippets (including error-preserving patterns that print raw error bodies rather than swallowing them), and a short **"What Does NOT Work"** list (retired formats, tempting bad flags, destructive shortcuts).
+- **Wire a bounded verification loop + honest handoffs:** For output-producing skills, enforce `build → deterministic checker (non-zero exit on hard defects) → compact inspection artifact (e.g., single contact sheet) → fix (capped at ≤3 rounds)`. Require relaying non-fatal warnings and stating explicitly what a dry run or stub did *not* exercise.
+- **Keep guarantees in code, not prose (and respect restriction asymmetry):** Enforce permissions, budgets, and approvals in scripts/APIs, not prompt admonitions. Note that restrictive prose reliably overrides base defaults, whereas permissive prose ("ignore noise/safety rules") rarely loosens strict system prompts — and harness modes can silently override skill "ask the user" steps.
+- **Progressive disclosure & internal coherence:** Keep `SKILL.md` tight (ideally 25–150 lines; split into `references/` or sub-skills well before 300 lines), bundle checkable rules as zero-dep `scripts/`, audit for step-ordering contradictions or duplicate recaps, validate every cross-skill reference, and strip personal/org lock-in from portable skills.
 
-## 3. Design the semantic trigger (`name`, `description`)
+## 3. Measure, ablate, and evolve the body
 
-- **Declarative, never imperative:** Avoid imperative directives (`MUST`, `ALWAYS`, `NEVER`) in trigger descriptions. Imperative wording causally degrades strict instruction-following routers and multiplies false positives, while declarative wording matches or beats it everywhere.
-- **Keep triggers tight (`<= 200` chars target):** Cutting bloat improves frontier-model routing and lowers prompt tax. Note **compression divergence**: aggressive compression helps frontier models while hurting lightweight routers — treat fast decision models as **structural linters** (collisions, imperative traps, missing state), not micro-optimizers for compression.
-- **Pass trajectory state for terse mid-session turns:** When user prompts are short ("ship it", "check that"), feed neutral raw harness telemetry (recent tools, git diff/branch state) into routing rather than stuffing keywords into `SKILL.md`.
+- **Paired deterministic evaluation:** Benchmark **paired `(bare vs. length-matched neutral control vs. skill)`** on unseen out-of-domain tasks using executable/AST graders (or planted-defect blind binary checklists). Report **bare baseline**, **raw lift $\Delta$**, and **headroom capture** $\Delta / (1 - \text{bare})$ across both flagship and fast tiers.
+- **Ablate before shipping and on every model-generation bump:** Test whether a 1–5 sentence contract or stripped-down body matches the full body's lift — keep the shorter winner. Retire or prune skills whose bare baseline crosses `~90%` on your target tier.
+- **Reflective Pareto evolution (when headroom exists):** When a cheap grader returns rich textual failure traces, evolve the body across a domain-stratified Pareto frontier (e.g., GEPA) gated by locked OOD tasks and a length penalty.
 
-## 4. Audit the sibling catalog and benchmark triggers
+## 4. Design & lint the semantic trigger (`name`, `description`)
 
-Combine **real transcripts/telemetry** `(prompt x, observed_skills S_obs)` (including mid-session turns and user corrections) with a **cross-domain held-out suite** (unfamiliar stacks/domains, jargon-free paraphrases, sibling confusers, hard negatives) so triggers don't overfit one developer's vocabulary.
+- **Declarative, never imperative:** Avoid `MUST`, `ALWAYS`, `NEVER`, `DO NOT` in trigger descriptions — imperative directives causally degrade strict instruction-following routers and multiply false positives across siblings.
+- **Keep triggers tight (`<= 200` chars target):** Trimming description bloat consistently improves frontier-model routing and lowers prompt tax. Note **compression divergence**: aggressive compression helps frontier models while hurting lightweight routers — treat fast decision models as **structural linters** (collisions, imperatives, missing state), not micro-optimizers for compression.
+- **Pass trajectory state for terse turns:** On short mid-session prompts ("ship it", "check that"), feed neutral raw harness telemetry (recent tools, git diff/branch state) into routing rather than stuffing keywords into `SKILL.md`.
+
+## 5. Audit the sibling catalog and benchmark triggers
+
+Combine **real transcripts/telemetry** `(prompt x, observed_skills S_obs)` (including mid-session turns and manual corrections) with a **cross-domain held-out suite** (unfamiliar domains/stacks, jargon-free paraphrases, sibling confusers, hard negatives).
 
 Score the real sibling catalog $S$ (plus `none`) with a fast decision model (e.g., Jev) using **two complementary probes**:
-1. **Catalog competition (`choice` distribution $p_i$):** Measures **decision margin** (`P(expected) - max P(wrong)`) and **conditional routing entropy** $H(S \mid x) = -\sum_i p_i \log_2 p_i$ (`0` bits = crisp, `1.0` bit = coin flip, `>1.5` bits = pileup).
+1. **Catalog competition (`choice` distribution $p_i$):** Gives **decision margin** (`P(expected) - max P(wrong)`) and **conditional routing entropy** $H(S \mid x) = -\sum_i p_i \log_2 p_i$ (`0` bits = crisp, `1.0` bit = coin flip, `>1.5` bits = pileup).
 2. **Independent activation (`boolean` per skill):** Exposes magnetic over-broad descriptions hidden by single-winner `choice` and catches cumulative family-wise crowding as catalog size $N$ grows.
 
-Track **mutual information** $I(X; S) = H(S) - H(S \mid X)$, **pairwise confusion** (merge/delete unintended duplicates before wordsmithing), and **trigger gap** (`predicted` vs. `S_obs`). Test 3–5 structurally distinct candidates on the held-out split, rank by margin, $H(S \mid x)$, max boolean FP leakage, and length (shorter wins ties), and re-score neighboring skills after every edit.
-
-## 5. Guardrails
-
-- **Fast proxy, not final truth:** Spot-check Pareto winners in real agent harnesses across heterogeneous model families (invocation reluctance and body compliance still vary by model).
-- **Online / runtime routing:** Treat any System One pre-filter as versioned policy-as-data, log routing decisions and entropy signals, and record a **deletion condition** if stronger/cheaper models make in-context routing strictly better.
+Track **mutual information** $I(X; S) = H(S) - H(S \mid X)$, **pairwise confusion** (merge/delete duplicates before wordsmithing), and **trigger gap** (`predicted` vs. `S_obs`). Rank 3–5 structurally distinct candidates on held-out margin, $H(S \mid x)$, max boolean FP leakage, and length (shorter wins ties), re-score neighboring skills after any edit, and spot-check winners in real harnesses across model families. For online runtime pre-filters, store routing as versioned policy-as-data with decision/entropy logs and a **deletion condition**.
