@@ -34,7 +34,7 @@ npx skills add jeffmylife/jstack --skill waist-audit
 
 | Skill | Lines | Bundled Tools | What it owns |
 | --- | ---: | --- | --- |
-| [`skill-design`](skills/skill-design/SKILL.md) | 45 | — | Author, audit, and benchmark `SKILL.md` triggers, routing entropy, imperative traps, and behavioral lift. |
+| [`skill-design`](skills/skill-design/SKILL.md) | 46 | — | Author, ablate, and benchmark `SKILL.md` bodies and triggers: behavioral lift over bare/controls, bundled scripts, routing entropy, and collisions. |
 | [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | 37 | — | Scaling-with-models lens for agent harnesses, tool catalogs, workflows, and AI product/UX: avoid decaying scaffolding, prefer general primitives and graders, ablate shims. |
 | [`narrow-waist`](skills/narrow-waist/SKILL.md) | 46 | — | Design-time late-bound AI runtime architecture: three Rice capability tiers, effect-bounded code behind one governed door, decidable policy-as-data, computed views. |
 | [`waist-audit`](skills/waist-audit/SKILL.md) | 65 | `waist_audit.py`, `rules.yaml` | Audit & refactor existing agent repos/SDKs for boundary leaks, ambient secrets, fail-open gates, and frozen tools (`WAIST-01..08`, `EHS/PESR/WDTS/RIC`). |
