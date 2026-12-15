@@ -34,11 +34,11 @@ npx skills add jeffmylife/jstack --skill waist-audit
 
 | Skill | Lines | Bundled Tools | What it owns |
 | --- | ---: | --- | --- |
-| [`skill-design`](skills/skill-design/SKILL.md) | 47 | — | Author, ablate, and benchmark `SKILL.md` bodies and triggers: behavioral lift over bare/controls, bundled scripts, routing entropy, and collisions. |
+| [`skill-design`](skills/skill-design/SKILL.md) | 49 | — | Author, ablate, and benchmark `SKILL.md` bodies and triggers: behavioral lift over bare/controls, bundled scripts, routing entropy, and collisions. |
 | [`bitter-lesson`](skills/bitter-lesson/SKILL.md) | 37 | — | Scaling-with-models lens for agent harnesses, tool catalogs, workflows, and AI product/UX: avoid decaying scaffolding, prefer general primitives and graders, ablate shims. |
 | [`narrow-waist`](skills/narrow-waist/SKILL.md) | 46 | — | Design-time late-bound AI runtime architecture: three Rice capability tiers, effect-bounded code behind one governed door, decidable policy-as-data, computed views. |
 | [`waist-audit`](skills/waist-audit/SKILL.md) | 71 | `waist_audit.py`, `rules.yaml` | Audit & refactor existing agent repos/SDKs for boundary leaks, ambient secrets, fail-open gates, and frozen tools (`WAIST-01..08`, `EHS/PESR/WDTS/RIC`). |
-| [`decision-models`](skills/decision-models/SKILL.md) | 35 | — | Refactor brittle heuristics or slow LLM loops into sub-second workflows combining parallel typed decision-model primitives (`choice`/`boolean`/`score`, e.g. Jev), cheap LLMs, and code vetoes. |
+| [`decision-models`](skills/decision-models/SKILL.md) | 36 | — | Refactor brittle heuristics or slow LLM loops into sub-second workflows combining parallel typed decision-model primitives (`choice`/`boolean`/`score`, e.g. Jev), cheap LLMs, and code vetoes. |
 | [`zoom-out`](skills/zoom-out/SKILL.md) | 19 | — | Mid-build codebase reframing: inspect sibling paths, check for overfitting to one instance, surface missing abstractions, pitch a clean-slate redesign. |
 | [`stress-test`](skills/stress-test/SKILL.md) | 32 | — | Pre-commitment idea & bet vetting: extract the underlying shape, rank weakest assumptions against evidence, propose independent framings, design the cheapest falsifier. |
 | [`cold-jury`](skills/cold-jury/SKILL.md) | 35 | — | Context-isolated, multi-model adversarial review of a draft artifact (PR, spec, paper, proof) reconciled on falsifiable objections. |
