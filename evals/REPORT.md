@@ -2,18 +2,19 @@
 
 Every number below comes from reproducible, zero-LLM-judge deterministic graders committed in `evals/`, run against pinned model IDs with raw outputs audited for parse failures and truncations.
 
-## 1. Stage-1 Trigger Geometry (All 11 Skills)
+## 1. Stage-1 Trigger Geometry (All 12 Skills)
 
-Evaluated via [`evals/trigger_eval.py`](trigger_eval.py) on [`evals/suites/jstack_v1_triggers.jsonl`](suites/jstack_v1_triggers.jsonl) (77 cross-domain prompts across 10 domains, split 38 `dev` / 39 `ood_heldout`, covering `direct`, `paraphrase`, `confuser`, and `hard_negative` slices) using pinned `typesafe-ai/jev-1.14.0`:
+Evaluated via [`evals/trigger_eval.py`](trigger_eval.py) on [`evals/suites/jstack_v1_triggers.jsonl`](suites/jstack_v1_triggers.jsonl) (84 cross-domain prompts across 10 domains, split 41 `dev` / 43 `ood_heldout`, covering `direct`, `paraphrase`, `confuser`, and `hard_negative` slices) using pinned `typesafe-ai/jev-1.14.0`:
 
 | Run | Catalog | Top-1 | OOD Top-1 | Mean Margin | $H(S \mid X)$ | Mutual Info $I(X;S)$ | Boolean FPs $\ge 0.50$ | Cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `v1-baseline` | 10 | 98.6% | 100.0% | +0.949 | 0.095 bits | 3.343 bits | 174 | $0.0045 |
 | `v1-tightened` | 10 | 97.1% | 97.1% | +0.936 | 0.119 bits | 3.323 bits | **87 (-50%)** | $0.0046 |
-| `v1.1-11skills` (+`decision-models`) | 11 | **97.4%** | **97.4%** | **+0.939** | **0.109 bits** | **3.450 bits** | 101 | $0.0054 |
+| `v1.1-11skills` (+`decision-models`) | 11 | 97.4% | 97.4% | +0.939 | 0.109 bits | 3.450 bits | 101 | $0.0054 |
+| `v1.3-12skills` (+`ui-craft`) | 12 | **97.6%** | **97.7%** | **+0.944** | **0.099 bits** | **3.571 bits** | 103 | $0.0064 |
 
-- Tightening `bitter-lesson`, `zoom-out`, and `stress-test` based solely on `dev` diagnostics cut their independent boolean false positives from `36 -> 2`, `39 -> 5`, and `39 -> 15` respectively.
-- `decision-models` debuted at **100.0% Top-1**, margin `+0.992`, $H = 0.037$ bits with zero collision against `bitter-lesson`, `narrow-waist`, or `waist-audit`.
+- Tightening `bitter-lesson`, `zoom-out`, and `stress-test` based solely on `dev` diagnostics cut their independent boolean false positives from `36 -> 5`, `39 -> 7`, and `39 -> 14` respectively.
+- `decision-models` (`100%` Top-1, margin `+0.985`, $H = 0.059$ bits) and `ui-craft` (`100%` Top-1, margin `+0.990`, $H = 0.032$ bits, **`0` boolean FPs $\ge 0.50$**) both integrated with zero sibling collisions.
 - Two remaining misses (`bl-03` borderline `bitter-lesson` vs. `experiments`; `hn-02` CSS `"zoom out"` lexical trap) are intentionally left un-hacked rather than overfit.
 
 ---

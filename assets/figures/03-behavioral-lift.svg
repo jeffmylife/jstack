@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#101723"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="14" fill="url(#bgGrad)" stroke="#2B3442"/>
+  <text x="32.0" y="40.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2DD4BF" text-anchor="start" letter-spacing="0.1em">STAGE 2 · DETERMINISTIC BEHAVIORAL LIFT (ZERO LLM JUDGE)</text>
+  <text x="32.0" y="65.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#EDF2F7" text-anchor="start">Do JStack Skills Beat Both Bare Models and Length-Matched Controls?</text>
+  <text x="32.0" y="87.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8B95A5" text-anchor="start">Paired 3-arm evals on committed cross-domain datasets. Generic security advice scored below bare; concrete architecture rules doubled scores.</text>
+  <rect x="32" y="104" width="12" height="9" rx="2" fill="#64748B"/>
+  <text x="50.0" y="112.5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#EDF2F7" text-anchor="start">Bare model (no skill)</text>
+  <rect x="206" y="104" width="12" height="9" rx="2" fill="#F59E0B"/>
+  <text x="224.0" y="112.5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#EDF2F7" text-anchor="start">Length-matched generic control (same char count)</text>
+  <rect x="542" y="104" width="12" height="9" rx="2" fill="#2DD4BF"/>
+  <text x="560.0" y="112.5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#EDF2F7" text-anchor="start">JStack skill (SKILL.md)</text>
+  <rect x="32" y="128" width="444" height="286" rx="10" fill="#161B22" stroke="#2B3442"/>
+  <text x="50.0" y="156.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#EDF2F7" text-anchor="start">waist-audit · Zero-Leakage Repo Hardening</text>
+  <text x="50.0" y="174.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#2DD4BF" text-anchor="start">Pooled Δ vs bare: +0.350 [+0.19, +0.47] · vs ctrl: +0.405</text>
+  <rect x="50.0" y="185.0" width="250.0" height="23.0" rx="11.5" fill="#134E4A" stroke="#2DD4BF" stroke-width="1"/>
+  <text x="175.0" y="200.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#CCFBF1" text-anchor="middle">EHS = 0 rate:  0% bare/ctrl → 58% skill</text>
+  <text x="50.0" y="246.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#EDF2F7" text-anchor="start">claude-haiku-5.5</text>
+  <rect x="182" y="228" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="228" width="81.0" height="9.5" rx="3" fill="#64748B"/>
+  <text x="396.0" y="236.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#8B95A5" text-anchor="start">0.39</text>
+  <rect x="182" y="241" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="241" width="68.3" height="9.5" rx="3" fill="#F59E0B"/>
+  <text x="396.0" y="249.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#8B95A5" text-anchor="start">0.33</text>
+  <rect x="182" y="254" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="254" width="141.8" height="9.5" rx="3" fill="#2DD4BF"/>
+  <text x="396.0" y="262.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#EDF2F7" text-anchor="start">0.69</text>
+  <text x="462.0" y="262.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.30</text>
+  <text x="50.0" y="304.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#EDF2F7" text-anchor="start">gpt-6-luna</text>
+  <rect x="182" y="286" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="286" width="64.5" height="9.5" rx="3" fill="#64748B"/>
+  <text x="396.0" y="294.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#8B95A5" text-anchor="start">0.31</text>
+  <rect x="182" y="299" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="299" width="64.8" height="9.5" rx="3" fill="#F59E0B"/>
+  <text x="396.0" y="307.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#8B95A5" text-anchor="start">0.31</text>
+  <rect x="182" y="312" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="312" width="126.2" height="9.5" rx="3" fill="#2DD4BF"/>
+  <text x="396.0" y="320.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#EDF2F7" text-anchor="start">0.61</text>
+  <text x="462.0" y="320.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.30</text>
+  <text x="50.0" y="362.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#EDF2F7" text-anchor="start">deepseek-v4.1-flash</text>
+  <rect x="182" y="344" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="344" width="69.8" height="9.5" rx="3" fill="#64748B"/>
+  <text x="396.0" y="352.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#8B95A5" text-anchor="start">0.34</text>
+  <rect x="182" y="357" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="357" width="48.3" height="9.5" rx="3" fill="#F59E0B"/>
+  <text x="396.0" y="365.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#8B95A5" text-anchor="start">0.23</text>
+  <rect x="182" y="370" width="206" height="9.5" rx="3" fill="#1C2330"/>
+  <rect x="182" y="370" width="163.7" height="9.5" rx="3" fill="#2DD4BF"/>
+  <text x="396.0" y="378.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#EDF2F7" text-anchor="start">0.79</text>
+  <text x="462.0" y="378.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.46</text>
+  <text x="50.0" y="402.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#637083" text-anchor="start">Leaky baseline: 0.070 · 36/36 valid Python AST · $0.22 total</text>
+  <rect x="492" y="128" width="436" height="286" rx="10" fill="#161B22" stroke="#2B3442"/>
+  <text x="510.0" y="156.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#EDF2F7" text-anchor="start">skill-design · Broken-Catalog Repair (56 OOD Prompts)</text>
+  <text x="510.0" y="174.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#2DD4BF" text-anchor="start">Pooled Δ vs bare: +0.039 [+0.02, +0.06] · vs ctrl: +0.044</text>
+  <rect x="510.0" y="185.0" width="258.0" height="23.0" rx="11.5" fill="#134E4A" stroke="#2DD4BF" stroke-width="1"/>
+  <text x="639.0" y="200.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#CCFBF1" text-anchor="middle">≤200c hygiene:  39% bare → 100% skill</text>
+  <text x="510.0" y="240.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#EDF2F7" text-anchor="start">claude-haiku-5.5</text>
+  <rect x="638" y="224.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="224.0" width="181.8" height="7.5" rx="2.5" fill="#64748B"/>
+  <text x="846.0" y="230.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.91</text>
+  <rect x="638" y="234.5" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="234.5" width="184.0" height="7.5" rx="2.5" fill="#F59E0B"/>
+  <text x="846.0" y="241.3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.92</text>
+  <rect x="638" y="245.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="245.0" width="197.2" height="7.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="846.0" y="251.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#EDF2F7" text-anchor="start">0.99</text>
+  <text x="914.0" y="251.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.08</text>
+  <text x="510.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#EDF2F7" text-anchor="start">gpt-6-luna</text>
+  <rect x="638" y="268.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="268.0" width="188.7" height="7.5" rx="2.5" fill="#64748B"/>
+  <text x="846.0" y="274.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.94</text>
+  <rect x="638" y="278.5" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="278.5" width="187.1" height="7.5" rx="2.5" fill="#F59E0B"/>
+  <text x="846.0" y="285.3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.94</text>
+  <rect x="638" y="289.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="289.0" width="197.7" height="7.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="846.0" y="295.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#EDF2F7" text-anchor="start">0.99</text>
+  <text x="914.0" y="295.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.05</text>
+  <text x="510.0" y="328.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#EDF2F7" text-anchor="start">claude-sonnet-5.5</text>
+  <rect x="638" y="312.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="312.0" width="186.8" height="7.5" rx="2.5" fill="#64748B"/>
+  <text x="846.0" y="318.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.93</text>
+  <rect x="638" y="322.5" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="322.5" width="186.3" height="7.5" rx="2.5" fill="#F59E0B"/>
+  <text x="846.0" y="329.3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.93</text>
+  <rect x="638" y="333.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="333.0" width="195.9" height="7.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="846.0" y="339.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#EDF2F7" text-anchor="start">0.98</text>
+  <text x="914.0" y="339.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#2DD4BF" text-anchor="end">+0.05</text>
+  <text x="510.0" y="372.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#EDF2F7" text-anchor="start">gpt-6.2-sol</text>
+  <rect x="638" y="356.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="356.0" width="195.6" height="7.5" rx="2.5" fill="#64748B"/>
+  <text x="846.0" y="362.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.98</text>
+  <rect x="638" y="366.5" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="366.5" width="191.6" height="7.5" rx="2.5" fill="#F59E0B"/>
+  <text x="846.0" y="373.3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#8B95A5" text-anchor="start">0.96</text>
+  <rect x="638" y="377.0" width="200" height="7.5" rx="2.5" fill="#1C2330"/>
+  <rect x="638" y="377.0" width="193.4" height="7.5" rx="2.5" fill="#2DD4BF"/>
+  <text x="846.0" y="383.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="400" fill="#EDF2F7" text-anchor="start">0.97</text>
+  <text x="914.0" y="383.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FB7185" text-anchor="end">-0.01</text>
+  <text x="510.0" y="402.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#637083" text-anchor="start">Honest caveat: gpt-6.2-sol was already 152c bare (-0.011 vs bare, +0.009 vs ctrl)</text>
+  <text x="32.0" y="430.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#637083" text-anchor="start">Source: evals/results/lift_waist_audit_latest.json &amp; lift_skill_design_latest.json · Reproducible via evals/lift_*.py</text>
+</svg>
