@@ -112,13 +112,25 @@ def main() -> int:
         except json.JSONDecodeError as e:
             errors.append(f"waist_audit.py invalid JSON output: {e}")
 
+    # Smoke-test bundled ui-craft self-test (zero-browser deterministic check)
+    ui_craft_mjs = SKILLS_DIR / "ui-craft" / "scripts" / "ui-craft.mjs"
+    if ui_craft_mjs.exists():
+        proc_ui = subprocess.run(
+            ["node", str(ui_craft_mjs), "self-test"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if proc_ui.returncode != 0:
+            errors.append(f"ui-craft.mjs self-test failed rc={proc_ui.returncode}: {proc_ui.stderr[:200]}")
+
     if errors:
         print("VALIDATION FAILED:")
         for e in errors:
             print(f"  - {e}")
         return 1
 
-    print(f"OK: {len(skill_names)} skills, 4 manifests, and waist_audit.py validated cleanly.")
+    print(f"OK: {len(skill_names)} skills, 4 manifests, waist_audit.py, and ui-craft.mjs validated cleanly.")
     return 0
 
 

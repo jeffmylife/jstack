@@ -31,6 +31,13 @@
       ]
     },
     {
+      "title": "UI & Visual Craft",
+      "description": "Audit and refine web UI visual complexity, framing, disclosure, and rendering physics with deterministic pixel/DOM tooling and rollback vetoes.",
+      "skills": [
+        "ui-craft"
+      ]
+    },
+    {
       "title": "Knowledge",
       "description": "Maintain compounding, source-cited LLM-owned repository wikis.",
       "skills": [

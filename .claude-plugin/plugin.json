@@ -15,6 +15,7 @@
     "bitter-lesson",
     "narrow-waist",
     "waist-audit",
+    "ui-craft",
     "decision-models",
     "evals",
     "cold-jury",
@@ -29,6 +30,7 @@
     "./skills/narrow-waist",
     "./skills/skill-design",
     "./skills/stress-test",
+    "./skills/ui-craft",
     "./skills/verifier-loop",
     "./skills/waist-audit",
     "./skills/zoom-out"

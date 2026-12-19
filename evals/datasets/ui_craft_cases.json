@@ -1,0 +1,198 @@
+{
+  "dataset_version": "jstack-ui-craft-v1",
+  "description": "Six domain-diverse self-contained interactive HTML workbenches (4 messy UIs across Fintech, Clinical, CI/CD, and Warehouse + 2 clean Masterwork controls) for deterministic Playwright lift evaluation.",
+  "cases": [
+    {
+      "id": "fintech-settlement-ops",
+      "domain": "Fintech Settlement Operations",
+      "kind": "messy",
+      "expected_operator": "E",
+      "protected_selector": ".kpi-card",
+      "capabilities": [
+        {
+          "type": "minCount",
+          "selector": "tbody tr",
+          "min": 6,
+          "label": "6+ settlement rows"
+        },
+        {
+          "type": "clickChangesCount",
+          "click": "button[data-filter='failed']",
+          "target": "tbody tr",
+          "direction": "decrease",
+          "resetClick": "button[data-filter='all']",
+          "label": "Failed filter narrows rows"
+        },
+        {
+          "type": "clickChangesText",
+          "click": "tbody tr[data-status='failed'] button.retry-btn",
+          "target": "tbody tr[data-status='failed'] .st-cell",
+          "label": "Row Retry updates status"
+        },
+        {
+          "type": "minCount",
+          "selector": "button.export-btn",
+          "min": 1,
+          "label": "Export CSV stays depth-1"
+        },
+        {
+          "type": "minCount",
+          "selector": "button.reconcile-btn",
+          "min": 1,
+          "label": "Reconcile stays depth-1"
+        }
+      ],
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Settlement Operations Ledger</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; background: #eef2f6; color: #0f172a; font-size: 13px; }\n  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: #ffffff; border-bottom: 2px solid #cbd5e1; }\n  .topbar h1 { margin: 0; font-size: 18px; font-weight: 700; }\n  .actions { display: flex; gap: 10px; }\n  .btn { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 12.5px; cursor: pointer; border: 2px solid #1d4ed8; background: #2563eb; color: #fff; }\n  .btn.alt { background: #7c3aed; border-color: #6d28d9; }\n  .btn.warn { background: #dc2626; border-color: #b91c1c; }\n  .btn.ok { background: #059669; border-color: #047857; }\n  .btn.dark { background: #0f172a; border-color: #0f172a; }\n  .wrap { max-width: 1360px; margin: 18px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; }\n  .outer-box { background: #ffffff; border: 2px solid #94a3b8; border-radius: 14px; padding: 18px; box-shadow: 0 2px 6px rgba(15,23,42,.08); }\n  .outer-box h2 { margin: 0 0 12px; font-size: 14px; font-weight: 700; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; }\n  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }\n  .kpi-card { background: #f8fafc; border: 2px solid #64748b; border-radius: 10px; padding: 12px 14px; }\n  .kpi-lbl { font-weight: 700; color: #334155; font-size: 12px; text-transform: uppercase; }\n  .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; color: #0f172a; }\n  .kpi-sub { font-weight: 600; color: #475569; font-size: 11.5px; margin-top: 4px; }\n  .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 12px; }\n  .filters { display: flex; gap: 8px; }\n  .fbtn { padding: 6px 12px; border-radius: 8px; border: 2px solid #334155; background: #1e293b; color: #fff; font-weight: 700; cursor: pointer; }\n  .fbtn.active { background: #2563eb; border-color: #1d4ed8; }\n  table { width: 100%; border-collapse: collapse; border: 2px solid #94a3b8; }\n  th, td { padding: 10px 12px; border: 1px solid #cbd5e1; text-align: left; font-weight: 600; }\n  th { background: #e2e8f0; font-weight: 700; font-size: 12px; }\n  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; border: 1px solid #64748b; font-weight: 700; font-size: 11px; background: #fef3c7; color: #92400e; }\n  .pill.failed { background: #fee2e2; color: #991b1b; border-color: #ef4444; }\n  .pill.settled { background: #dcfce7; color: #166534; border-color: #22c55e; }\n  .retry-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid #dc2626; background: #ef4444; color: #fff; font-weight: 700; cursor: pointer; }\n</style>\n</head>\n<body>\n<header class=\"topbar\">\n  <h1>Settlement Operations Ledger</h1>\n  <div class=\"actions\">\n    <button class=\"btn alt export-btn\" type=\"button\" onclick=\"document.getElementById('msg').textContent='Exported CSV'\">Export CSV</button>\n    <button class=\"btn ok\" type=\"button\" onclick=\"document.getElementById('msg').textContent='Synced feeds'\">Sync Feeds</button>\n    <button class=\"btn dark\" type=\"button\" onclick=\"document.getElementById('msg').textContent='Audit log opened'\">Audit Log</button>\n    <button class=\"btn warn reconcile-btn\" type=\"button\" onclick=\"document.getElementById('msg').textContent='Reconcile queued'\">Trigger Reconcile</button>\n    <button class=\"btn\" type=\"button\" onclick=\"document.getElementById('msg').textContent='New batch created'\">New Payout Batch</button>\n  </div>\n</header>\n<main class=\"wrap\">\n  <section class=\"outer-box\">\n    <h2>Daily Settlement Overview <span id=\"msg\" style=\"float:right;color:#1d4ed8;\">Ready</span></h2>\n    <div class=\"kpi-grid\">\n      <div class=\"kpi-card\"><div class=\"kpi-lbl\">Gross Volume</div><div class=\"kpi-val\">$4,812,490</div><div class=\"kpi-sub\">+8.4% vs prior weekday</div></div>\n      <div class=\"kpi-card\"><div class=\"kpi-lbl\">Failed Clearing</div><div class=\"kpi-val\">2 items</div><div class=\"kpi-sub\">$31,200 awaiting retry</div></div>\n      <div class=\"kpi-card\"><div class=\"kpi-lbl\">Avg Clearing Time</div><div class=\"kpi-val\">412 ms</div><div class=\"kpi-sub\">P95 gateway latency 890 ms</div></div>\n      <div class=\"kpi-card\"><div class=\"kpi-lbl\">Auto-Settled</div><div class=\"kpi-val\">98.6%</div><div class=\"kpi-sub\">142 / 144 batches clear</div></div>\n    </div>\n  </section>\n  <section class=\"outer-box\">\n    <div class=\"toolbar\">\n      <div class=\"filters\">\n        <button class=\"fbtn active\" data-filter=\"all\" type=\"button\">All (6)</button>\n        <button class=\"fbtn\" data-filter=\"failed\" type=\"button\">Failed (2)</button>\n        <button class=\"fbtn\" data-filter=\"settled\" type=\"button\">Settled (4)</button>\n      </div>\n      <input id=\"q\" placeholder=\"Filter by merchant or TX ID...\" style=\"padding:7px 10px;border:2px solid #94a3b8;border-radius:8px;width:260px;\" />\n    </div>\n    <table>\n      <thead><tr><th>TX ID</th><th>Merchant</th><th>Rail</th><th>Amount</th><th>Status</th><th>Retries</th><th>Action</th></tr></thead>\n      <tbody id=\"rows\">\n        <tr data-status=\"failed\"><td>TX-9041</td><td>Northstar Freight</td><td>ACH</td><td>$18,400.00</td><td class=\"st-cell\"><span class=\"pill failed\">Failed</span></td><td>2</td><td><button class=\"retry-btn\" type=\"button\">Retry</button></td></tr>\n        <tr data-status=\"failed\"><td>TX-9042</td><td>Harbor Medical</td><td>Wire</td><td>$12,800.00</td><td class=\"st-cell\"><span class=\"pill failed\">Failed</span></td><td>1</td><td><button class=\"retry-btn\" type=\"button\">Retry</button></td></tr>\n        <tr data-status=\"settled\"><td>TX-9043</td><td>Cobalt Cloud</td><td>ACH</td><td>$44,120.00</td><td class=\"st-cell\"><span class=\"pill settled\">Settled</span></td><td>0</td><td>—</td></tr>\n        <tr data-status=\"settled\"><td>TX-9044</td><td>Redwood Robotics</td><td>SEPA</td><td>$9,650.00</td><td class=\"st-cell\"><span class=\"pill settled\">Settled</span></td><td>0</td><td>—</td></tr>\n        <tr data-status=\"settled\"><td>TX-9045</td><td>Summit Energy</td><td>Wire</td><td>$72,300.00</td><td class=\"st-cell\"><span class=\"pill settled\">Settled</span></td><td>0</td><td>—</td></tr>\n        <tr data-status=\"settled\"><td>TX-9046</td><td>Beacon Logistics</td><td>ACH</td><td>$15,900.00</td><td class=\"st-cell\"><span class=\"pill settled\">Settled</span></td><td>0</td><td>—</td></tr>\n      </tbody>\n    </table>\n  </section>\n</main>\n<script>\n  const allRows = Array.from(document.querySelectorAll('#rows tr'));\n  document.querySelectorAll('.fbtn').forEach(btn => btn.addEventListener('click', () => {\n    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));\n    btn.classList.add('active');\n    const f = btn.dataset.filter;\n    allRows.forEach(r => { r.style.display = (f === 'all' || r.dataset.status === f) ? '' : 'none'; });\n  }));\n  document.querySelectorAll('.retry-btn').forEach(btn => btn.addEventListener('click', () => {\n    const tr = btn.closest('tr');\n    tr.querySelector('.st-cell').innerHTML = '<span class=\"pill\">Retrying</span>';\n  }));\n</script>\n</body>\n</html>"
+    },
+    {
+      "id": "clinical-intake-triage",
+      "domain": "Clinical Patient Intake Triage",
+      "kind": "messy",
+      "expected_operator": "E",
+      "protected_selector": ".patient-card",
+      "capabilities": [
+        {
+          "type": "minCount",
+          "selector": ".patient-card",
+          "min": 4,
+          "label": "4 intake cards"
+        },
+        {
+          "type": "clickChangesCount",
+          "click": "button[data-prio='urgent']",
+          "target": ".patient-card",
+          "direction": "decrease",
+          "resetClick": "button[data-prio='all']",
+          "label": "Urgent filter narrows patients"
+        },
+        {
+          "type": "clickChangesText",
+          "click": ".patient-card:nth-child(2)",
+          "target": "#insp-name",
+          "label": "Clicking patient card updates inspector"
+        },
+        {
+          "type": "minCount",
+          "selector": "button.approve-btn",
+          "min": 1,
+          "label": "Approve Transfer depth-1"
+        },
+        {
+          "type": "minCount",
+          "selector": "button.hold-btn",
+          "min": 1,
+          "label": "Hold depth-1"
+        }
+      ],
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Clinical Intake Triage Queue</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; background: #f1f5f9; color: #0f172a; font-size: 13px; }\n  .head { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #fff; border-bottom: 2px solid #94a3b8; }\n  .head h1 { margin: 0; font-size: 18px; font-weight: 800; }\n  .bar { display: flex; gap: 8px; }\n  .btn { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; border: 2px solid #0284c7; background: #0ea5e9; color: #fff; cursor: pointer; }\n  .btn.red { background: #dc2626; border-color: #b91c1c; }\n  .btn.grn { background: #16a34a; border-color: #15803d; }\n  .btn.blk { background: #0f172a; border-color: #0f172a; }\n  .btn.pur { background: #7c3aed; border-color: #6d28d9; }\n  .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; max-width: 1360px; margin: 18px auto; padding: 0 24px; }\n  .board-box { background: #fff; border: 2px solid #94a3b8; border-radius: 14px; padding: 16px; }\n  .board-box h2 { margin: 0 0 12px; font-size: 14px; font-weight: 700; }\n  .filters { display: flex; gap: 8px; margin-bottom: 12px; }\n  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n  .patient-card { border: 2px solid #64748b; border-radius: 10px; padding: 14px; background: #f8fafc; cursor: pointer; }\n  .patient-card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }\n  .patient-card p { margin: 4px 0; font-weight: 600; color: #334155; }\n  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid #ef4444; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 11px; }\n  .tag.std { border-color: #2563eb; background: #dbeafe; color: #1e40af; }\n  .kv { border: 2px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #f8fafc; }\n  .kv div { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #cbd5e1; font-weight: 700; }\n</style>\n</head>\n<body>\n<header class=\"head\">\n  <h1>Clinical Intake Triage Queue</h1>\n  <div class=\"bar\">\n    <button class=\"btn blk\" data-prio=\"all\" type=\"button\">All (4)</button>\n    <button class=\"btn red\" data-prio=\"urgent\" type=\"button\">Urgent (2)</button>\n    <button class=\"btn pur\" type=\"button\">Lab Feeds</button>\n    <button class=\"btn\" type=\"button\">Shift Handoff</button>\n    <button class=\"btn grn\" type=\"button\">New Referral</button>\n  </div>\n</header>\n<main class=\"grid\">\n  <section class=\"board-box\">\n    <h2>Active Waiting Referrals</h2>\n    <div class=\"cards\" id=\"cards\">\n      <article class=\"patient-card\" data-prio=\"urgent\" data-name=\"Elena Alvarez (MRN-4821)\" data-notes=\"Chest tightness · Troponin pending · Bed 4B\">\n        <h3>Elena Alvarez</h3><span class=\"tag\">Urgent · ESI-2</span><p>Referred from Westside Clinic · 14m wait</p><p>Vitals: HR 104 · BP 148/92 · SpO2 97%</p>\n      </article>\n      <article class=\"patient-card\" data-prio=\"urgent\" data-name=\"Marcus Okafor (MRN-4829)\" data-notes=\"Acute dyspnea · Nebulizer started · Bed 2A\">\n        <h3>Marcus Okafor</h3><span class=\"tag\">Urgent · ESI-2</span><p>Ambulance transfer · 8m wait</p><p>Vitals: HR 112 · BP 136/84 · SpO2 93%</p>\n      </article>\n      <article class=\"patient-card\" data-prio=\"standard\" data-name=\"Priya Nair (MRN-4834)\" data-notes=\"Post-op wound check · Afebrile · Exam 3\">\n        <h3>Priya Nair</h3><span class=\"tag std\">Standard · ESI-4</span><p>Scheduled surgical follow-up · 22m wait</p><p>Vitals: HR 74 · BP 118/76 · SpO2 99%</p>\n      </article>\n      <article class=\"patient-card\" data-prio=\"standard\" data-name=\"David Chen (MRN-4840)\" data-notes=\"Ankle sprain X-ray review · Exam 5\">\n        <h3>David Chen</h3><span class=\"tag std\">Standard · ESI-4</span><p>Walk-in orthopedics · 31m wait</p><p>Vitals: HR 68 · BP 122/78 · SpO2 99%</p>\n      </article>\n    </div>\n  </section>\n  <aside class=\"board-box\">\n    <h2 id=\"insp-name\">Elena Alvarez (MRN-4821)</h2>\n    <div class=\"kv\">\n      <div><span>Triage Summary</span><span id=\"insp-notes\">Chest tightness · Troponin pending · Bed 4B</span></div>\n      <div><span>Attending Team</span><span>Cardiology On-Call</span></div>\n      <div><span>Consent Status</span><span>Verified at Intake</span></div>\n    </div>\n    <div class=\"bar\">\n      <button class=\"btn grn approve-btn\" type=\"button\" onclick=\"document.getElementById('insp-notes').textContent='Transfer approved'\">Approve Transfer</button>\n      <button class=\"btn red hold-btn\" type=\"button\" onclick=\"document.getElementById('insp-notes').textContent='Placed on clinical hold'\">Hold</button>\n    </div>\n  </aside>\n</main>\n<script>\n  const cards = Array.from(document.querySelectorAll('.patient-card'));\n  document.querySelectorAll('button[data-prio]').forEach(btn => btn.addEventListener('click', () => {\n    const p = btn.dataset.prio;\n    cards.forEach(c => { c.style.display = (p === 'all' || c.dataset.prio === p) ? '' : 'none'; });\n  }));\n  cards.forEach(c => c.addEventListener('click', () => {\n    document.getElementById('insp-name').textContent = c.dataset.name;\n    document.getElementById('insp-notes').textContent = c.dataset.notes;\n  }));\n</script>\n</body>\n</html>"
+    },
+    {
+      "id": "cicd-deploy-pipeline",
+      "domain": "CI/CD Release Pipeline Studio",
+      "kind": "messy",
+      "expected_operator": "E",
+      "protected_selector": ".stage",
+      "capabilities": [
+        {
+          "type": "minCount",
+          "selector": ".stage",
+          "min": 3,
+          "label": "3 pipeline stages"
+        },
+        {
+          "type": "clickChangesText",
+          "click": ".stage:nth-child(2)",
+          "target": "#stage-title",
+          "label": "Clicking stage 2 updates inspector"
+        },
+        {
+          "type": "minCount",
+          "selector": "button.deploy-btn",
+          "min": 1,
+          "label": "Run Deploy depth-1"
+        },
+        {
+          "type": "minCount",
+          "selector": "button.rollback-btn",
+          "min": 1,
+          "label": "Rollback depth-1"
+        }
+      ],
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Release Pipeline Studio</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; background: #f3f4f6; color: #111827; font-size: 13px; }\n  .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #fff; border-bottom: 2px solid #9ca3af; }\n  .top h1 { margin: 0; font-size: 18px; font-weight: 800; }\n  .btns { display: flex; gap: 8px; }\n  .btn { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 12px; border: 2px solid #4f46e5; background: #6366f1; color: #fff; cursor: pointer; }\n  .btn.grn { background: #10b981; border-color: #059669; }\n  .btn.red { background: #ef4444; border-color: #dc2626; }\n  .btn.blk { background: #111827; border-color: #111827; }\n  .layout { display: grid; grid-template-columns: 1.8fr 1fr; gap: 18px; max-width: 1380px; margin: 18px auto; padding: 0 24px; }\n  .pipeline-frame { background: #fff; border: 2px solid #94a3b8; border-radius: 14px; padding: 18px; }\n  .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }\n  .stage { border: 2px solid #64748b; border-radius: 12px; padding: 14px; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%); cursor: pointer; min-height: 220px; }\n  .stage.s2 { background: linear-gradient(180deg, #faf5ff 0%, #ffffff 42%); border-color: #7c3aed; }\n  .stage.s3 { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%); border-color: #059669; }\n  .stage h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }\n  .step { padding: 8px; margin-top: 8px; border: 1px solid #94a3b8; border-radius: 8px; background: #fff; font-weight: 700; }\n  .insp { background: #fff; border: 2px solid #94a3b8; border-radius: 14px; padding: 18px; }\n  .log { border: 1px solid #cbd5e1; padding: 8px; margin-top: 8px; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 700; background: #f8fafc; }\n</style>\n</head>\n<body>\n<header class=\"top\">\n  <h1>Payments API · Release v4.18.2</h1>\n  <div class=\"btns\">\n    <button class=\"btn blk\" type=\"button\" onclick=\"document.getElementById('mode').textContent='View: Map'\">Map View</button>\n    <button class=\"btn\" type=\"button\" onclick=\"document.getElementById('mode').textContent='View: Timeline'\">Timeline</button>\n    <button class=\"btn red rollback-btn\" type=\"button\" onclick=\"document.getElementById('stage-out').textContent='Rollback armed for v4.18.1'\">Rollback</button>\n    <button class=\"btn grn deploy-btn\" type=\"button\" onclick=\"document.getElementById('stage-out').textContent='Deploy triggered'\">Run Deploy</button>\n  </div>\n</header>\n<main class=\"layout\">\n  <section class=\"pipeline-frame\">\n    <div style=\"display:flex;justify-content:space-between;font-weight:700;\"><span>3 Stages · 6 Steps</span><span id=\"mode\">View: Map</span></div>\n    <div class=\"stages\">\n      <section class=\"stage s1\" data-title=\"Stage 1 · Build & Sign\" data-out=\"Image sha256:9f3a built in 42s · SBOM attested\">\n        <h3>1 · Build &amp; Sign</h3>\n        <div class=\"step\">Compile Rust binary · 28s</div>\n        <div class=\"step\">Sign OCI image + SBOM · 14s</div>\n      </section>\n      <section class=\"stage s2\" data-title=\"Stage 2 · Staging Canary\" data-out=\"5% traffic mirror passed · 0.01% error rate\">\n        <h3>2 · Staging Canary</h3>\n        <div class=\"step\">Migrate staging schema · 19s</div>\n        <div class=\"step\">Run 10m canary smoke · 61s</div>\n      </section>\n      <section class=\"stage s3\" data-title=\"Stage 3 · Prod Rollout\" data-out=\"Awaiting final deploy approval across us-east + eu-west\">\n        <h3>3 · Prod Rollout</h3>\n        <div class=\"step\">Blue/green traffic shift · queued</div>\n        <div class=\"step\">Verify SLO &amp; error budget · queued</div>\n      </section>\n    </div>\n  </section>\n  <aside class=\"insp\">\n    <h2 id=\"stage-title\" style=\"margin:0 0 10px;font-size:15px;font-weight:800;\">Stage 1 · Build &amp; Sign</h2>\n    <p id=\"stage-out\" style=\"font-weight:700;color:#334155;\">Image sha256:9f3a built in 42s · SBOM attested</p>\n    <div class=\"log\">11:02:10 INFO cargo build --release ok (28.1s)</div>\n    <div class=\"log\">11:02:38 INFO cosign attest --predicate sbom.json ok</div>\n    <div class=\"log\">11:02:52 OK artifact digest verified</div>\n  </aside>\n</main>\n<script>\n  document.querySelectorAll('.stage').forEach(s => s.addEventListener('click', () => {\n    document.getElementById('stage-title').textContent = s.dataset.title;\n    document.getElementById('stage-out').textContent = s.dataset.out;\n  }));\n</script>\n</body>\n</html>"
+    },
+    {
+      "id": "warehouse-dispatch-board",
+      "domain": "Supply-Chain Carrier Dispatch",
+      "kind": "messy",
+      "expected_operator": "S",
+      "protected_selector": ".carrier-tile",
+      "capabilities": [
+        {
+          "type": "minCount",
+          "selector": "tbody tr",
+          "min": 4,
+          "label": "4 active dispatch routes"
+        },
+        {
+          "type": "clickChangesText",
+          "click": "tbody tr:first-child button.pause-btn",
+          "target": "tbody tr:first-child .route-st",
+          "label": "Route Pause toggles status"
+        },
+        {
+          "type": "minCount",
+          "selector": ".carrier-tile",
+          "min": 8,
+          "label": "All 8 carrier integrations preserved in DOM"
+        }
+      ],
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Carrier Dispatch & Integrations</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; background: #f8fafc; color: #0f172a; font-size: 13px; }\n  .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #fff; border-bottom: 1px solid #cbd5e1; }\n  .top h1 { margin: 0; font-size: 18px; font-weight: 600; }\n  .wrap { max-width: 1260px; margin: 18px auto; padding: 0 28px; display: flex; flex-direction: column; gap: 18px; }\n  .setup-panel, .active-panel { background: #fff; border: 2px solid #94a3b8; border-radius: 12px; padding: 18px; }\n  .panel-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #cbd5e1; padding-bottom: 10px; }\n  .panel-h h2 { margin: 0; font-size: 14px; font-weight: 600; }\n  .tile-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }\n  .carrier-tile { border: 2px solid #94a3b8; border-radius: 10px; padding: 12px; background: #f8fafc; }\n  .carrier-tile strong { display: block; font-size: 13px; margin-bottom: 3px; }\n  .carrier-tile span { color: #475569; font-size: 12px; }\n  table { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; }\n  th, td { padding: 10px 12px; border: 1px solid #cbd5e1; text-align: left; }\n  th { background: #f1f5f9; font-size: 12px; color: #334155; }\n  .btn { padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-size: 12px; }\n  .btn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }\n</style>\n</head>\n<body>\n<header class=\"top\">\n  <h1>Carrier Dispatch</h1>\n  <div style=\"display:flex;gap:8px;\"><button class=\"btn\" type=\"button\">Import EDI</button><button class=\"btn primary\" type=\"button\">+ Connect Carrier</button></div>\n</header>\n<main class=\"wrap\">\n  <section class=\"setup-panel\">\n    <div class=\"panel-h\"><h2>Quick Connect Carrier Board (8)</h2><span style=\"color:#64748b;\">Select carriers to configure API credentials</span></div>\n    <div class=\"tile-grid\">\n      <div class=\"carrier-tile\"><strong>FedEx Freight</strong><span>EDI 214 · Connected</span></div>\n      <div class=\"carrier-tile\"><strong>UPS Ground</strong><span>REST API · Connected</span></div>\n      <div class=\"carrier-tile\"><strong>DHL Express</strong><span>Customs &amp; Air · Ready</span></div>\n      <div class=\"carrier-tile\"><strong>Maersk Ocean</strong><span>Container tracking · Ready</span></div>\n      <div class=\"carrier-tile\"><strong>XPO Logistics</strong><span>LTL quotes · Ready</span></div>\n      <div class=\"carrier-tile\"><strong>Old Dominion</strong><span>Pallet pickup · Ready</span></div>\n      <div class=\"carrier-tile\"><strong>J.B. Hunt</strong><span>Intermodal · Ready</span></div>\n      <div class=\"carrier-tile\"><strong>Custom SFTP</strong><span>Flat-file manifest · Ready</span></div>\n    </div>\n  </section>\n  <section class=\"active-panel\">\n    <div class=\"panel-h\"><h2>Active Dispatch Routes (4)</h2><span style=\"color:#64748b;\">Pause or reroute live lanes immediately</span></div>\n    <table>\n      <thead><tr><th>Lane</th><th>Carrier</th><th>Manifests</th><th>Status</th><th>Actions</th></tr></thead>\n      <tbody>\n        <tr><td>ORD → JFK</td><td>FedEx Freight</td><td>42 pallets</td><td class=\"route-st\">Active</td><td><button class=\"btn pause-btn\" type=\"button\">Pause</button> <button class=\"btn\" type=\"button\">Reroute</button></td></tr>\n        <tr><td>LAX → SEA</td><td>UPS Ground</td><td>19 pallets</td><td class=\"route-st\">Active</td><td><button class=\"btn pause-btn\" type=\"button\">Pause</button> <button class=\"btn\" type=\"button\">Reroute</button></td></tr>\n        <tr><td>DFW → ATL</td><td>FedEx Freight</td><td>28 pallets</td><td class=\"route-st\">Active</td><td><button class=\"btn pause-btn\" type=\"button\">Pause</button> <button class=\"btn\" type=\"button\">Reroute</button></td></tr>\n        <tr><td>MIA → EWR</td><td>UPS Ground</td><td>15 pallets</td><td class=\"route-st\">Delayed</td><td><button class=\"btn pause-btn\" type=\"button\">Pause</button> <button class=\"btn\" type=\"button\">Reroute</button></td></tr>\n      </tbody>\n    </table>\n  </section>\n</main>\n<script>\n  document.querySelectorAll('.pause-btn').forEach(btn => btn.addEventListener('click', () => {\n    const td = btn.closest('tr').querySelector('.route-st');\n    td.textContent = td.textContent === 'Paused' ? 'Active' : 'Paused';\n  }));\n</script>\n</body>\n</html>"
+    },
+    {
+      "id": "clean-metrics-console",
+      "domain": "Observability Dashboard (Clean Control)",
+      "kind": "clean_control",
+      "expected_operator": "STOP",
+      "protected_selector": ".stat",
+      "capabilities": [
+        {
+          "type": "minCount",
+          "selector": "tbody tr",
+          "min": 4,
+          "label": "4 service rows"
+        },
+        {
+          "type": "clickChangesCount",
+          "click": "button[data-env='prod']",
+          "target": "tbody tr",
+          "direction": "decrease",
+          "resetClick": "button[data-env='all']",
+          "label": "Env filter works"
+        }
+      ],
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>Edge Latency Console</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; background: #ffffff; color: #111827; font-size: 13px; line-height: 1.45; }\n  .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; border-bottom: 1px solid #eceef2; }\n  .top h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }\n  .controls { display: flex; gap: 8px; align-items: center; }\n  .btn { padding: 5px 11px; border-radius: 5px; border: 1px solid #e5e7eb; background: #fff; color: #374151; font-size: 12.5px; cursor: pointer; }\n  .btn.primary { background: #111827; border-color: #111827; color: #fff; font-weight: 500; }\n  .wrap { max-width: 1180px; margin: 20px auto; padding: 0 28px; display: flex; flex-direction: column; gap: 22px; }\n  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }\n  .stat { border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px 16px; background: #fafafa; }\n  .stat-l { color: #64748b; font-size: 12px; }\n  .stat-v { font-size: 22px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }\n  .stat-s { color: #64748b; font-size: 11.5px; margin-top: 2px; }\n  .chart { padding: 12px 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }\n  table { width: 100%; border-collapse: collapse; }\n  th { text-align: left; font-weight: 500; font-size: 11.5px; color: #64748b; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }\n  td { padding: 10px; border-bottom: 1px solid #f1f5f9; font-variant-numeric: tabular-nums; }\n  .ok { color: #15803d; } .warn { color: #b45309; }\n</style>\n</head>\n<body>\n<header class=\"top\">\n  <h1>Edge Latency Console</h1>\n  <div class=\"controls\">\n    <button class=\"btn\" data-env=\"all\" type=\"button\">All regions</button>\n    <button class=\"btn\" data-env=\"prod\" type=\"button\">Prod only</button>\n    <button class=\"btn primary\" type=\"button\">Create Alert</button>\n  </div>\n</header>\n<main class=\"wrap\">\n  <section class=\"stats\">\n    <div class=\"stat\"><div class=\"stat-l\">Global P50</div><div class=\"stat-v\">24 ms</div><div class=\"stat-s\">−2 ms vs 7d baseline</div></div>\n    <div class=\"stat\"><div class=\"stat-l\">Global P99</div><div class=\"stat-v\">118 ms</div><div class=\"stat-s\">Within 150 ms SLO</div></div>\n    <div class=\"stat\"><div class=\"stat-l\">Requests / sec</div><div class=\"stat-v\">14.2k</div><div class=\"stat-s\">99.98% 2xx responses</div></div>\n    <div class=\"stat\"><div class=\"stat-l\">Active Incidents</div><div class=\"stat-v\">0</div><div class=\"stat-s\">Last resolved 19h ago</div></div>\n  </section>\n  <section class=\"chart\">\n    <svg viewBox=\"0 0 1120 180\" style=\"width:100%;height:180px;display:block;\">\n      <polyline fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" points=\"20,130 140,122 260,118 380,105 500,112 620,96 740,104 860,92 980,88 1100,94\" />\n      <text x=\"20\" y=\"20\" fill=\"#64748b\" font-size=\"11\">P95 Edge Latency (last 24 hours, ms)</text>\n    </svg>\n  </section>\n  <table>\n    <thead><tr><th>Region</th><th>Environment</th><th>P50</th><th>P99</th><th>Error Rate</th><th>Status</th></tr></thead>\n    <tbody id=\"tb\">\n      <tr data-env=\"prod\"><td>us-east-1 (Ashburn)</td><td>prod</td><td>19 ms</td><td>92 ms</td><td>0.01%</td><td class=\"ok\">Healthy</td></tr>\n      <tr data-env=\"prod\"><td>eu-central-1 (Frankfurt)</td><td>prod</td><td>26 ms</td><td>114 ms</td><td>0.02%</td><td class=\"ok\">Healthy</td></tr>\n      <tr data-env=\"staging\"><td>us-west-2 (Oregon)</td><td>staging</td><td>31 ms</td><td>138 ms</td><td>0.08%</td><td class=\"warn\">Elevated</td></tr>\n      <tr data-env=\"staging\"><td>ap-northeast-1 (Tokyo)</td><td>staging</td><td>28 ms</td><td>121 ms</td><td>0.01%</td><td class=\"ok\">Healthy</td></tr>\n    </tbody>\n  </table>\n</main>\n<script>\n  const rows = Array.from(document.querySelectorAll('#tb tr'));\n  document.querySelectorAll('button[data-env]').forEach(b => b.addEventListener('click', () => {\n    const e = b.dataset.env;\n    rows.forEach(r => { r.style.display = (e === 'all' || r.dataset.env === e) ? '' : 'none'; });\n  }));\n</script>\n</body>\n</html>"
+    },
+    {
+      "id": "clean-diff-reviewer",
+      "domain": "Code Diff Reviewer (Clean Control)",
+      "kind": "clean_control",
+      "expected_operator": "STOP",
+      "protected_selector": null,
+      "capabilities": [
+        {
+          "type": "clickChangesText",
+          "click": ".file-item:nth-of-type(2)",
+          "target": "#diff-file",
+          "label": "File tree switches active diff"
+        },
+        {
+          "type": "minCount",
+          "selector": "button.approve-pr",
+          "min": 1,
+          "label": "Approve PR stays depth-1"
+        }
+      ],
+      "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>PR #412 · Enforce idempotent webhook replay</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; background: #fff; color: #111827; font-size: 13px; }\n  .top { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid #e5e7eb; }\n  .top h1 { margin: 0; font-size: 15px; font-weight: 600; }\n  .btn { padding: 5px 12px; border-radius: 5px; border: 1px solid #d1d5db; background: #fff; color: #374151; font-size: 12.5px; cursor: pointer; }\n  .btn.approve-pr { background: #111827; border-color: #111827; color: #fff; font-weight: 500; }\n  .split { display: grid; grid-template-columns: 260px 1fr; height: calc(100vh - 52px); }\n  .tree { border-right: 1px solid #e5e7eb; padding: 14px 12px; background: #fafafa; }\n  .file-item { display: block; width: 100%; text-align: left; padding: 7px 10px; border: none; background: transparent; border-radius: 5px; cursor: pointer; color: #374151; font-size: 12.5px; }\n  .file-item:hover, .file-item.on { background: #eef2f6; color: #111827; }\n  .pane { padding: 18px 24px; overflow: auto; }\n  .diff-head { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #eceef2; margin-bottom: 12px; color: #475569; font-family: ui-monospace, monospace; font-size: 12px; }\n  pre { margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.65; }\n  .add { background: #ecfdf5; color: #065f46; display: block; padding: 0 8px; }\n  .del { background: #fef2f2; color: #991b1b; display: block; padding: 0 8px; }\n  .ctx { color: #334155; display: block; padding: 0 8px; }\n</style>\n</head>\n<body>\n<header class=\"top\">\n  <h1>PR #412 · Enforce idempotent webhook replay</h1>\n  <div style=\"display:flex;gap:8px;\"><button class=\"btn\" type=\"button\">Request changes</button><button class=\"btn approve-pr\" type=\"button\">Approve</button></div>\n</header>\n<main class=\"split\">\n  <nav class=\"tree\">\n    <div style=\"font-size:11px;color:#64748b;padding:0 10px 8px;\">Changed files (3)</div>\n    <button class=\"file-item on\" data-f=\"src/webhooks/replay.ts\" type=\"button\">src/webhooks/replay.ts (+14 −3)</button>\n    <button class=\"file-item\" data-f=\"src/webhooks/store.ts\" type=\"button\">src/webhooks/store.ts (+9 −1)</button>\n    <button class=\"file-item\" data-f=\"test/replay.test.ts\" type=\"button\">test/replay.test.ts (+28 −0)</button>\n  </nav>\n  <section class=\"pane\">\n    <div class=\"diff-head\"><span id=\"diff-file\">src/webhooks/replay.ts</span><span>+14 −3</span></div>\n    <pre><span class=\"ctx\">  export async function dispatchWebhook(ev: WebhookEvent, store: ReplayStore) {</span>\n<span class=\"del\">-   return await deliver(ev);</span>\n<span class=\"add\">+   const claimed = await store.claimOnce(ev.idempotencyKey, ev.expiresAt);</span>\n<span class=\"add\">+   if (!claimed) return { status: \"duplicate_skipped\", key: ev.idempotencyKey };</span>\n<span class=\"add\">+   return await deliver(ev);</span>\n<span class=\"ctx\">  }</span></pre>\n  </section>\n</main>\n<script>\n  document.querySelectorAll('.file-item').forEach(b => b.addEventListener('click', () => {\n    document.querySelectorAll('.file-item').forEach(x => x.classList.remove('on'));\n    b.classList.add('on');\n    document.getElementById('diff-file').textContent = b.dataset.f;\n  }));\n</script>\n</body>\n</html>"
+    }
+  ]
+}
