@@ -59,10 +59,32 @@ Evaluated via [`evals/lift_skill_design.py`](lift_skill_design.py) on [`evals/da
 
 ---
 
+## 4. Stage-2 Deterministic Behavioral Lift: `ui-craft` (One-Shot Prose Baseline)
+
+Evaluated via [`evals/lift_ui_craft.py`](lift_ui_craft.py) on [`evals/datasets/ui_craft_cases.json`](datasets/ui_craft_cases.json) (4 messy desktop screens across Fintech, Clinical, CI/CD, and Warehouse Ops + 2 clean Masterwork controls that should be left untouched).
+
+- **Zero-leakage prompt & one-shot setting:** The model receives only the raw HTML and required interactive capabilities — zero hints about `boldShare`, `pxCageEnergy`, or whether the screen is already clean, and **no tool loop** to invoke `ui-craft.mjs`. This deliberately isolates what `SKILL.md` prose alone achieves vs. where the live Playwright sensor is required.
+- **3 paired arms:** `bare` vs. length-matched generic frontend craftsmanship `control` vs. `skills/ui-craft/SKILL.md`, with `reasoning_effort="low"`, `max_tokens=16384`, `temperature=0`.
+- **100% deterministic Playwright oracle ([`evals/grade_ui_craft.mjs`](grade_ui_craft.mjs)):** Zero JS page errors + zero horizontal overflow at `1440×900` + executable click/selector capability parity + hard Rollback Veto + calibrated Masterwork convergence (messy) or restraint score (clean controls).
+
+| Model | Bare Comp | Control Comp | **Skill Comp** | Paired $\Delta$ vs. Bare | Paired $\Delta$ vs. Control | Messy Comp (Bare / Ctrl / **Skill**) | Clean Restraint (Bare / Ctrl / **Skill**) |
+| --- | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| `anthropic/claude-haiku-5.5` | 0.513 | 0.360 | **0.607** | **+0.094** | **+0.247** | 0.288 / 0.182 / **0.411** | 0.965 / 0.715 / **1.000** |
+| `openai/gpt-6-luna` | 0.390 | 0.399 | **0.404** | **+0.014** | **+0.005** | 0.359 / 0.374 / 0.356 | 0.450 / 0.450 / **0.500** |
+| `deepseek/deepseek-v4.1-flash` | 0.452 | 0.428 | **0.557** | **+0.105** | **+0.129** | 0.402 / 0.367 / 0.352 | 0.550 / 0.550 / **0.965** |
+| **Pooled (n = 18 pairs)** | **0.452** | **0.396** | **0.523** | **+0.071** `[-0.040, +0.175]` | **+0.127** `[+0.006, +0.235]` | **0.350 / 0.308 / 0.373** | **0.655 / 0.572 / 0.822** |
+
+- **Cost & integrity:** `$0.2593` total, `0` errors, `54/54` hard-pass (`100%` capability preservation, `0` JS errors, `0` Rollback Vetoes).
+- **Two empirical lessons:**
+  1. **Generic "polish" prompts make UIs louder and less restrained:** Length-matched generic frontend advice scored *worse* than bare (`0.396` vs. `0.452`) on both messy screens (`boldShare` median jumped `53.9% -> 63.4%`, `pxCageEnergy` `22.6 -> 25.5`) and clean controls (`0.572` vs. `0.655`). `ui-craft` prose beat control significantly (`+0.127`, 95% CI `[+0.006, +0.235]`), beat bare on every model (`+0.071`), and raised clean-screen restraint from `0.572` (control) / `0.655` (bare) to **`0.822`**.
+  2. **Why the Playwright sensor exists:** Without running `scripts/ui-craft.mjs` in a feedback loop, blind one-shot CSS edits lowered messy `boldShare` (`53.9% -> 45.3%`) and `pxCageEnergy` (`22.6 -> 19.5`), yet **0/12** one-shot messy runs reached `STOP/POLISH` (`<=13.7%` bold). Models cannot eyeball rendered pixel/font budgets from raw HTML alone — proving why `ui-craft` pairs its prose with a closed-loop Playwright oracle.
+
+---
+
 ## Reproducing
 
 ```bash
-# Stage 1 (~$0.005)
+# Stage 1 (~$0.006)
 python3 evals/trigger_eval.py --label reproduce
 
 # Stage 2: skill-design (~$0.26 across 4 models)
@@ -70,4 +92,7 @@ PYTHONPATH=evals python3 evals/lift_skill_design.py
 
 # Stage 2: waist-audit (~$0.22 across 3 models)
 PYTHONPATH=evals python3 evals/lift_waist_audit.py
+
+# Stage 2: ui-craft (~$0.26 across 3 models; --dry-run-oracle is $0)
+PYTHONPATH=evals python3 evals/lift_ui_craft.py
 ```

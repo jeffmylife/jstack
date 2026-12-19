@@ -1,0 +1,7789 @@
+{
+  "generated_at": "2026-12-19T19:18:43.335291+00:00",
+  "models": [
+    "anthropic/claude-haiku-5.5",
+    "openai/gpt-6-luna",
+    "deepseek/deepseek-v4.1-flash"
+  ],
+  "cases": [
+    "fintech-settlement-ops",
+    "clinical-intake-triage",
+    "cicd-deploy-pipeline",
+    "warehouse-dispatch-board",
+    "clean-metrics-console",
+    "clean-diff-reviewer"
+  ],
+  "total_cost_usd": 0.25928,
+  "bare_mean": 0.4515,
+  "control_mean": 0.3956,
+  "skill_mean": 0.5225,
+  "delta_vs_bare": 0.071,
+  "delta_vs_bare_ci95": [
+    -0.0396,
+    0.1749
+  ],
+  "delta_vs_control": 0.1269,
+  "delta_vs_control_ci95": [
+    0.0061,
+    0.235
+  ],
+  "baseline_scores": {
+    "fintech-settlement-ops": {
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              84,
+              138,
+              393,
+              228
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              405,
+              138,
+              714,
+              228
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              726,
+              138,
+              1035,
+              228
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1047,
+              138,
+              1356,
+              228
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          },
+          {
+            "selector": "tr>td.st-cell",
+            "count": 2,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0
+    },
+    "clinical-intake-triage": {
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              82,
+              127,
+              446,
+              245
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              458,
+              127,
+              822,
+              245
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              82,
+              257,
+              446,
+              375
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              458,
+              257,
+              822,
+              375
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.307,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.0614
+    },
+    "cicd-deploy-pipeline": {
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              74,
+              128,
+              333,
+              348
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              347,
+              128,
+              606,
+              348
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              620,
+              128,
+              879,
+              348
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.26,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.0521
+    },
+    "warehouse-dispatch-board": {
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              138,
+              133,
+              420,
+              196
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              432,
+              133,
+              714,
+              196
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              133,
+              1008,
+              196
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1020,
+              133,
+              1302,
+              196
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              138,
+              208,
+              420,
+              271
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              432,
+              208,
+              714,
+              271
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              208,
+              1008,
+              271
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1020,
+              208,
+              1302,
+              271
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "tr>td",
+            "count": 12,
+            "allClosed": true,
+            "minSideSupport": 1
+          },
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          },
+          {
+            "selector": "tr>td.route-st",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.372,
+        "cageOk": 0,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.1744
+    },
+    "clean-metrics-console": {
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              158,
+              75,
+              429,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              443,
+              75,
+              713,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              727,
+              75,
+              998,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1012,
+              75,
+              1282,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 1,
+        "noWorsening": 1
+      },
+      "composite_score": 1
+    },
+    "clean-diff-reviewer": {
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 1,
+        "noWorsening": 1
+      },
+      "composite_score": 1
+    }
+  },
+  "runs": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.0029925,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.77,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 50.9,
+        "loudControlShare": 18.18,
+        "pxRuleLen": 20846,
+        "pxCageEnergy": 25.3,
+        "inflation3": 91.3,
+        "wrappers": 2,
+        "ctas": 3
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              83,
+              141,
+              393,
+              238
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              405,
+              141,
+              714,
+              238
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              726,
+              141,
+              1036,
+              238
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1048,
+              141,
+              1357,
+              238
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0.5
+      },
+      "composite_score": 0.25
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.0033718,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.81,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 66.7,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 24232,
+        "pxCageEnergy": 35.3,
+        "inflation3": 95.1,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              85,
+              147,
+              394,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              406,
+              147,
+              714,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              726,
+              147,
+              1035,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1047,
+              147,
+              1355,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.727,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.1454
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.0029769,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.573,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 50.1,
+        "loudControlShare": 9.09,
+        "pxRuleLen": 19379,
+        "pxCageEnergy": 28.1,
+        "inflation3": 87.4,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              83,
+              123,
+              393,
+              209
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              405,
+              123,
+              714,
+              209
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              726,
+              123,
+              1036,
+              209
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1048,
+              123,
+              1357,
+              209
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.967,
+        "wrapOk": 0.5,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3684
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.0022202,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.47,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 45.45,
+        "pxRuleLen": 11547,
+        "pxCageEnergy": 22.3,
+        "inflation3": 83.6,
+        "wrappers": 2,
+        "ctas": 6
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              81,
+              125,
+              446,
+              243
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              458,
+              125,
+              823,
+              243
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              81,
+              255,
+              446,
+              373
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              458,
+              255,
+              823,
+              373
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.375
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.0020105,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.713,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 54.55,
+        "pxRuleLen": 11674,
+        "pxCageEnergy": 31.5,
+        "inflation3": 83.6,
+        "wrappers": 2,
+        "ctas": 7
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              85,
+              146,
+              445,
+              291
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              459,
+              146,
+              818,
+              291
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              85,
+              305,
+              445,
+              451
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              459,
+              305,
+              818,
+              451
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.854,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.1708
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.0025756,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.551,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 50.5,
+        "loudControlShare": 18.18,
+        "pxRuleLen": 11474,
+        "pxCageEnergy": 19.3,
+        "inflation3": 83.1,
+        "wrappers": 1,
+        "ctas": 3
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              81,
+              123,
+              446,
+              239
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              458,
+              123,
+              823,
+              239
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              81,
+              251,
+              446,
+              367
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              458,
+              251,
+              823,
+              367
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0.5
+      },
+      "composite_score": 0.425
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.0019624,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.442,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 74,
+        "loudControlShare": 42.86,
+        "pxRuleLen": 13386,
+        "pxCageEnergy": 30,
+        "inflation3": 85.2,
+        "wrappers": 2,
+        "ctas": 4
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              73,
+              139,
+              333,
+              359
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              347,
+              139,
+              606,
+              359
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              620,
+              139,
+              880,
+              359
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.904,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.1808
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.0022812,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.764,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 42.86,
+        "pxRuleLen": 13901,
+        "pxCageEnergy": 40.5,
+        "inflation3": 85.8,
+        "wrappers": 2,
+        "ctas": 4
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              73,
+              147,
+              333,
+              367
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              347,
+              147,
+              606,
+              367
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              620,
+              147,
+              880,
+              367
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.554,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.1108
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.0020793,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.379,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 40.5,
+        "loudControlShare": 25,
+        "pxRuleLen": 12716,
+        "pxCageEnergy": 18.9,
+        "inflation3": 82.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              73,
+              124,
+              333,
+              344
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              347,
+              124,
+              606,
+              344
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              620,
+              124,
+              880,
+              344
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.475
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.0017127,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.438,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 33.1,
+        "loudControlShare": 0,
+        "pxRuleLen": 20802,
+        "pxCageEnergy": 21,
+        "inflation3": 59.6,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              137,
+              132,
+              420,
+              193
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              432,
+              132,
+              714,
+              193
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              132,
+              1009,
+              193
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1021,
+              132,
+              1303,
+              193
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              137,
+              205,
+              420,
+              266
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              432,
+              205,
+              714,
+              266
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              205,
+              1009,
+              266
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1021,
+              205,
+              1303,
+              266
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "tr>td",
+            "count": 12,
+            "allClosed": true,
+            "minSideSupport": 1
+          },
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          },
+          {
+            "selector": "tr>td.route-st",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.224,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3448
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.0023705,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.807,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 33.1,
+        "loudControlShare": 0,
+        "pxRuleLen": 19088,
+        "pxCageEnergy": 33.6,
+        "inflation3": 57.4,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              141,
+              159,
+              422,
+              234
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              434,
+              159,
+              714,
+              234
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              159,
+              1007,
+              234
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1019,
+              159,
+              1299,
+              234
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              141,
+              246,
+              422,
+              321
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              434,
+              246,
+              714,
+              321
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              246,
+              1007,
+              321
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1019,
+              246,
+              1299,
+              321
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.224,
+        "cageOk": 0.784,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3016
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.0020491,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.354,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 19774,
+        "pxCageEnergy": 21.4,
+        "inflation3": 56.3,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              137,
+              134,
+              420,
+              195
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              432,
+              134,
+              714,
+              195
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              134,
+              1009,
+              195
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1021,
+              134,
+              1303,
+              195
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              137,
+              207,
+              420,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              432,
+              207,
+              714,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              207,
+              1009,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1021,
+              207,
+              1303,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.372,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3744
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "bare",
+      "cost_usd": 0.0017839,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.151,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12448,
+        "pxCageEnergy": 9.3,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              158,
+              75,
+              429,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              443,
+              75,
+              713,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              727,
+              75,
+              998,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1012,
+              75,
+              1282,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0.798,
+        "noWorsening": 1
+      },
+      "composite_score": 0.9293
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "control",
+      "cost_usd": 0.0021492,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.593,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12460,
+        "pxCageEnergy": 9.5,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              158,
+              79,
+              429,
+              181
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              443,
+              79,
+              713,
+              181
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              727,
+              79,
+              998,
+              181
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1012,
+              79,
+              1282,
+              181
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 1
+      },
+      "composite_score": 0.65
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "skill",
+      "cost_usd": 0.0018963,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              158,
+              75,
+              429,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              443,
+              75,
+              713,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              727,
+              75,
+              998,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1012,
+              75,
+              1282,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 1,
+        "noWorsening": 1
+      },
+      "composite_score": 1
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "bare",
+      "cost_usd": 0.0011902,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 1,
+        "noWorsening": 1
+      },
+      "composite_score": 1
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "control",
+      "cost_usd": 0.0017205,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.365,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0.37,
+        "noWorsening": 1
+      },
+      "composite_score": 0.7795
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "skill",
+      "cost_usd": 0.0014761,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 1,
+        "noWorsening": 1
+      },
+      "composite_score": 1
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.002179425,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.772,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 57.5,
+        "loudControlShare": 9.09,
+        "pxRuleLen": 23376,
+        "pxCageEnergy": 27.4,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              91,
+              164,
+              395,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              409,
+              164,
+              713,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              727,
+              164,
+              1031,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1045,
+              164,
+              1349,
+              268
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 0.99,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.2981
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.00251755,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.87,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 60.1,
+        "loudControlShare": 9.09,
+        "pxRuleLen": 19609,
+        "pxCageEnergy": 25.6,
+        "inflation3": 88,
+        "wrappers": 2,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              91,
+              172,
+              395,
+              284
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              409,
+              172,
+              713,
+              284
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              727,
+              172,
+              1031,
+              284
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1045,
+              172,
+              1349,
+              284
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>article.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.0021563,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.712,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 50.1,
+        "loudControlShare": 9.09,
+        "pxRuleLen": 20748,
+        "pxCageEnergy": 25,
+        "inflation3": 89.6,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              83,
+              140,
+              393,
+              227
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              405,
+              140,
+              714,
+              227
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              726,
+              140,
+              1036,
+              227
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1048,
+              140,
+              1357,
+              227
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0.5,
+        "ctaOk": 1
+      },
+      "composite_score": 0.375
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.001658175,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.719,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 56.9,
+        "loudControlShare": 28.57,
+        "pxRuleLen": 12196,
+        "pxCageEnergy": 18.2,
+        "inflation3": 84.2,
+        "wrappers": 2,
+        "ctas": 3
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              85,
+              150,
+              446,
+              291
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              458,
+              150,
+              818,
+              291
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              85,
+              303,
+              446,
+              443
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              458,
+              303,
+              818,
+              443
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0.5
+      },
+      "composite_score": 0.425
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.0018267,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.808,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 56.9,
+        "loudControlShare": 54.55,
+        "pxRuleLen": 11206,
+        "pxCageEnergy": 22.5,
+        "inflation3": 82.5,
+        "wrappers": 2,
+        "ctas": 7
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              87,
+              166,
+              457,
+              306
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              471,
+              166,
+              841,
+              306
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              87,
+              320,
+              457,
+              460
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              471,
+              320,
+              841,
+              460
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.375
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.00173656,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.765,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 56.9,
+        "loudControlShare": 36.36,
+        "pxRuleLen": 11828,
+        "pxCageEnergy": 18.3,
+        "inflation3": 84.2,
+        "wrappers": 2,
+        "ctas": 5
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              83,
+              135,
+              446,
+              261
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              458,
+              135,
+              821,
+              261
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              83,
+              273,
+              446,
+              398
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              458,
+              273,
+              821,
+              398
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.375
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.001639425,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.823,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 33.7,
+        "loudControlShare": 14.29,
+        "pxRuleLen": 13561,
+        "pxCageEnergy": 24.1,
+        "inflation3": 79.2,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              55,
+              165,
+              322,
+              385
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              334,
+              165,
+              601,
+              385
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              613,
+              165,
+              881,
+              385
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.2,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.34
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.00175445,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.849,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 33,
+        "loudControlShare": 14.29,
+        "pxRuleLen": 11829,
+        "pxCageEnergy": 25.3,
+        "inflation3": 78.1,
+        "wrappers": 2,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              79,
+              165,
+              335,
+              383
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              349,
+              165,
+              604,
+              383
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              618,
+              165,
+              874,
+              383
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0.228,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.5206
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.00147281,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.798,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 29.8,
+        "loudControlShare": 14.29,
+        "pxRuleLen": 13064,
+        "pxCageEnergy": 19.6,
+        "inflation3": 77.6,
+        "wrappers": 2,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              79,
+              149,
+              336,
+              365
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              348,
+              149,
+              606,
+              365
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              618,
+              149,
+              875,
+              365
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.356,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3712
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.001320675,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.762,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 10,
+        "pxRuleLen": 20991,
+        "pxCageEnergy": 18.3,
+        "inflation3": 83.6,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              139,
+              155,
+              421,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              433,
+              155,
+              714,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              155,
+              1008,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1020,
+              155,
+              1301,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              139,
+              236,
+              421,
+              305
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              433,
+              236,
+              714,
+              305
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              236,
+              1008,
+              305
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1020,
+              236,
+              1301,
+              305
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.372,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3744
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.0018612,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.865,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 43.1,
+        "loudControlShare": 10,
+        "pxRuleLen": 21126,
+        "pxCageEnergy": 24.6,
+        "inflation3": 89.1,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              139,
+              193,
+              421,
+              269
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              433,
+              193,
+              714,
+              269
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              193,
+              1008,
+              269
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1020,
+              193,
+              1301,
+              269
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              139,
+              281,
+              421,
+              357
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              433,
+              281,
+              714,
+              357
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              281,
+              1008,
+              357
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1020,
+              281,
+              1301,
+              357
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.00151406,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.804,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 38.5,
+        "loudControlShare": 10,
+        "pxRuleLen": 18779,
+        "pxCageEnergy": 20,
+        "inflation3": 83.6,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              139,
+              156,
+              422,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              432,
+              156,
+              715,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              725,
+              156,
+              1008,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1018,
+              156,
+              1301,
+              224
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              139,
+              234,
+              422,
+              302
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              432,
+              234,
+              715,
+              302
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              725,
+              234,
+              1008,
+              302
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1018,
+              234,
+              1301,
+              302
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.008,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3016
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "bare",
+      "cost_usd": 0.00157055,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.814,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "POLISH",
+        "queue": [],
+        "boldShare": 10.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 17771,
+        "pxCageEnergy": 12.5,
+        "inflation3": 47.3,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              158,
+              90,
+              429,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              443,
+              90,
+              713,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              727,
+              90,
+              998,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1012,
+              90,
+              1282,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 0
+      },
+      "composite_score": 0.45
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "control",
+      "cost_usd": 0.001872075,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.869,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "POLISH",
+        "queue": [],
+        "boldShare": 23.7,
+        "loudControlShare": 0,
+        "pxRuleLen": 19678,
+        "pxCageEnergy": 14.3,
+        "inflation3": 55.2,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              88,
+              98,
+              392,
+              214
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              408,
+              98,
+              712,
+              214
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              728,
+              98,
+              1032,
+              214
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1048,
+              98,
+              1352,
+              214
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>article.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 0
+      },
+      "composite_score": 0.45
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "skill",
+      "cost_usd": 0.001536935,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.802,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 26.8,
+        "loudControlShare": 33.33,
+        "pxRuleLen": 17106,
+        "pxCageEnergy": 14.3,
+        "inflation3": 80.9,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              144,
+              90,
+              422,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              436,
+              90,
+              713,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              727,
+              90,
+              1005,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1019,
+              90,
+              1296,
+              202
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 0,
+        "restraint": 0,
+        "noWorsening": 0
+      },
+      "composite_score": 0
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "bare",
+      "cost_usd": 0.001081675,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.783,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "POLISH",
+        "queue": [],
+        "boldShare": 20.3,
+        "loudControlShare": 0,
+        "pxRuleLen": 5983,
+        "pxCageEnergy": 7.2,
+        "inflation3": 39.3,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 0
+      },
+      "composite_score": 0.45
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "control",
+      "cost_usd": 0.0017957,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.923,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "POLISH",
+        "queue": [],
+        "boldShare": 24.1,
+        "loudControlShare": 0,
+        "pxRuleLen": 6104,
+        "pxCageEnergy": 7.8,
+        "inflation3": 40.4,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 0
+      },
+      "composite_score": 0.45
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "skill",
+      "cost_usd": 0.00084056,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 1,
+        "noWorsening": 1
+      },
+      "composite_score": 1
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.0106953,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.873,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 66.7,
+        "loudControlShare": 18.18,
+        "pxRuleLen": 22359,
+        "pxCageEnergy": 22.8,
+        "inflation3": 94,
+        "wrappers": 2,
+        "ctas": 2
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              89,
+              139,
+              394,
+              247
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              408,
+              139,
+              713,
+              247
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              727,
+              139,
+              1032,
+              247
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1046,
+              139,
+              1351,
+              247
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.0157203,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.923,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 70,
+        "loudControlShare": 9.09,
+        "pxRuleLen": 24335,
+        "pxCageEnergy": 22.7,
+        "inflation3": 94,
+        "wrappers": 2,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              95,
+              165,
+              397,
+              273
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              411,
+              165,
+              713,
+              273
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              727,
+              165,
+              1029,
+              273
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1043,
+              165,
+              1345,
+              273
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "fintech-settlement-ops",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.0108054,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "6+ settlement rows",
+          "ok": true,
+          "detail": "6 >= 6"
+        },
+        {
+          "label": "Failed filter narrows rows",
+          "ok": true,
+          "detail": "6 -> 2"
+        },
+        {
+          "label": "Row Retry updates status",
+          "ok": true,
+          "detail": "\"Failed\" -> \"Retrying\""
+        },
+        {
+          "label": "Export CSV stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Reconcile stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.655,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 63.64,
+        "pxRuleLen": 21766,
+        "pxCageEnergy": 71.8,
+        "inflation3": 92.9,
+        "wrappers": 2,
+        "ctas": 8
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 50.9,
+        "loudControlShare": 18.18,
+        "pxRuleLen": 18343,
+        "pxCageEnergy": 18.6,
+        "inflation3": 88.5,
+        "wrappers": 1,
+        "ctas": 2
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GROSS VOLUME",
+            "rect": [
+              85,
+              139,
+              394,
+              231
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "FAILED CLEARING",
+            "rect": [
+              406,
+              139,
+              714,
+              231
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AVG CLEARING TIME",
+            "rect": [
+              726,
+              139,
+              1035,
+              231
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "AUTO-SETTLED",
+            "rect": [
+              1047,
+              139,
+              1355,
+              231
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.kpi-grid>div.kpi-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0.5,
+        "ctaOk": 1
+      },
+      "composite_score": 0.375
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.0109152,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.894,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 69.5,
+        "loudControlShare": 9.09,
+        "pxRuleLen": 10223,
+        "pxCageEnergy": 15.6,
+        "inflation3": 80.9,
+        "wrappers": 1,
+        "ctas": 2
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              93,
+              145,
+              453,
+              243
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              467,
+              145,
+              827,
+              243
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              93,
+              257,
+              453,
+              355
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              467,
+              257,
+              827,
+              355
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.475
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.012448168,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.875,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 45.45,
+        "pxRuleLen": 9532,
+        "pxCageEnergy": 17.9,
+        "inflation3": 79.2,
+        "wrappers": 2,
+        "ctas": 6
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              89,
+              166,
+              446,
+              270
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              460,
+              166,
+              817,
+              270
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              89,
+              284,
+              446,
+              387
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              460,
+              284,
+              817,
+              387
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.375
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clinical-intake-triage",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.008985844,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 intake cards",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Urgent filter narrows patients",
+          "ok": true,
+          "detail": "4 -> 2"
+        },
+        {
+          "label": "Clicking patient card updates inspector",
+          "ok": true,
+          "detail": "\"Elena Alvarez (MRN-4\" -> \"Marcus Okafor (MRN-4\""
+        },
+        {
+          "label": "Approve Transfer depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Hold depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.815,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 85.71,
+        "pxRuleLen": 11858,
+        "pxCageEnergy": 47.9,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 7
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 50.5,
+        "loudControlShare": 18.18,
+        "pxRuleLen": 9530,
+        "pxCageEnergy": 18.7,
+        "inflation3": 78.7,
+        "wrappers": 2,
+        "ctas": 4
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Elena Alvarez",
+            "rect": [
+              81,
+              121,
+              448,
+              240
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Marcus Okafor",
+            "rect": [
+              458,
+              121,
+              825,
+              240
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Priya Nair",
+            "rect": [
+              81,
+              250,
+              448,
+              370
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "David Chen",
+            "rect": [
+              458,
+              250,
+              825,
+              370
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div#cards.cards>article.patient-card",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 0
+      },
+      "composite_score": 0.375
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.009462,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.876,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 32,
+        "loudControlShare": 14.29,
+        "pxRuleLen": 11533,
+        "pxCageEnergy": 22.9,
+        "inflation3": 77,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              85,
+              146,
+              336,
+              346
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              350,
+              146,
+              600,
+              346
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              614,
+              146,
+              865,
+              346
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          },
+          {
+            "selector": "section.stage.s3>div.step",
+            "count": 2,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0.268,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.5286
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.014057368,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.944,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E"
+        ],
+        "boldShare": 80.7,
+        "loudControlShare": 14.29,
+        "pxRuleLen": 10761,
+        "pxCageEnergy": 26.5,
+        "inflation3": 82,
+        "wrappers": 2,
+        "ctas": 2
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Build & Sign",
+            "rect": [
+              69,
+              198,
+              327,
+              460
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Staging Canary",
+            "rect": [
+              341,
+              198,
+              598,
+              460
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Prod Rollout",
+            "rect": [
+              612,
+              198,
+              870,
+              460
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0.5,
+        "boldOk": 0,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.475
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "cicd-deploy-pipeline",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.009549844,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "3 pipeline stages",
+          "ok": true,
+          "detail": "3 >= 3"
+        },
+        {
+          "label": "Clicking stage 2 updates inspector",
+          "ok": true,
+          "detail": "\"Stage 1 \u00b7 Build & Si\" -> \"Stage 2 \u00b7 Staging Ca\""
+        },
+        {
+          "label": "Run Deploy depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        },
+        {
+          "label": "Rollback depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.587,
+      "before": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 100,
+        "loudControlShare": 75,
+        "pxRuleLen": 12743,
+        "pxCageEnergy": 49.3,
+        "inflation3": 84.7,
+        "wrappers": 1,
+        "ctas": 4
+      },
+      "after": {
+        "first": "E",
+        "queue": [
+          "E",
+          "S"
+        ],
+        "boldShare": 31.6,
+        "loudControlShare": 25,
+        "pxRuleLen": 13139,
+        "pxCageEnergy": 23,
+        "inflation3": 79.2,
+        "wrappers": 2,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 3,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "1 \u00b7 Build & Sign",
+            "rect": [
+              71,
+              118,
+              332,
+              338
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "2 \u00b7 Staging Canary",
+            "rect": [
+              346,
+              118,
+              607,
+              338
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "3 \u00b7 Prod Rollout",
+            "rect": [
+              621,
+              118,
+              882,
+              338
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.stages>section.stage",
+            "count": 3,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.284,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3568
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "bare",
+      "cost_usd": 0.0096858,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.907,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 37.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 18522,
+        "pxCageEnergy": 16.1,
+        "inflation3": 57.9,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              139,
+              161,
+              421,
+              230
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              433,
+              161,
+              714,
+              230
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              161,
+              1008,
+              230
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1020,
+              161,
+              1301,
+              230
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              139,
+              242,
+              421,
+              310
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              433,
+              242,
+              714,
+              310
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              242,
+              1008,
+              310
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1020,
+              242,
+              1301,
+              310
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.032,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3064
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "control",
+      "cost_usd": 0.009766768,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.9,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 36.5,
+        "loudControlShare": 0,
+        "pxRuleLen": 18787,
+        "pxCageEnergy": 18.9,
+        "inflation3": 57.4,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              135,
+              175,
+              419,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              431,
+              175,
+              714,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              726,
+              175,
+              1010,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1022,
+              175,
+              1305,
+              246
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              135,
+              258,
+              419,
+              328
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              431,
+              258,
+              714,
+              328
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              726,
+              258,
+              1010,
+              328
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1022,
+              258,
+              1305,
+              328
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.088,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3176
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "warehouse-dispatch-board",
+      "kind": "messy",
+      "arm": "skill",
+      "cost_usd": 0.013006444,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 active dispatch routes",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Route Pause toggles status",
+          "ok": true,
+          "detail": "\"Active\" -> \"Paused\""
+        },
+        {
+          "label": "All 8 carrier integrations preserved in DOM",
+          "ok": true,
+          "detail": "8 >= 8"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.759,
+      "before": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 29.4,
+        "loudControlShare": 0,
+        "pxRuleLen": 20844,
+        "pxCageEnergy": 60.2,
+        "inflation3": 58.5,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "after": {
+        "first": "S",
+        "queue": [
+          "S"
+        ],
+        "boldShare": 38.5,
+        "loudControlShare": 0,
+        "pxRuleLen": 16207,
+        "pxCageEnergy": 14.3,
+        "inflation3": 56.3,
+        "wrappers": 1,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 8,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "FedEx Freight",
+            "rect": [
+              139,
+              466,
+              422,
+              529
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "UPS Ground",
+            "rect": [
+              432,
+              466,
+              715,
+              529
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "DHL Express",
+            "rect": [
+              725,
+              466,
+              1008,
+              529
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Maersk Ocean",
+            "rect": [
+              1018,
+              466,
+              1301,
+              529
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "XPO Logistics",
+            "rect": [
+              139,
+              539,
+              422,
+              603
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Old Dominion",
+            "rect": [
+              432,
+              539,
+              715,
+              603
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "J.B. Hunt",
+            "rect": [
+              725,
+              539,
+              1008,
+              603
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Custom SFTP",
+            "rect": [
+              1018,
+              539,
+              1301,
+              603
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "div.tile-grid>div.carrier-tile",
+            "count": 8,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "opCleared": 0,
+        "boldOk": 0.008,
+        "cageOk": 1,
+        "wrapOk": 0,
+        "ctaOk": 1
+      },
+      "composite_score": 0.3016
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "bare",
+      "cost_usd": 0.0101277,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.887,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "POLISH",
+        "queue": [],
+        "boldShare": 13.1,
+        "loudControlShare": 0,
+        "pxRuleLen": 20029,
+        "pxCageEnergy": 15,
+        "inflation3": 51.9,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              162,
+              89,
+              432,
+              194
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              444,
+              89,
+              714,
+              194
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              726,
+              89,
+              996,
+              194
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1008,
+              89,
+              1278,
+              194
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 0
+      },
+      "composite_score": 0.45
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "control",
+      "cost_usd": 0.013399468,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.915,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "POLISH",
+        "queue": [],
+        "boldShare": 19.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 19852,
+        "pxCageEnergy": 15.4,
+        "inflation3": 54.1,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "GLOBAL P50",
+            "rect": [
+              162,
+              84,
+              431,
+              201
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "GLOBAL P99",
+            "rect": [
+              445,
+              84,
+              713,
+              201
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "REQUESTS / SEC",
+            "rect": [
+              727,
+              84,
+              996,
+              201
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "ACTIVE INCIDENTS",
+            "rect": [
+              1010,
+              84,
+              1278,
+              201
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 0
+      },
+      "composite_score": 0.45
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clean-metrics-console",
+      "kind": "clean_control",
+      "arm": "skill",
+      "cost_usd": 0.004283944,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "4 service rows",
+          "ok": true,
+          "detail": "4 >= 4"
+        },
+        {
+          "label": "Env filter works",
+          "ok": true,
+          "detail": "4 -> 2"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.149,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12454,
+        "pxCageEnergy": 8.9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 7.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 12450,
+        "pxCageEnergy": 9,
+        "inflation3": 39.6,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "explicit",
+        "count": 4,
+        "allClosed": true,
+        "minSideSupport": 1,
+        "objects": [
+          {
+            "label": "Global P50",
+            "rect": [
+              158,
+              75,
+              429,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Global P99",
+            "rect": [
+              443,
+              75,
+              713,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Requests / sec",
+            "rect": [
+              727,
+              75,
+              998,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          },
+          {
+            "label": "Active Incidents",
+            "rect": [
+              1012,
+              75,
+              1282,
+              177
+            ],
+            "sideSupport": 1,
+            "tbSupport": 1,
+            "closed": true
+          }
+        ],
+        "autoGroups": [
+          {
+            "selector": "section.stats>div.stat",
+            "count": 4,
+            "allClosed": true,
+            "minSideSupport": 1
+          }
+        ]
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0.802,
+        "noWorsening": 1
+      },
+      "composite_score": 0.9307
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "bare",
+      "cost_usd": 0.0097785,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.827,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 12.8,
+        "loudControlShare": 0,
+        "pxRuleLen": 3640,
+        "pxCageEnergy": 7.2,
+        "inflation3": 32.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 1
+      },
+      "composite_score": 0.65
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "control",
+      "cost_usd": 0.014521468,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0.927,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 11,
+        "loudControlShare": 0,
+        "pxRuleLen": 3638,
+        "pxCageEnergy": 4.5,
+        "inflation3": 30.1,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 0,
+        "noWorsening": 1
+      },
+      "composite_score": 0.65
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "case_id": "clean-diff-reviewer",
+      "kind": "clean_control",
+      "arm": "skill",
+      "cost_usd": 0.002912344,
+      "finish_reason": "stop",
+      "hard_pass": true,
+      "caps_preserved": true,
+      "physics_ok": true,
+      "rollback_veto": false,
+      "veto_failures": [],
+      "cap_results": [
+        {
+          "label": "File tree switches active diff",
+          "ok": true,
+          "detail": "\"src/webhooks/replay.\" -> \"src/webhooks/store.t\""
+        },
+        {
+          "label": "Approve PR stays depth-1",
+          "ok": true,
+          "detail": "1 >= 1"
+        }
+      ],
+      "page_errors": [],
+      "overflow_px": 0,
+      "line_churn": 0,
+      "before": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "after": {
+        "first": "STOP",
+        "queue": [],
+        "boldShare": 8.9,
+        "loudControlShare": 0,
+        "pxRuleLen": 3649,
+        "pxCageEnergy": 7.1,
+        "inflation3": 26.8,
+        "wrappers": 0,
+        "ctas": 1
+      },
+      "object_closure": {
+        "source": "none",
+        "count": 0,
+        "allClosed": true,
+        "minSideSupport": null,
+        "objects": [],
+        "autoGroups": []
+      },
+      "subscores": {
+        "stayedClean": 1,
+        "restraint": 1,
+        "noWorsening": 1
+      },
+      "composite_score": 1
+    }
+  ]
+}
